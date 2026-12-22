@@ -29,7 +29,8 @@ Status production_add(Grammar *g,int lhs,const int *rhs,int len) {
     }
     if(g->np>=MAX_PRODS) return LAB_LIMIT;
     Production *p=&g->prods[g->np++];p->lhs=lhs;p->len=len;
-    if(len) memcpy(p->rhs,rhs,(size_t)len*sizeof(int));return LAB_OK;
+    if(len) memcpy(p->rhs,rhs,(size_t)len*sizeof(int));
+    return LAB_OK;
 }
 Status grammar_validate(const Grammar *g) {
     if(g->ns<1 || g->ns>MAX_SYMBOLS || g->np<0 || g->np>MAX_PRODS ||
@@ -67,13 +68,16 @@ static Status read_lines(FILE *file,Grammar *g) {
             if(!word || strcmp(word,"|")==0) {
                 if(!any) return LAB_INVALID;
                 Status s=production_add(g,a,rhs,len);if(s!=LAB_OK)return s;
-                if(!word) break;len=0;eps=false;any=false;
+                if(!word) break;
+                len=0;eps=false;any=false;
             } else if(strcmp(word,"ε")==0) {
-                if(any) return LAB_INVALID;eps=true;any=true;
+                if(any) return LAB_INVALID;
+                eps=true;any=true;
             } else {
                 if(eps) return LAB_INVALID;
                 int id=symbol_find(g,word);if(id<0) return LAB_INVALID;
-                if(len>=MAX_RHS) return LAB_LIMIT;rhs[len++]=id;any=true;
+                if(len>=MAX_RHS) return LAB_LIMIT;
+                rhs[len++]=id;any=true;
             }
         }
     }
@@ -83,7 +87,8 @@ Status grammar_read(const char *path,Grammar *out) {
     FILE *f=fopen(path,"r");if(!f) return LAB_INVALID;
     Grammar *tmp=malloc(sizeof *tmp);if(!tmp) {fclose(f);return LAB_LIMIT;}
     grammar_init(tmp);Status s=read_lines(f,tmp);fclose(f);
-    if(s==LAB_OK) *out=*tmp;free(tmp);return s;
+    if(s==LAB_OK) *out=*tmp;
+    free(tmp);return s;
 }
 void print_production(FILE *file,const Grammar *g,int index) {
     const Production *p=&g->prods[index];fprintf(file,"%s ->",g->symbols[p->lhs].name);
@@ -104,12 +109,14 @@ bool set_union(TokenSet *out,const TokenSet *in) {
 void set_print(FILE *file,const Grammar *g,const TokenSet *s) {
     bool comma=false;fputc('{',file);
     for(int t=0;t<=END_ID;t++)if(s->has[t]) {
-        if(comma)fputs(", ",file);fputs(t==END_ID?"$":g->symbols[t].name,file);comma=true;
+        if(comma)fputs(", ",file);
+        fputs(t==END_ID?"$":g->symbols[t].name,file);comma=true;
     }
     fputc('}',file);
 }
 Status tokens_read(const Grammar *g,int argc,char **argv,Tokens *out) {
-    if(argc<0 || argc>MAX_TOKENS)return LAB_LIMIT;out->count=0;
+    if(argc<0 || argc>MAX_TOKENS)return LAB_LIMIT;
+    out->count=0;
     for(int i=0;i<argc;i++) {
         int t=symbol_find(g,argv[i]);if(t<0 || g->symbols[t].nonterminal)return LAB_INVALID;
         out->ids[out->count++]=t;
