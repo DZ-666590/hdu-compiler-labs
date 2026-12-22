@@ -1,0 +1,114 @@
+$ ./lab sets '../文法/33-1.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+FIRST(E)={(, id} FOLLOW(E)={), +, $}
+FIRST(T)={(, id} FOLLOW(T)={), *, +, $}
+FIRST(F)={(, id} FOLLOW(F)={), *, +, $}
+SELECT[0]={(, id}
+SELECT[1]={(, id}
+SELECT[2]={(, id}
+SELECT[3]={(, id}
+SELECT[4]={(}
+SELECT[5]={id}
+[stderr]
+FIRST rounds: 4 (last round unchanged)
+FOLLOW rounds: 3 (last round unchanged)
+
+核对通过。FIRST、FOLLOW 和每条产生式的 SELECT 均与独立计算一致。
+
+$ ./lab sets '../文法/33-2.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+FIRST(S)={a, b} + epsilon FOLLOW(S)={$}
+FIRST(A)={a} + epsilon FOLLOW(A)={b, $}
+FIRST(B)={b} + epsilon FOLLOW(B)={$}
+SELECT[0]={a, b, $}
+SELECT[1]={a}
+SELECT[2]={b, $}
+SELECT[3]={b}
+SELECT[4]={$}
+[stderr]
+FIRST rounds: 3 (last round unchanged)
+FOLLOW rounds: 2 (last round unchanged)
+
+核对通过。FIRST、FOLLOW 和每条产生式的 SELECT 均与独立计算一致。
+
+$ ./lab sets '../文法/33-3.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+FIRST(S)={a, b} FOLLOW(S)={$}
+FIRST(A)={a} + epsilon FOLLOW(A)={a, b}
+SELECT[0]={a, b}
+SELECT[1]={b}
+SELECT[2]={a}
+SELECT[3]={a, b}
+[stderr]
+FIRST rounds: 3 (last round unchanged)
+FOLLOW rounds: 2 (last round unchanged)
+
+核对通过。FIRST、FOLLOW 和每条产生式的 SELECT 均与独立计算一致。
+
+$ ./lab sets '../文法/33-4.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+FIRST(S)={a} + epsilon FOLLOW(S)={$}
+SELECT[0]={a}
+SELECT[1]={$}
+[stderr]
+FIRST rounds: 2 (last round unchanged)
+FOLLOW rounds: 1 (last round unchanged)
+
+核对通过。FIRST、FOLLOW 和每条产生式的 SELECT 均与独立计算一致。
+
+$ ./lab sets '../文法/33-5.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+FIRST(E)={(, id} FOLLOW(E)={), $}
+FIRST(R)={+} + epsilon FOLLOW(R)={), $}
+FIRST(T)={(, id} FOLLOW(T)={), +, $}
+FIRST(Q)={*} + epsilon FOLLOW(Q)={), +, $}
+FIRST(F)={(, id} FOLLOW(F)={), *, +, $}
+SELECT[0]={(, id}
+SELECT[1]={+}
+SELECT[2]={), $}
+SELECT[3]={(, id}
+SELECT[4]={*}
+SELECT[5]={), +, $}
+SELECT[6]={(}
+SELECT[7]={id}
+[stderr]
+FIRST rounds: 4 (last round unchanged)
+FOLLOW rounds: 3 (last round unchanged)
+
+核对通过。FIRST、FOLLOW 和每条产生式的 SELECT 均与独立计算一致。
+
+$ ./lab sets '../文法/33-6.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+FIRST(S)={a, b, c} FOLLOW(S)={$}
+FIRST(A)={a, c} FOLLOW(A)={$}
+FIRST(B)={b, c} FOLLOW(B)={$}
+FIRST(C)={c} + epsilon FOLLOW(C)={a, b}
+SELECT[0]={a, c}
+SELECT[1]={b, c}
+SELECT[2]={a, c}
+SELECT[3]={b, c}
+SELECT[4]={c}
+SELECT[5]={a, b}
+[stderr]
+FIRST rounds: 4 (last round unchanged)
+FOLLOW rounds: 2 (last round unchanged)
+
+核对通过。FIRST、FOLLOW 和每条产生式的 SELECT 均与独立计算一致。
+
+$ ./lab sets '../文法/33-7.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+FIRST(S)={b} FOLLOW(S)={a, $}
+SELECT[0]={b}
+SELECT[1]={b}
+[stderr]
+FIRST rounds: 2 (last round unchanged)
+FOLLOW rounds: 2 (last round unchanged)
+
+核对通过。FIRST、FOLLOW 和每条产生式的 SELECT 均与独立计算一致。

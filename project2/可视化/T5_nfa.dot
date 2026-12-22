@@ -1,0 +1,26 @@
+digraph automaton {
+  rankdir=LR;
+  graph [label="Thompson NFA", labelloc=t, fontsize=20, bgcolor="white", pad=0.25];
+  node [shape=circle, fontname="Helvetica", fontsize=14];
+  edge [fontname="Helvetica", fontsize=13];
+  initial [shape=point, label=""];
+  initial -> q6;
+  q0 [label="0", shape=circle];
+  q1 [label="1", shape=circle];
+  q2 [label="2", shape=circle];
+  q3 [label="3", shape=circle];
+  q4 [label="4", shape=circle];
+  q5 [label="5", shape=circle];
+  q6 [label="6", shape=circle];
+  q7 [label="7", shape=doublecircle];
+  q0 -> q1 [label="a"];
+  q1 -> q5 [label="ε"];
+  q2 -> q3 [label="b"];
+  q3 -> q5 [label="ε"];
+  q4 -> q2 [label="ε"];
+  q4 -> q0 [label="ε"];
+  q5 -> q4 [label="ε"];
+  q5 -> q7 [label="ε"];
+  q6 -> q7 [label="ε"];
+  q6 -> q4 [label="ε"];
+}

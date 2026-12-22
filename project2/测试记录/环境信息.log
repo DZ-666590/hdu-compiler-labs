@@ -1,0 +1,9 @@
+项目二词法分析器 一键验收
+2026-11-17 14:03:22 CST
+arm64
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+GNU Make 3.81
+dot - graphviz version 16.1.1 (20261108.1752)

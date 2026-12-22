@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px -apple-system,sans-serif;margin:30px;color:#172435;background:#f6f8fa}h1{font-size:26px}h2{font:16px monospace;margin:0 0 10px}section{background:white;padding:18px;margin:14px 0;border:1px solid #ddd}pre{font:14px monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}small{color:#657}p{color:#456}</style><h1>01-环境与自检</h1><p>2026-10-20 · 实际命令输出复核凭证（非原终端截图）</p><section><h2>sw_vers</h2><pre>ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+</pre><small>退出码 0</small></section><section><h2>uname -m</h2><pre>arm64
+</pre><small>退出码 0</small></section><section><h2>gcc --version</h2><pre>Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin27.0.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+</pre><small>退出码 0</small></section><section><h2>flex --version</h2><pre>flex 2.6.4
+</pre><small>退出码 0</small></section><section><h2>lldb --version</h2><pre>lldb-2103.0.34.103
+Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+</pre><small>退出码 0</small></section><section><h2>./check</h2><pre>add(2,3)=5
+</pre><small>退出码 0</small></section><section><h2>nm check</h2><pre>0000000100000000 T __mh_execute_header
+0000000100000460 T _add
+0000000100000480 T _main
+                 U _printf
+</pre><small>退出码 0</small></section><section><h2>otool -L check</h2><pre>check:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+</pre><small>退出码 0</small></section><section><h2>printf &#x27;123 hello 456\n&#x27; | ./demo</h2><pre>INT: 123
+INT: 456
+</pre><small>退出码 0</small></section>

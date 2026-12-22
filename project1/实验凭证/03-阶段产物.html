@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px -apple-system,sans-serif;margin:30px;color:#172435;background:#f6f8fa}h1{font-size:26px}h2{font:16px monospace;margin:0 0 10px}section{background:white;padding:18px;margin:14px 0;border:1px solid #ddd}pre{font:14px monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}small{color:#657}p{color:#456}</style><h1>03-阶段产物</h1><p>2026-10-20 · 实际命令输出复核凭证（非原终端截图）</p><section><h2>wc -l hello.c hello.i</h2><pre>      12 hello.c
+     578 hello.i
+     590 total
+</pre><small>退出码 0</small></section><section><h2>grep -n &#x27;Hello, Compiler!&#x27; hello.i</h2><pre>576:    printf(&quot;%s %d + %d = %d\n&quot;, &quot;Hello, Compiler!&quot;, x, y, add(x, y));
+</pre><small>退出码 0</small></section><section><h2>grep -c &#x27;^#&#x27; hello.i</h2><pre>142
+</pre><small>退出码 0</small></section><section><h2>grep -c &#x27;^#&#x27; hello_no_markers.i</h2><pre>0
+</pre><small>退出码 1</small></section><section><h2>file hello.s hello.o hello_from_o</h2><pre>hello.s:      assembler source text, ASCII text
+hello.o:      Mach-O 64-bit object arm64
+hello_from_o: Mach-O 64-bit executable arm64
+</pre><small>退出码 0</small></section><section><h2>nm hello.o</h2><pre>0000000000000000 T _add
+0000000000000020 T _main
+                 U _printf
+00000000000000a8 s l_.str
+00000000000000b9 s l_.str.1
+0000000000000000 t ltmp0
+00000000000000a8 s ltmp1
+00000000000000d0 s ltmp2
+</pre><small>退出码 0</small></section><section><h2>otool -rv hello.o</h2><pre>hello.o:
+Relocation information (__TEXT,__text) 6 entries
+address  pcrel length extern type    scattered symbolnum/value
+00000094 True  long   True   BR26    False     _printf
+00000090 False long   True   PAGOF12 False     l_.str
+0000008c True  long   True   PAGE21  False     l_.str
+00000074 False long   True   PAGOF12 False     l_.str.1
+00000070 True  long   True   PAGE21  False     l_.str.1
+00000060 True  long   True   BR26    False     _add
+Relocation information (__LD,__compact_unwind) 2 entries
+address  pcrel length extern type    scattered symbolnum/value
+00000020 False ?( 3)  False  UNSIGND False     1 (__TEXT,__text)
+00000000 False ?( 3)  False  UNSIGND False     1 (__TEXT,__text)
+</pre><small>退出码 0</small></section><section><h2>./hello_from_o</h2><pre>Hello, Compiler! 2 + 3 = 5
+</pre><small>退出码 0</small></section><section><h2>otool -L hello_from_o</h2><pre>hello_from_o:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+</pre><small>退出码 0</small></section>

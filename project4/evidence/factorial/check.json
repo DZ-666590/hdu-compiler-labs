@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "variables": [
+    {
+      "id": 0,
+      "name": "n",
+      "type": "int",
+      "const": false,
+      "storage": "parameter"
+    }
+  ],
+  "functions": [
+    {
+      "name": "fact",
+      "result": "int",
+      "params": [
+        "int"
+      ]
+    },
+    {
+      "name": "main",
+      "result": "int",
+      "params": []
+    }
+  ]
+}

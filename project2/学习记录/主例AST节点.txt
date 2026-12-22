@@ -1,0 +1,11 @@
+AST count=10 root=9
+i=0 kind=CHAR ch=a left=-1 right=-1
+i=1 kind=CHAR ch=b left=-1 right=-1
+i=2 kind=OR ch=- left=0 right=1
+i=3 kind=STAR ch=- left=2 right=-1
+i=4 kind=CHAR ch=a left=-1 right=-1
+i=5 kind=CAT ch=- left=3 right=4
+i=6 kind=CHAR ch=b left=-1 right=-1
+i=7 kind=CAT ch=- left=5 right=6
+i=8 kind=CHAR ch=b left=-1 right=-1
+i=9 kind=CAT ch=- left=7 right=8

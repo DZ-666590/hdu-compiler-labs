@@ -1,0 +1,41 @@
+[parse]
+[thompson]
+[determinize]
+[minimize]
+states: NFA=14 DFA=5 MIN=4
+[match NFA] "abb"
+[match DFA] "abb"
+[match MIN] "abb"
+"abb": 1 1 1
+[match NFA] "aabb"
+[match DFA] "aabb"
+[match MIN] "aabb"
+"aabb": 1 1 1
+[match NFA] "bababb"
+[match DFA] "bababb"
+[match MIN] "bababb"
+"bababb": 1 1 1
+[match NFA] "ababb"
+[match DFA] "ababb"
+[match MIN] "ababb"
+"ababb": 1 1 1
+[match NFA] "ab"
+[match DFA] "ab"
+[match MIN] "ab"
+"ab": 0 0 0
+[match NFA] "abba"
+[match DFA] "abba"
+[match MIN] "abba"
+"abba": 0 0 0
+[match NFA] "aab"
+[match DFA] "aab"
+[match MIN] "aab"
+"aab": 0 0 0
+[match NFA] "abbb"
+[match DFA] "abbb"
+[match MIN] "abbb"
+"abbb": 0 0 0
+[match NFA] ""
+[match DFA] ""
+[match MIN] ""
+"": 0 0 0

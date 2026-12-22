@@ -1,0 +1,31 @@
+rm -f demo check_environment visualize test_lab test_lab_sanitize
+
+=== 三项核心算法与必做用例 ===
+CASE a NFA=2 EDGES=1 DFA=2 MIN=2 BOUNDED=7 EXACT=PASS MINIMAL=PASS PASS
+CASE a|b NFA=6 EDGES=6 DFA=3 MIN=2 BOUNDED=127 EXACT=PASS MINIMAL=PASS PASS
+CASE ab NFA=4 EDGES=3 DFA=3 MIN=3 BOUNDED=127 EXACT=PASS MINIMAL=PASS PASS
+CASE a* NFA=4 EDGES=5 DFA=2 MIN=1 BOUNDED=7 EXACT=PASS MINIMAL=PASS PASS
+CASE (a|b)* NFA=8 EDGES=10 DFA=3 MIN=1 BOUNDED=127 EXACT=PASS MINIMAL=PASS PASS
+CASE (a|b)*abb NFA=14 EDGES=16 DFA=5 MIN=4 BOUNDED=127 EXACT=PASS MINIMAL=PASS PASS
+CASE (ab|c)* NFA=10 EDGES=12 DFA=4 MIN=2 BOUNDED=1093 EXACT=PASS MINIMAL=PASS PASS
+CASE (a|b)c NFA=8 EDGES=8 DFA=4 MIN=3 BOUNDED=1093 EXACT=PASS MINIMAL=PASS PASS
+RANDOM_DFA seed=20261117 trials=100 equivalence/minimality checked
+SUMMARY checks=12164 samples=55 bounded=2858 failures=0
+
+=== 独立参照与状态图 ===
+SUMMARY {"seed": 20261117, "patterns": 94, "words_per_pattern": 126, "comparisons": 11844, "failures": 0}
+SUMMARY graphs=24 failures=0
+
+=== 主例识别结果 ===
+states: NFA=14 DFA=5 MIN=4
+"abb": 1 1 1
+"aabb": 1 1 1
+"bababb": 1 1 1
+"ababb": 1 1 1
+"ab": 0 0 0
+"abba": 0 0 0
+"aab": 0 0 0
+"abbb": 0 0 0
+"": 0 0 0
+
+全部检查通过。图片在“可视化”，完整日志在“测试记录”。

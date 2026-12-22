@@ -1,0 +1,23 @@
+int main() {
+    int i = 0, count = 0, sum = 0;
+    while (i < 4) {
+        int a[2] = {i};
+        int j = 0;
+        i = i + 1;
+        while (j < 4) {
+            j = j + 1;
+            if (j == 1) continue;
+            if (j == 3) break;
+            count = count + 1;
+            sum = sum + a[0] + a[1];
+            a[1] = 99;
+        }
+        if (i < 4) continue;
+        break;
+    }
+    putint(count);
+    putch(32);
+    putint(sum);
+    putch(10);
+    return 37;
+}

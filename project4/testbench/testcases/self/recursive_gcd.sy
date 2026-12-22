@@ -1,0 +1,11 @@
+int gcd(int a, int b) {
+    if (b == 0) return a;
+    return gcd(b, a % b);
+}
+
+int main() {
+    int a = getint(), b = getint();
+    putint(gcd(a, b));
+    putch(10);
+    return 0;
+}

@@ -1,0 +1,25 @@
+GRAPH T1 nfa nodes=2 edges=1 start/final/edges PASS
+GRAPH T1 dfa nodes=2 edges=1 start/final/edges PASS
+GRAPH T1 min nodes=2 edges=1 start/final/edges PASS
+GRAPH T2 nfa nodes=6 edges=6 start/final/edges PASS
+GRAPH T2 dfa nodes=3 edges=2 start/final/edges PASS
+GRAPH T2 min nodes=2 edges=2 start/final/edges PASS
+GRAPH T3 nfa nodes=4 edges=3 start/final/edges PASS
+GRAPH T3 dfa nodes=3 edges=2 start/final/edges PASS
+GRAPH T3 min nodes=3 edges=2 start/final/edges PASS
+GRAPH T4 nfa nodes=4 edges=5 start/final/edges PASS
+GRAPH T4 dfa nodes=2 edges=2 start/final/edges PASS
+GRAPH T4 min nodes=1 edges=1 start/final/edges PASS
+GRAPH T5 nfa nodes=8 edges=10 start/final/edges PASS
+GRAPH T5 dfa nodes=3 edges=6 start/final/edges PASS
+GRAPH T5 min nodes=1 edges=2 start/final/edges PASS
+GRAPH T6 nfa nodes=14 edges=16 start/final/edges PASS
+GRAPH T6 dfa nodes=5 edges=10 start/final/edges PASS
+GRAPH T6 min nodes=4 edges=8 start/final/edges PASS
+GRAPH T7 nfa nodes=10 edges=12 start/final/edges PASS
+GRAPH T7 dfa nodes=4 edges=7 start/final/edges PASS
+GRAPH T7 min nodes=2 edges=3 start/final/edges PASS
+GRAPH T8 nfa nodes=8 edges=8 start/final/edges PASS
+GRAPH T8 dfa nodes=4 edges=4 start/final/edges PASS
+GRAPH T8 min nodes=3 edges=3 start/final/edges PASS
+SUMMARY graphs=24 failures=0

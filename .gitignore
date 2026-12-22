@@ -1,0 +1,11 @@
+.DS_Store
+*.dSYM/
+__pycache__/
+*.pyc
+/project2/C/demo
+/project2/C/test_lab*
+!/project2/C/test_lab.c
+/project2/C/visualize
+/project2/C/check_environment
+/project3/C/lab
+/project3/C/check_environment

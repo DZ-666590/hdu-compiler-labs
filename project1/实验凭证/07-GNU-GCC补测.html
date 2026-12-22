@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px -apple-system,sans-serif;margin:30px;color:#172435;background:#f6f8fa}h1{font-size:26px}h2{font:16px monospace;margin:0 0 10px}section{background:white;padding:18px;margin:14px 0;border:1px solid #ddd}pre{font:14px monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}small{color:#657}p{color:#456}</style><h1>07-GNU GCC补测</h1><p>Alpine Linux aarch64虚拟机实际输出整理。非原终端截图。</p><section><h2>cat /etc/os-release</h2><pre>NAME=&quot;Alpine Linux&quot;
+ID=alpine
+VERSION_ID=3.23.4
+PRETTY_NAME=&quot;Alpine Linux v3.23&quot;
+HOME_URL=&quot;https://alpinelinux.org/&quot;
+BUG_REPORT_URL=&quot;https://gitlab.alpinelinux.org/alpine/aports/-/issues&quot;
+</pre><small>退出码 0</small></section><section><h2>gcc --version</h2><pre>gcc (Alpine 15.2.0) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+</pre><small>退出码 0</small></section><section><h2>wc -l hello.c hello.i</h2><pre>       12 hello.c
+      186 hello.i
+      198 total
+</pre><small>退出码 0</small></section><section><h2>file hello.o</h2><pre>hello.o: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), not stripped
+</pre><small>退出码 0</small></section><section><h2>nm hello.o</h2><pre>0000000000000000 T add
+0000000000000020 T main
+                 U printf
+</pre><small>退出码 0</small></section><section><h2>objdump -r hello.o</h2><pre>
+hello.o:     file format elf64-littleaarch64
+
+RELOCATION RECORDS FOR [.text]:
+OFFSET           TYPE              VALUE
+0000000000000040 R_AARCH64_CALL26  add
+0000000000000050 R_AARCH64_ADR_PREL_PG_HI21  .rodata
+0000000000000054 R_AARCH64_ADD_ABS_LO12_NC  .rodata
+0000000000000058 R_AARCH64_ADR_PREL_PG_HI21  .rodata+0x0000000000000018
+000000000000005c R_AARCH64_ADD_ABS_LO12_NC  .rodata+0x0000000000000018
+0000000000000060 R_AARCH64_CALL26  printf
+
+
+RELOCATION RECORDS FOR [.eh_frame]:
+OFFSET           TYPE              VALUE
+000000000000001c R_AARCH64_PREL32  .text
+0000000000000034 R_AARCH64_PREL32  .text+0x0000000000000020
+
+
+</pre><small>退出码 0</small></section><section><h2>./hello_from_o</h2><pre>Hello, Compiler! 2 + 3 = 5
+</pre><small>退出码 0</small></section><section><h2>file hello_from_o</h2><pre>hello_from_o: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-aarch64.so.1, BuildID[sha1]=d2b3fb30aacc4c085c53b7cde8449b7ebe7f59e6, with debug_info, not stripped
+</pre><small>退出码 0</small></section><section><h2>ldd hello_from_o</h2><pre>	/lib/ld-musl-aarch64.so.1 (0xffffa6480000)
+	libc.musl-aarch64.so.1 =&gt; /lib/ld-musl-aarch64.so.1 (0xffffa6480000)
+</pre><small>退出码 0</small></section><section><h2>test ! -e hello_trace</h2><pre></pre><small>退出码 0</small></section><section><h2>gcc -### 调用计划（路径与部分参数省略，原文见日志）</h2><pre>.../cc1 ... hello.c ... -o /tmp/....s
+.../as ... -o /tmp/....o /tmp/....s
+.../collect2 ... -o hello_trace ...</pre></section>

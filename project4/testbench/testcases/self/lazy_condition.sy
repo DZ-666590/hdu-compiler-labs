@@ -1,0 +1,16 @@
+int calls;
+
+int mark(int digit, int truth) {
+    calls = calls * 10 + digit;
+    return truth;
+}
+
+int main() {
+    if (mark(1, 0) && mark(2, 1) || mark(3, 1) && mark(4, 0))
+        calls = -1;
+    else
+        if (!mark(5, 1)) calls = -2;
+        else putint(calls);
+    putch(10);
+    return 0;
+}

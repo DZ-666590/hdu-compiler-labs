@@ -1,0 +1,11 @@
+int main() {
+    int x = getint();
+    int score = (0x10 + 07) * 2 - x / 3;
+    if (score % 5 == 4) {
+        putint(score);
+    } else {
+        putint(-score);
+    }
+    putch(10);
+    return 0;
+}

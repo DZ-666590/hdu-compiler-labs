@@ -1,0 +1,758 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>项目1 预备实验报告</title><style>body{font:16px/1.8 -apple-system,'PingFang SC',sans-serif;color:#19232b;max-width:1050px;margin:45px auto;padding:0 25px}h1{font-size:30px}h2{margin-top:42px;border-bottom:1px solid #c9d0d8;padding-bottom:8px}h3{margin-top:28px}table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}th,td{border:1px solid #c9d0d8;padding:8px 12px}th{background:#f0f3f5}pre{background:#f5f6f7;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}code{font-family:Menlo,monospace}img{display:block;max-width:100%;height:auto;margin:20px auto;border:1px solid #ddd}blockquote{margin:20px 0;padding:10px 18px;background:#eef3f8}li{margin:6px 0}@media print{body{margin:0;max-width:none}h2,h3{break-after:avoid}pre,tr,img{break-inside:avoid}a{color:inherit;text-decoration:none}}</style><body><h1>编译原理课程实践：项目1 预备实验报告</h1>
+<blockquote>
+<p>实验记录与报告。任务1.0—1.2前半由本人操作，后续由AI实际运行并整理；GNU GCC的Linux补测及可视凭证已补齐；身份信息、群内打卡和本人理解状态保留待确认。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>姓名</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>学号</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>班级</td>
+<td>__________</td>
+</tr>
+<tr>
+<td>课程名称</td>
+<td>编译原理课程实践</td>
+</tr>
+<tr>
+<td>课程代码</td>
+<td>S0512080</td>
+</tr>
+<tr>
+<td>实验项目</td>
+<td>项目1：预备实验</td>
+</tr>
+<tr>
+<td>实验日期</td>
+<td>2026年10月20日</td>
+</tr>
+<tr>
+<td>任务书版本</td>
+<td>v2.5</td>
+</tr>
+</tbody></table>
+<h2>一、实验环境与环境自检（任务1.0，已完成）</h2>
+<h3>1.1 实验环境</h3>
+<p>本实验在 macOS 的终端环境中进行，实验目录为 <code>/Users/zhuhanle/Documents/编译原理/project1</code>。工具版本根据终端实际输出记录如下。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>实际环境或版本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>操作系统</td>
+<td>macOS 27.0.1，BuildVersion 26A434</td>
+</tr>
+<tr>
+<td>处理器架构</td>
+<td>arm64</td>
+</tr>
+<tr>
+<td>C 编译器</td>
+<td>Apple Clang 21.0.0（clang-2100.3.34.2）</td>
+</tr>
+<tr>
+<td>编译目标</td>
+<td>arm64-apple-darwin27.0.0</td>
+</tr>
+<tr>
+<td>开发工具目录</td>
+<td>/Library/Developer/CommandLineTools/usr/bin</td>
+</tr>
+<tr>
+<td>符号检查工具</td>
+<td>llvm-nm，Apple LLVM 21.0.0</td>
+</tr>
+<tr>
+<td>目标文件检查工具</td>
+<td>llvm-otool / otool，cctools-1040，LLVM 21.0.0</td>
+</tr>
+<tr>
+<td>调试器</td>
+<td>lldb-2103.0.34.103，Apple Swift 6.4</td>
+</tr>
+<tr>
+<td>Flex</td>
+<td>2.6.4</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>2.54.0（Apple Git-157）</td>
+</tr>
+</tbody></table>
+<p>本机 <code>gcc</code> 命令实际调用 Apple Clang。后续分析将根据本机实际输出描述工具行为；GNU GCC内部工具观察已另在Alpine Linux虚拟机完成，见第3.5节。</p>
+<h3>1.2 C 程序编译与运行自检</h3>
+<p>创建 <code>check.c</code>，定义 <code>add</code> 函数并在 <code>main</code> 中计算两个整数之和。</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    printf(&quot;add(2,3)=%d\n&quot;, add(2, 3));
+    return 0;
+}
+</code></pre>
+<p>执行命令：</p>
+<pre><code class="language-bash">gcc -Wall -Wextra -O0 -g check.c -o check
+./check
+</code></pre>
+<p>实际输出：</p>
+<pre><code class="language-text">add(2,3)=5
+</code></pre>
+<p>结果说明：程序编译、链接和运行成功，计算结果符合预期。命令中的 <code>-Wall -Wextra</code> 开启警告，<code>-O0</code> 关闭优化，<code>-g</code> 生成调试信息，<code>-o check</code> 指定输出文件名。</p>
+<h3>1.3 符号、指令与依赖检查</h3>
+<p>执行命令：</p>
+<pre><code class="language-bash">nm check | grep -E &#39;main|add&#39;
+otool -tv check
+otool -L check
+</code></pre>
+<p>符号检查实际输出：</p>
+<pre><code class="language-text">0000000100000460 T _add
+0000000100000480 T _main
+</code></pre>
+<p><code>nm</code> 找到了 <code>_add</code> 和 <code>_main</code>。本机输出中的函数符号带有下划线前缀；<code>T</code> 表示符号位于代码段。</p>
+<p><code>otool -tv check</code> 成功显示 ARM64 指令。关键片段如下：</p>
+<pre><code class="language-text">0000000100000474        add     w0, w8, w9
+0000000100000498        mov     w0, #0x2
+000000010000049c        mov     w1, #0x3
+00000001000004a0        bl      _add
+</code></pre>
+<p>其中 <code>add</code> 指令执行加法，<code>bl _add</code> 调用加法函数。动态库检查显示：</p>
+<pre><code class="language-text">/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+</code></pre>
+<p>结果说明：目标文件检查工具可用，能够查看程序的符号、指令和动态库依赖。</p>
+<h3>1.4 调试器加载自检</h3>
+<p>执行命令：</p>
+<pre><code class="language-bash">lldb -b -o quit ./check
+</code></pre>
+<p>实际输出：</p>
+<pre><code class="language-text">(lldb) target create &quot;./check&quot;
+Current executable set to &#39;/Users/zhuhanle/Documents/编译原理/project1/check&#39; (arm64).
+(lldb) quit
+</code></pre>
+<p>结果说明：LLDB 能加载带调试信息的程序并正常退出。断点、单步执行和局部变量观察将在任务1.3中继续验证。</p>
+<h3>1.5 Flex 生成与运行自检</h3>
+<p>创建 <code>demo.l</code>，使用以下识别规则：</p>
+<pre><code class="language-lex">%option noyywrap
+%{
+#include &lt;stdio.h&gt;
+%}
+
+%%
+[0-9]+       { printf(&quot;INT: %s\n&quot;, yytext); }
+[ \t\r\n]+   { /* 跳过空白 */ }
+.            { /* 跳过其他字符 */ }
+%%
+
+int main(void) {
+    yylex();
+    return 0;
+}
+</code></pre>
+<p>执行命令：</p>
+<pre><code class="language-bash">flex demo.l
+gcc -o demo lex.yy.c
+printf &#39;123 hello 456\n&#39; | ./demo
+</code></pre>
+<p>预期输出：</p>
+<pre><code class="language-text">INT: 123
+INT: 456
+</code></pre>
+<p>实际结果：本人已确认通过；后续AI再次运行，实际输出为 <code>INT: 123</code> 和 <code>INT: 456</code>，与预期一致。已补输出整理凭证（见附录，非原终端截图）。</p>
+<p>结果说明：Flex 从 <code>demo.l</code> 生成 <code>lex.yy.c</code>，再通过 C 编译器生成可执行程序 <code>demo</code>。规则 <code>[0-9]+</code> 识别连续数字，空白和其他字符由相应规则跳过。该代码来自实验指南示例，当前完成了工具运行验证。</p>
+<h3>1.6 自检结论与证据</h3>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C 程序编译运行，输出 add(2,3)=5</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>nm 找到 main/add 符号</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>otool 显示本机架构指令</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>otool 显示动态库依赖</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>LLDB 加载程序并退出</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>Flex 生成的程序实际识别两个整数</td>
+<td>已通过，补充复核日志已记录输出</td>
+</tr>
+<tr>
+<td>群内“环境配置完成＋截图”打卡</td>
+<td>待确认</td>
+</tr>
+</tbody></table>
+<p>工具版本、C程序运行与工具检查、Flex识别结果已补输出整理凭证，见附录。</p>
+<h2>二、走近GCC：从源代码到可执行文件（任务1.1，已完成）</h2>
+<h3>2.1 正常编译、运行与文件类型检查（已完成）</h3>
+<p>按指南创建 <code>hello.c</code>，程序定义 <code>GREETING</code> 宏和 <code>add</code> 函数，在 <code>main</code> 中输出问候语及加法结果。</p>
+<p>执行命令：</p>
+<pre><code class="language-bash">gcc hello.c -o hello
+./hello
+file hello
+</code></pre>
+<p>实际输出：</p>
+<pre><code class="language-text">Hello, Compiler! 2 + 3 = 5
+hello: Mach-O 64-bit executable arm64
+</code></pre>
+<p>结果分析：程序编译、链接和运行成功，加法结果为5，符合预期。<code>file</code> 确认输出是面向arm64架构的64位Mach-O可执行文件。源文件 <code>hello.c</code> 是C文本，生成的 <code>hello</code> 是可执行程序；<code>-o hello</code> 只指定输出名称。本机 <code>gcc</code> 实际调用Apple Clang，此次命令完成从源代码到可执行文件的完整工具链流程。</p>
+<p>上述运行和文件类型检查已补输出整理凭证，见附录。</p>
+<h3>2.2 语法错误诊断与修复（已完成）</h3>
+<p>创建并保留以下 <code>bug.c</code>：</p>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot;hello&quot; // 故意缺少右括号和分号
+    return 0;
+}
+</code></pre>
+<p>执行 <code>gcc bug.c -o bug</code>，编译失败。根据终端输出整理的关键诊断如下（仅整理复制时的排版）：</p>
+<pre><code class="language-text">bug.c:5:5: error: expected &#39;)&#39;
+bug.c:4:11: note: to match this &#39;(&#39;
+1 error generated.
+</code></pre>
+<p>原因分析：第4行 <code>printf</code> 调用缺少右括号 <code>)</code> 和语句结束分号 <code>;</code>。编译器读到第5行的 <code>return</code> 时发现无法继续解析，因此在第5行报告 <code>expected &#39;)&#39;</code>，并通过附注指出第4行尚未匹配的左括号。报错位置是发现问题的位置，定位原因时还需结合前面的代码。</p>
+<p>在 <code>bug_fixed.c</code> 中将该行改为 <code>printf(&quot;hello&quot;);</code>，保留 <code>bug.c</code> 作为原始错误记录。</p>
+<p>执行命令：</p>
+<pre><code class="language-bash">gcc bug_fixed.c -o bug_fixed
+./bug_fixed
+</code></pre>
+<p>实际运行输出为 <code>hello</code>，修复后编译、运行成功。由于该字符串未包含换行符，终端随后显示了zsh的无换行提示标记 <code>%</code>；该标记不属于程序输出。</p>
+<p>本次修改补齐函数调用右括号和语句结束分号，消除了原语法错误。错误版与修复版源码均保留，已补实际诊断与修复结果的输出整理凭证，见附录。</p>
+<h3>2.3 多文件编译与链接（已完成）</h3>
+<p>创建 <code>add.c</code>，其中定义 <code>add</code> 函数；创建 <code>main.c</code>，通过 <code>extern int add(int, int);</code> 声明该函数并调用。</p>
+<p>只提供 <code>main.c</code>：</p>
+<pre><code class="language-bash">gcc main.c -o broken
+</code></pre>
+<p>实际诊断（整理复制时的换行）：</p>
+<pre><code class="language-text">Undefined symbols for architecture arm64:
+  &quot;_add&quot;, referenced from:
+      _main in main-efdd97.o
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+</code></pre>
+<p>同时提供两个源文件：</p>
+<pre><code class="language-bash">gcc main.c add.c -o two_files
+./two_files
+</code></pre>
+<p>实际输出：</p>
+<pre><code class="language-text">3 + 5 = 8
+</code></pre>
+<p>结果分析：函数声明使编译器能够检查 <code>main.c</code> 中的函数调用，但声明不提供函数实现。只提供 <code>main.c</code> 时，链接器无法找到 <code>_add</code> 的定义，因而报未定义符号错误。加入 <code>add.c</code> 后，两个编译单元生成的目标代码参与链接，链接器找到 <code>add</code> 的定义并解析调用关系，最终程序运行成功。这说明编译阶段的语法检查与链接阶段的符号解析承担不同工作；错误信息中的arm64表示当前目标架构，本次失败的原因是缺少函数定义。</p>
+<p>本节正常运行、语法错误诊断与修复、多文件链接三个验收点均已完成。源码按步骤保存在实验目录中，最终提交前需核对五个文件及截图是否齐全。</p>
+<h2>三、阶段产物观察（任务1.2，已完成）</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>输入</th>
+<th>输出</th>
+<th>实验命令</th>
+<th>实际观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>预处理</td>
+<td>hello.c及头文件</td>
+<td>hello.i</td>
+<td>gcc -E hello.c -o hello.i</td>
+<td>源码12行，产物578行；GREETING已展开；142行以#开头</td>
+</tr>
+<tr>
+<td>编译</td>
+<td>hello.i</td>
+<td>hello.s</td>
+<td>gcc -S hello.i -o hello.s</td>
+<td>ASCII汇编文本，包含_main和_add标签及ARM64指令</td>
+</tr>
+<tr>
+<td>汇编</td>
+<td>hello.s</td>
+<td>hello.o</td>
+<td>gcc -c hello.s -o hello.o</td>
+<td>Mach-O 64-bit object arm64；定义_add、_main，未定义_printf；存在重定位记录</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>hello.o及所需库</td>
+<td>hello_from_o</td>
+<td>gcc hello.o -o hello_from_o</td>
+<td>成功输出问候语与加法结果；Mach-O arm64可执行文件；依赖libSystem</td>
+</tr>
+</tbody></table>
+<h3>3.1 预处理与行标记（已完成）</h3>
+<p>执行命令：</p>
+<pre><code class="language-bash">gcc -E hello.c -o hello.i
+wc -l hello.c hello.i
+head -10 hello.i
+grep -n &#39;Hello, Compiler!&#39; hello.i
+grep -c &#39;^#&#39; hello.i
+gcc -E -P hello.c -o hello_no_markers.i
+head -10 hello_no_markers.i
+grep -c &#39;^#&#39; hello_no_markers.i
+</code></pre>
+<p>实际结果：<code>hello.c</code> 为12行，<code>hello.i</code> 为578行。<code>hello.i</code> 第576行出现以下代码：</p>
+<pre><code class="language-c">printf(&quot;%s %d + %d = %d\n&quot;, &quot;Hello, Compiler!&quot;, x, y, add(x, y));
+</code></pre>
+<p><code>GREETING</code> 已替换为字符串字面量，说明宏展开完成。预处理文件开头包含指向原源文件、编译器内建内容以及SDK中 <code>stdio.h</code>、<code>_stdio.h</code> 等文件的行标记，例如：</p>
+<pre><code class="language-text"># 1 &quot;hello.c&quot;
+# 1 &quot;&lt;built-in&gt;&quot; 1
+# 1 &quot;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/stdio.h&quot; 1 3 4
+</code></pre>
+<p><code>grep -c &#39;^#&#39; hello.i</code> 输出142。加入 <code>-P</code> 后，<code>hello_no_markers.i</code> 的开头显示 <code>typedef signed char __int8_t;</code> 等头文件展开内容，以 <code>#</code> 开头的行数为0。</p>
+<p>结果分析：<code>-E</code> 在预处理后停止，输出仍是C文本。头文件展开使行数增加，宏引用替换为其定义内容；行数取决于平台、SDK和头文件版本。预处理产物中的 <code>#</code> 行用于记录来源文件和行号，不应直接理解为尚未处理的 <code>#include</code>。<code>-P</code> 抑制这些行标记，头文件展开后的声明仍然保留。</p>
+<h3>3.2 编译生成汇编代码（已完成）</h3>
+<p>执行命令：</p>
+<pre><code class="language-bash">gcc -S hello.i -o hello.s
+file hello.s
+grep -A 12 -E &#39;^_?main:&#39; hello.s
+grep -A 12 -E &#39;^_?add:&#39; hello.s
+</code></pre>
+<p>文件类型实际输出：</p>
+<pre><code class="language-text">hello.s: assembler source text, ASCII text
+</code></pre>
+<p>在文件中找到 <code>_main:</code> 与 <code>_add:</code> 标签。<code>_main</code> 开头包含 <code>sub sp, sp, #80</code>、保存寄存器等指令；<code>_add</code> 的关键指令如下：</p>
+<pre><code class="language-asm">_add:
+    sub sp, sp, #16
+    str w0, [sp, #12]
+    str w1, [sp, #8]
+    ldr w8, [sp, #12]
+    ldr w9, [sp, #8]
+    add w0, w8, w9
+    add sp, sp, #16
+    ret
+</code></pre>
+<p>结果分析：<code>-S</code> 使工具链在生成汇编代码后停止。输入是预处理后的C文本，输出是可阅读的ARM64汇编文本。<code>_add</code> 中的 <code>str</code>、<code>ldr</code> 保存和读取参数，<code>add w0, w8, w9</code> 计算和并放入返回值寄存器，<code>ret</code> 返回调用位置。<code>.cfi_*</code> 是描述调用帧信息的汇编指令性标记，不是CPU执行的机器指令。此时尚未生成目标文件。</p>
+<h3>3.3 汇编生成目标文件（已完成）</h3>
+<p>执行命令：</p>
+<pre><code class="language-bash">gcc -c hello.s -o hello.o
+file hello.o
+nm hello.o
+otool -rv hello.o
+</code></pre>
+<p>文件类型和主要符号的实际输出：</p>
+<pre><code class="language-text">hello.o: Mach-O 64-bit object arm64
+0000000000000000 T _add
+0000000000000020 T _main
+                 U _printf
+00000000000000a8 s l_.str
+00000000000000b9 s l_.str.1
+</code></pre>
+<p><code>otool -rv</code> 显示 <code>(__TEXT,__text)</code> 中有6条重定位记录：</p>
+<table>
+<thead>
+<tr>
+<th>地址偏移</th>
+<th>类型</th>
+<th>引用符号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>00000094</td>
+<td>BR26</td>
+<td>_printf</td>
+</tr>
+<tr>
+<td>00000090</td>
+<td>PAGOF12</td>
+<td>l_.str</td>
+</tr>
+<tr>
+<td>0000008c</td>
+<td>PAGE21</td>
+<td>l_.str</td>
+</tr>
+<tr>
+<td>00000074</td>
+<td>PAGOF12</td>
+<td>l_.str.1</td>
+</tr>
+<tr>
+<td>00000070</td>
+<td>PAGE21</td>
+<td>l_.str.1</td>
+</tr>
+<tr>
+<td>00000060</td>
+<td>BR26</td>
+<td>_add</td>
+</tr>
+</tbody></table>
+<p>此外，<code>(__LD,__compact_unwind)</code> 中有2条指向代码段的重定位记录，用于相关展开信息的地址处理。</p>
+<p>结果分析：汇编器将汇编文本转换为含机器代码的Mach-O目标文件。<code>T</code> 表示代码段中已定义的符号，<code>U _printf</code> 表示本目标文件引用了但没有定义 <code>printf</code>，需在链接时结合系统库处理。<code>BR26</code> 用于相关分支/调用引用，<code>PAGE21</code> 与 <code>PAGOF12</code> 用于相关按页寻址的地址引用。即使 <code>_add</code> 已在本目标文件定义，其调用仍可保留重定位记录，供链接器结合最终布局处理。目标文件含符号和重定位信息，尚不是本实验最终可运行的程序。</p>
+<h3>3.4 段信息、链接与驱动程序调用（本机已完成）</h3>
+<p><code>otool -l hello.o</code> 显示三个节：<code>__TEXT,__text</code> 大小0xa8、6条重定位；<code>__TEXT,__cstring</code> 大小0x22；<code>__LD,__compact_unwind</code> 大小0x40、2条重定位。前两者分别保存代码和字符串，后者包含栈展开相关信息。</p>
+<pre><code class="language-bash">gcc hello.o -o hello_from_o
+./hello_from_o
+file hello_from_o
+otool -L hello_from_o
+</code></pre>
+<p>实际输出为 <code>Hello, Compiler! 2 + 3 = 5</code>；文件类型为 <code>Mach-O 64-bit executable arm64</code>，依赖 <code>/usr/lib/libSystem.B.dylib</code>。链接后的程序可以运行。</p>
+<pre><code class="language-bash">gcc -c add.c -o add.o
+gcc -c main.c -o main.o
+gcc add.o -o no_main
+gcc main.o add.o -o two_files
+./two_files
+</code></pre>
+<p>单独链接 <code>add.o</code> 失败，报 <code>Undefined symbols for architecture arm64: &quot;_main&quot;</code>，退出码1；链接 <code>main.o add.o</code> 成功，运行输出 <code>3 + 5 = 8</code>。链接需要解析符号并组合目标文件和库，不能只按源文件数量判断其作用。</p>
+<p>执行 <code>gcc -### hello.c -o hello_trace</code>，实际计划包括 <code>clang -cc1 ... -emit-obj</code> 和 <code>ld ... -lSystem</code>。这里的 <code>clang -cc1</code> 是Clang内部前端模式，不是GNU GCC独立的 <code>cc1</code> 工具。默认调用计划未显示独立 <code>as</code>，反映本机Clang使用集成汇编器的组织方式。该选项只打印计划，不执行编译；执行后检查未生成 <code>hello_trace</code>。完整输出保存在操作日志中。</p>
+<p>四阶段为预处理、编译、汇编、链接；<code>.c/.i/.s/.o/可执行文件</code> 是五种文件类型。词法、语法、语义分析及优化属于编译器内部工作。GNU GCC通常涉及 <code>cc1</code>、<code>as</code>、<code>collect2/ld</code>，本次另建Alpine Linux虚拟机取得GNU GCC实测记录，见下一节；两套环境的结果分开记录。</p>
+<h3>3.5 GNU GCC在Linux上的补测（已完成）</h3>
+<p>为补齐GNU GCC内部工具观察，安装Lima并创建独立的Alpine Linux 3.23 aarch64虚拟机（2核、2GiB内存、8GiB虚拟磁盘，未挂载Mac目录）。安装GNU GCC、binutils等工具后，通过标准输入复制源码，在 <code>/tmp/compiler_project1</code> 中运行实验。虚拟机与Mac环境的产物分别保存，Linux文件置于配套包 <code>Linux阶段产物/</code>。</p>
+<p>实际编译器版本：<code>gcc (Alpine 15.2.0) 15.2.0</code>。</p>
+<pre><code class="language-bash">gcc -E hello.c -o hello.i
+gcc -S hello.i -o hello.s
+gcc -c hello.s -o hello.o
+file hello.o
+nm hello.o
+objdump -h hello.o
+objdump -r hello.o
+gcc hello.o -o hello_from_o
+./hello_from_o
+file hello_from_o
+ldd hello_from_o
+gcc -### hello.c -o hello_trace
+test ! -e hello_trace
+</code></pre>
+<p>实际记录的关键结果：</p>
+<p><code>wc -l hello.c hello.i</code>：</p>
+<pre><code class="language-text">       12 hello.c
+      186 hello.i
+      198 total
+</code></pre>
+<p><code>file hello.o</code>：</p>
+<pre><code class="language-text">hello.o: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), not stripped
+</code></pre>
+<p><code>nm hello.o</code>：</p>
+<pre><code class="language-text">0000000000000000 T add
+0000000000000020 T main
+                 U printf
+</code></pre>
+<p><code>objdump -r hello.o</code>：</p>
+<pre><code class="language-text">
+hello.o:     file format elf64-littleaarch64
+
+RELOCATION RECORDS FOR [.text]:
+OFFSET           TYPE              VALUE
+0000000000000040 R_AARCH64_CALL26  add
+0000000000000050 R_AARCH64_ADR_PREL_PG_HI21  .rodata
+0000000000000054 R_AARCH64_ADD_ABS_LO12_NC  .rodata
+0000000000000058 R_AARCH64_ADR_PREL_PG_HI21  .rodata+0x0000000000000018
+000000000000005c R_AARCH64_ADD_ABS_LO12_NC  .rodata+0x0000000000000018
+0000000000000060 R_AARCH64_CALL26  printf
+
+
+RELOCATION RECORDS FOR [.eh_frame]:
+OFFSET           TYPE              VALUE
+000000000000001c R_AARCH64_PREL32  .text
+0000000000000034 R_AARCH64_PREL32  .text+0x0000000000000020
+
+</code></pre>
+<p><code>./hello_from_o</code>：</p>
+<pre><code class="language-text">Hello, Compiler! 2 + 3 = 5
+</code></pre>
+<p><code>file hello_from_o</code>：</p>
+<pre><code class="language-text">hello_from_o: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-aarch64.so.1, BuildID[sha1]=d2b3fb30aacc4c085c53b7cde8449b7ebe7f59e6, with debug_info, not stripped
+</code></pre>
+<p><code>ldd hello_from_o</code>：</p>
+<pre><code class="language-text">	/lib/ld-musl-aarch64.so.1 (0xffffa6480000)
+	libc.musl-aarch64.so.1 =&gt; /lib/ld-musl-aarch64.so.1 (0xffffa6480000)
+</code></pre>
+<p><code>gcc -###</code> 计划调用了GNU GCC的 <code>cc1</code>、GNU汇编器 <code>as</code>，以及 <code>collect2</code> 链接驱动（其后调用链接器完成链接）。这与Mac Clang的 <code>clang -cc1</code> 及集成汇编器的组织方式不同。<code>test ! -e hello_trace</code> 退出码0，确认该打印命令未生成目标程序。内部命令完整参数和实际路径保留在GNU GCC补测日志。</p>
+<p>分别生成 <code>add.o</code> 与 <code>main.o</code> 后，单独链接 <code>add.o</code> 得到缺少 <code>main</code> 的预期错误；联合链接成功，运行输出 <code>3 + 5 = 8</code>。Linux的符号通常为 <code>main/add/printf</code>，与Mac的下划线前缀显示不同。</p>
+<p>此环境使用musl而非glibc，目标文件格式为ELF而非Mach-O；库路径、预处理行数、重定位类型与Mac不同属于平台差异，不能照搬一种平台的具体输出。</p>
+<h2>四、编译选项实验（任务1.3，已完成本机实验）</h2>
+<p>以下操作由AI代为运行，全部数据来自本机实测；完整命令、输出和退出码见配套日志。各源码均保存在实验目录。</p>
+<h3>4.1 优化等级对比</h3>
+<p><code>loop.c</code> 使用任务书的求和逻辑、<code>long long</code> 和 <code>clock()</code>，N为10000000，未添加 <code>volatile</code>。分别用 <code>gcc -O0/-O1/-O2/-O3</code> 生成程序，用相同等级加 <code>-S</code> 生成汇编。每个版本运行5次，20次输出均为 <code>sum = 100000000000000</code>，满足N²校验。</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>文件大小/字节</th>
+<th>汇编行数</th>
+<th>第1次/s</th>
+<th>第2次/s</th>
+<th>第3次/s</th>
+<th>第4次/s</th>
+<th>第5次/s</th>
+<th>中位数/s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>-O0</td>
+<td>33560</td>
+<td>101</td>
+<td>0.021035</td>
+<td>0.008091</td>
+<td>0.00649</td>
+<td>0.005707</td>
+<td>0.005438</td>
+<td>0.00649</td>
+</tr>
+<tr>
+<td>-O1</td>
+<td>33560</td>
+<td>84</td>
+<td>3e-06</td>
+<td>2e-06</td>
+<td>2e-06</td>
+<td>2e-06</td>
+<td>1e-06</td>
+<td>2e-06</td>
+</tr>
+<tr>
+<td>-O2</td>
+<td>33560</td>
+<td>84</td>
+<td>4e-06</td>
+<td>1e-06</td>
+<td>3e-06</td>
+<td>2e-06</td>
+<td>2e-06</td>
+<td>2e-06</td>
+</tr>
+<tr>
+<td>-O3</td>
+<td>33560</td>
+<td>86</td>
+<td>2e-06</td>
+<td>1e-06</td>
+<td>1e-06</td>
+<td>1e-06</td>
+<td>2e-06</td>
+<td>1e-06</td>
+</tr>
+</tbody></table>
+<p>本机编译器为Apple Clang 21.0.0，架构arm64，处理器Apple M5。四种优化等级的可执行文件大小相同，但汇编行数不同，说明文件整体大小还受文件格式、布局和对齐等因素影响，不能只根据大小判断是否优化。</p>
+<p>检查 <code>loop_O1.s</code>，两次 <code>_clock</code> 调用之间没有原来的求和循环，后续直接构造求和常量，说明循环已被化简。O1、O2、O3的循环区间计时均在1—4微秒附近，应标注“无法可靠区分”，不能用中位数的微小差别判定O3必然更快。本实验的优化效果包含编译期计算，不能代表一般程序性能。<code>clock()</code> 记录循环区间的CPU时间；终端 <code>time</code> 可另行记录整个进程的real/user/sys时间，两者范围与含义不同。</p>
+<h3>4.2 警告与错误</h3>
+<p>对 <code>warn.c</code> 执行 <code>gcc -O1 -Wall -Wextra -c warn.c -o warn.o</code>，得到5条警告，退出码0；添加 <code>-Werror</code> 后得到5条错误，退出码1。未链接运行错误程序。</p>
+<table>
+<thead>
+<tr>
+<th>诊断类别</th>
+<th>原因</th>
+<th>修复</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>-Wreturn-type</td>
+<td>非void函数缺少返回值</td>
+<td>添加 <code>return 0;</code></td>
+</tr>
+<tr>
+<td>-Wparentheses</td>
+<td>将 <code>y=5</code> 的赋值结果作为条件</td>
+<td>按比较意图改为 <code>y==5</code></td>
+</tr>
+<tr>
+<td>-Wformat</td>
+<td><code>%d</code> 与字符串指针不匹配</td>
+<td>改为 <code>%s</code></td>
+</tr>
+<tr>
+<td>-Wunused-variable</td>
+<td>声明unused但未使用</td>
+<td>删除无用变量</td>
+</tr>
+<tr>
+<td>-Wuninitialized</td>
+<td>读取未初始化的x</td>
+<td>初始化为0</td>
+</tr>
+</tbody></table>
+<p>修复版保存在 <code>warn_fixed.c</code>。使用 <code>gcc -O1 -Wall -Wextra -Werror -c warn_fixed.c -o warn_fixed.o</code> 复查，无诊断，退出码0。<code>-Werror</code> 改变警告的处理级别，不会自动修复问题。</p>
+<h3>4.3 调试信息对比</h3>
+<p>分别构建 <code>gcc -O0 test.c -o test_no_gdb</code>、<code>gcc -O0 -g test.c -o test_with_gdb</code>，使用LLDB设置main断点、运行、next和 <code>frame variable x</code>。</p>
+<p>带 <code>-g</code> 的版本在test.c第3行停下，显示源码；一次next后观察到 <code>(int) x = 40</code>，再次next后为 <code>(int) x = 42</code>。无 <code>-g</code> 的版本仍能按main符号设置断点，但显示汇编，next表现为指令级步进；查询x时报 <code>use of undeclared identifier &#39;x&#39;</code>。因此无调试信息不等于完全不能调试，但缺少源码和局部变量信息会增加分析难度。</p>
+<h3>4.4 条件编译</h3>
+<pre><code class="language-bash">gcc -O0 test.c -o test_off
+./test_off
+gcc -O0 -DDEBUG test.c -o test_on
+./test_on
+</code></pre>
+<p>未定义DEBUG时实际输出 <code>answer = 42</code>；定义DEBUG时依次输出 <code>[DEBUG] x = 42</code> 和 <code>answer = 42</code>。DEBUG控制 <code>#ifdef</code> 中的代码是否参与编译；<code>-g</code> 控制调试信息生成，二者用途不同。</p>
+<h2>五、Lex/Flex工具入门（任务1.4，AI实现并测试）</h2>
+<h3>5.1 工具工作流与来源</h3>
+<p><code>demo.l</code> 为指南示例，实际运行输出 <code>INT: 123</code> 和 <code>INT: 456</code>。<code>.l</code> 文件包含定义区、规则区和用户代码区，以两个 <code>%%</code> 分隔。Flex生成C源码，C编译器将其构建为识别程序。</p>
+<p><code>numbers.l</code>、<code>mini_c.l</code> 和规则顺序对照文件由AI编写，预测也由AI在运行前记录；尚不能视为本人独立完成规则或预测。生成C文件采用独立名称，保留原 <code>lex.yy.c</code>。每个文件使用 <code>%option noyywrap</code>。</p>
+<h3>5.2 数字规则</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>正规式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>FLOAT</td>
+<td><code>[0-9]+\.[0-9]+</code></td>
+</tr>
+<tr>
+<td>HEX</td>
+<td><code>0[xX][0-9a-fA-F]+</code></td>
+</tr>
+<tr>
+<td>OCT</td>
+<td><code>0[0-7]+</code></td>
+</tr>
+<tr>
+<td>DEC</td>
+<td><code>0</code> 或 <code>[1-9][0-9]*</code></td>
+</tr>
+</tbody></table>
+<p>跳过空白，其他字符输出UNHANDLED。负号不包含在数字规则中。构建命令为 <code>flex -o numbers_lex.c numbers.l</code>、<code>gcc numbers_lex.c -o numbers</code>。</p>
+<h3>5.3 关键字与标识符规则</h3>
+<p>关键字为 <code>int|if|while</code>，先于标识符规则 <code>[a-zA-Z_][a-zA-Z0-9_]*</code>；整数为 <code>[0-9]+</code>。空白跳过，其余字符提示UNHANDLED。<code>mini_c_id_first.l</code> 将标识符规则移到关键字之前，用于对照。</p>
+<h3>5.4 预测与实际测试</h3>
+<p><strong>程序：numbers；输入：<code>123 0x1F 075 3.14 0</code></strong></p>
+<p>AI运行前预测：DEC 123; HEX 0x1F; OCT 075; FLOAT 3.14; DEC 0。</p>
+<p>实际输出：</p>
+<pre><code class="language-text">DEC: 123
+HEX: 0x1F
+OCT: 075
+FLOAT: 3.14
+DEC: 0
+</code></pre>
+<p><strong>程序：numbers；输入：<code>08 0x</code></strong></p>
+<p>AI运行前预测：DEC 0; DEC 8; DEC 0; UNHANDLED x。</p>
+<p>实际输出：</p>
+<pre><code class="language-text">DEC: 0
+DEC: 8
+DEC: 0
+UNHANDLED: x
+</code></pre>
+<p><strong>程序：numbers；输入：<code>.5 -12 00 0Xf 1.</code></strong></p>
+<p>AI运行前预测：UNHANDLED .; DEC 5; UNHANDLED -; DEC 12; OCT 00; HEX 0Xf; DEC 1; UNHANDLED .。</p>
+<p>实际输出：</p>
+<pre><code class="language-text">UNHANDLED: .
+DEC: 5
+UNHANDLED: -
+DEC: 12
+OCT: 00
+HEX: 0Xf
+DEC: 1
+UNHANDLED: .
+</code></pre>
+<p><strong>程序：mini_c；输入：<code>int integer if ifx while while2 _x 42</code></strong></p>
+<p>AI运行前预测：KW int; ID integer; KW if; ID ifx; KW while; ID while2; ID _x; INT 42。</p>
+<p>实际输出：</p>
+<pre><code class="language-text">KW: int
+ID: integer
+KW: if
+ID: ifx
+KW: while
+ID: while2
+ID: _x
+INT: 42
+</code></pre>
+<p><strong>程序：mini_c_id_first；输入：<code>int integer if ifx while while2 _x 42</code></strong></p>
+<p>AI运行前预测：ID int; ID integer; ID if; ID ifx; ID while; ID while2; ID _x; INT 42。</p>
+<p>实际输出：</p>
+<pre><code class="language-text">ID: int
+ID: integer
+ID: if
+ID: ifx
+ID: while
+ID: while2
+ID: _x
+INT: 42
+</code></pre>
+<p><strong>程序：mini_c；输入：<code>intx int_ if1 while_</code></strong></p>
+<p>AI运行前预测：全部为ID，反驳关键字总是优先的误解。</p>
+<p>实际输出：</p>
+<pre><code class="language-text">ID: intx
+ID: int_
+ID: if1
+ID: while_
+</code></pre>
+<p>所有最终测试结果与预测一致。<code>08</code> 被切分为两个DEC，<code>0x</code> 被切分为DEC和未处理字符；这不代表整个输入是合法数字。<code>.5</code> 和 <code>1.</code> 不满足小数点两侧都有数字的规则，负号单独提示未处理。</p>
+<p>Flex先选择匹配文本最长的规则，长度相同时选择较早的规则。因此integer、ifx、while2整体识别为ID，即使关键字规则在前也不会拆开。交换规则顺序后，int、if、while也变为ID，因为两条规则匹配长度相同。自测反例 <code>intx int_ if1 while_</code> 全部为ID，反驳“关键字规则放前面就总是先截取关键字”的误解。规则顺序对照文件的Flex构建可能提示后置关键字规则无法匹配，这是其被标识符规则覆盖的预期结果。</p>
+<p>正规式描述字符模式，Flex借助自动机识别连续输入。识别结果只是词法单元序列，本实验尚未实现语法分析或完整非法数字诊断。</p>
+<h2>六、思政融合：国产编译器调研（AI撰写，供本人复核）</h2>
+<h3>6.1 调研对象与资料范围</h3>
+<p>本次选择华为毕昇编译器，重点阅读版本2.1.0的用户指南，并参考openEuler社区关于编译技术协同的官方报道。这里的版本是明确的调研样本，不声称代表2026年的最新版本。根据用户指南，毕昇面向鲲鹏平台，基于LLVM，支持C、C++和Fortran，文档所列环境为AArch64 Linux；C/C++使用Clang，Fortran使用Flang。[1] 这说明了解一款编译器时，需要同时确认语言、目标架构和运行环境，不能仅凭名称判断是否适合本机。</p>
+<h3>6.2 工具链与可核查技术特征</h3>
+<p>该版本提供端到端编译需要的工具与库；用户指南列出了通过 <code>-flto</code> 启用链接时优化的方法。[1] 从本项目的观察出发，可以把LTO理解为在链接环节利用更大范围的程序信息进行优化的机制。本实验的多文件程序表明，每个源文件能够分别生成目标文件，而链接时才将它们组合起来。若只在单个编译单元内分析，部分跨文件关系不容易利用；跨越这种边界进行分析，是进一步优化的重要思路。这段联系属于对实验与资料的分析，本次没有在毕昇环境中测量LTO效果。</p>
+<p>openEuler的官方报道展示了编译器团队与上游开源社区及应用团队协作的方向，也介绍了围绕具体应用开展优化的实践。[2] 由此可以看到，编译器的工程价值不仅取决于能否编译一个示例，还与真实软件、处理器特性和生态适配有关。不能把某个场景中的收益直接套用到所有程序，也不能忽略测量条件。</p>
+<h3>6.3 联系本项目的思考与局限</h3>
+<p>本项目最直接的启发是，驱动程序名称不能代替工具身份。本机执行gcc时实际上调用Apple Clang，文件格式是Mach-O；而本次调研样本列出的部署环境属于AArch64 Linux。二者即使都涉及Arm架构，也不意味着二进制可以直接互换。操作系统接口、运行库、链接器和文件格式都会影响程序构建与运行。因此，在讨论国产工具链迁移时，应先建立清晰的环境清单，再逐步检查源码、编译选项、库依赖和测试结果。</p>
+<p>另一个需要重视的问题是正确性和性能之间的关系。本实验中，高优化等级把求和循环化简，运行结果仍然正确，但计时已接近分辨率，无法可靠比较几个优化版本。对于面向实际业务的工具链评估，也应保留参考结果、代表性数据和回归测试，再讨论时间与空间收益。如果只看一个“更快”的数字，而不说明输入、编译器版本和测量方式，就很难让别人复现或判断结论。这种基于证据的态度，比简单堆叠优化选项更有实际意义。</p>
+<p>从基础软件建设角度看，编译器连接程序语言、操作系统和处理器，其质量影响上层软件能否稳定、高效地运行。参与开源协作、完善测试和文档、修复兼容性问题，都需要长期积累。对学生而言，可以从准确记录一次错误、解释一条重定位记录、为词法规则补充边界测试开始，逐渐形成对基础软件的理解。国产编译技术的发展也需要可验证的工程成果，而不是缺少证据的性能宣传。</p>
+<p>本次只完成资料调研，没有安装或运行毕昇，不能把本机Clang的实验结果当作毕昇性能。后续若具备适配的Linux环境，可复用本项目源码，先核对语言行为，再测试多文件链接和优化等级，并记录版本、架构、命令与结果。这是后续验证方案，不属于已经完成的体验。以上思考由AI起草，需本人理解后结合自己的实际收获修改。</p>
+<h3>6.4 参考文献</h3>
+<p>[1] 华为技术有限公司：《毕昇编译器2.1.0用户指南》，文档版本01，2021-12-30，重点参考第1、2章及第3.4节。<a href="https://repo.oepkgs.net/openEuler/kunpeng/archive/compiler/bisheng_compiler/%E6%AF%95%E6%98%87%E7%BC%96%E8%AF%91%E5%99%A82.1.0%20%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97.pdf">https://repo.oepkgs.net/openEuler/kunpeng/archive/compiler/bisheng_compiler/毕昇编译器2.1.0%20用户指南.pdf</a> ，访问日期：2026-10-20。</p>
+<p>[2] openEuler社区：《HC2023｜融合编译，协同优化，释放多样算力最大性能》，2023-09-28。<a href="https://www.openeuler.org/zh/news/20230928-HCcompiler/20230928-HCcompiler">https://www.openeuler.org/zh/news/20230928-HCcompiler/20230928-HCcompiler</a> ，访问日期：2026-10-20。</p>
+<h2>七、综合反思（AI归纳，待本人理解复核）</h2>
+<p>本项目贯通了C源码、预处理文本、汇编、目标文件和可执行文件。语法错误发生在编译分析过程中，缺少add或main的错误出现在链接过程中，依据实际诊断能更准确地判断问题所在。目标文件中尚未定义的外部符号不必然是错误，应结合链接需要的库和其他目标文件判断。</p>
+<p>编译选项实验说明，优化效果应同时结合代码和实测数据解释，不能假定优化等级越高文件越小或每次计时越短；调试信息与条件编译宏也承担不同职责。Flex实验中最有启发的现象是规则顺序只在等长匹配时决定优先级，较长标识符不会因为包含关键字前缀就被拆开。</p>
+<p>目前最大的待办是本人理解与复现AI完成的部分，尤其是优化汇编、重定位和最长匹配；GNU GCC在Linux上的内部工具观察已补齐。以上为实验事实的归纳，个人“最有趣环节”“最大收获”应在理解后自行确认与调整。</p>
+<h2>八、AI使用声明</h2>
+<ul>
+<li>使用工具：Codex（OpenAI）。</li>
+<li>使用范围：任务书总结、步骤引导、已有结果解释、报告整理；任务1.2后半及1.3的实际运行、诊断修复；numbers.l和mini_c.l及对照版规则编写、运行前预测、边界测试；官方资料检索及调研正文起草。</li>
+<li>使用比例：后续新增代码、预测和报告正文主要由AI完成；整体使用比例粗略估计约90%（包含后续操作、代码和报告文字；按实际参与范围估计，提交前由本人核定）。</li>
+<li>独立解释所有关键代码段：尚未确认，后续本人理解并复现后填写。</li>
+<li>来源区分：check.c、demo.l、hello.c及基础实验逻辑来自课程材料；后续规则与修复代码由AI辅助生成；运行数据为本机实际结果。AI辅助部分不表述为本人独立实现。</li>
+</ul>
+<h2>九、提交前检查</h2>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> 本机环境自检、C编译运行、语法修复、多文件链接完成。</li>
+<li><input checked="" disabled="" type="checkbox"> 本机四阶段、段信息、符号、重定位、依赖和Clang调用计划完成。</li>
+<li><input checked="" disabled="" type="checkbox"> 四个编译选项实验完成，优化版本各运行5次，记录中位数。</li>
+<li><input checked="" disabled="" type="checkbox"> Flex数字分类、关键字与标识符、两组边界测试、规则顺序对比和反例完成。</li>
+<li><input checked="" disabled="" type="checkbox"> 国产编译器调研正文800字以上，含两条官方资料来源及访问日期。</li>
+<li><input checked="" disabled="" type="checkbox"> 已在Alpine Linux虚拟机完成GNU GCC内部工具实测，导出ELF产物及原始日志。</li>
+<li><input checked="" disabled="" type="checkbox"> 已补全部实验的输出整理网页与截图凭证，附完整日志；非原终端截图。</li>
+<li><input disabled="" type="checkbox"> 姓名、学号、班级由本人填写，群内打卡由本人确认。</li>
+<li><input disabled="" type="checkbox"> 本人理解并复现AI完成的操作，确认个人反思与AI使用比例。</li>
+<li><input disabled="" type="checkbox"> 按课程要求在上机结束后1周内提交，具体日期以通知为准。</li>
+</ul>
+<h2>附录：实验可视凭证</h2>
+<p>下列图片为实际命令输出整理网页的截图，与配套原始日志对应，明确不作为原终端截图。如课程要求原终端截图，需在终端复现并截取。</p>
+<h3>01-环境与自检</h3>
+<p><img src="%E5%AE%9E%E9%AA%8C%E5%87%AD%E8%AF%81/01-%E7%8E%AF%E5%A2%83%E4%B8%8E%E8%87%AA%E6%A3%80.jpg" alt="01-环境与自检"></p>
+<h3>02-运行与错误修复</h3>
+<p><img src="%E5%AE%9E%E9%AA%8C%E5%87%AD%E8%AF%81/02-%E8%BF%90%E8%A1%8C%E4%B8%8E%E9%94%99%E8%AF%AF%E4%BF%AE%E5%A4%8D.jpg" alt="02-运行与错误修复"></p>
+<h3>03-阶段产物</h3>
+<p><img src="%E5%AE%9E%E9%AA%8C%E5%87%AD%E8%AF%81/03-%E9%98%B6%E6%AE%B5%E4%BA%A7%E7%89%A9.jpg" alt="03-阶段产物"></p>
+<h3>04-Flex边界与顺序</h3>
+<p><img src="%E5%AE%9E%E9%AA%8C%E5%87%AD%E8%AF%81/04-Flex%E8%BE%B9%E7%95%8C%E4%B8%8E%E9%A1%BA%E5%BA%8F.jpg" alt="04-Flex边界与顺序"></p>
+<h3>05-优化与诊断</h3>
+<p><img src="%E5%AE%9E%E9%AA%8C%E5%87%AD%E8%AF%81/05-%E4%BC%98%E5%8C%96%E4%B8%8E%E8%AF%8A%E6%96%AD.jpg" alt="05-优化与诊断"></p>
+<h3>06-调试与条件编译</h3>
+<p><img src="%E5%AE%9E%E9%AA%8C%E5%87%AD%E8%AF%81/06-%E8%B0%83%E8%AF%95%E4%B8%8E%E6%9D%A1%E4%BB%B6%E7%BC%96%E8%AF%91.jpg" alt="06-调试与条件编译"></p>
+<h3>07-GNU-GCC补测</h3>
+<p><img src="%E5%AE%9E%E9%AA%8C%E5%87%AD%E8%AF%81/07-GNU-GCC%E8%A1%A5%E6%B5%8B.jpg" alt="GNU GCC实测凭证"></p>
+</body></html>

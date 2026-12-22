@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>项目二实际验收结果</title><style>body{font:18px -apple-system,sans-serif;color:#17232c;background:white;margin:28px 40px}h1{font-size:28px}pre{font:15px Menlo,monospace;line-height:1.55;white-space:pre-wrap}p{font-size:16px}section{border-top:1px solid #bbb;padding-top:16px}</style><h1>项目二实际验收结果</h1><p>执行入口：一键验收.command。下方内容直接读取本次保存的运行日志。</p><pre>项目二词法分析器 一键验收
+2026-11-17 14:03:22 CST
+arm64
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+GNU Make 3.81
+dot - graphviz version 16.1.1 (20261108.1752)
+</pre><section><pre>rm -f demo check_environment visualize test_lab test_lab_sanitize
+
+=== 三项核心算法与必做用例 ===
+CASE a NFA=2 EDGES=1 DFA=2 MIN=2 BOUNDED=7 EXACT=PASS MINIMAL=PASS PASS
+CASE a|b NFA=6 EDGES=6 DFA=3 MIN=2 BOUNDED=127 EXACT=PASS MINIMAL=PASS PASS
+CASE ab NFA=4 EDGES=3 DFA=3 MIN=3 BOUNDED=127 EXACT=PASS MINIMAL=PASS PASS
+CASE a* NFA=4 EDGES=5 DFA=2 MIN=1 BOUNDED=7 EXACT=PASS MINIMAL=PASS PASS
+CASE (a|b)* NFA=8 EDGES=10 DFA=3 MIN=1 BOUNDED=127 EXACT=PASS MINIMAL=PASS PASS
+CASE (a|b)*abb NFA=14 EDGES=16 DFA=5 MIN=4 BOUNDED=127 EXACT=PASS MINIMAL=PASS PASS
+CASE (ab|c)* NFA=10 EDGES=12 DFA=4 MIN=2 BOUNDED=1093 EXACT=PASS MINIMAL=PASS PASS
+CASE (a|b)c NFA=8 EDGES=8 DFA=4 MIN=3 BOUNDED=1093 EXACT=PASS MINIMAL=PASS PASS
+RANDOM_DFA seed=20261117 trials=100 equivalence/minimality checked
+SUMMARY checks=12164 samples=55 bounded=2858 failures=0
+
+=== 独立参照与状态图 ===
+SUMMARY {&quot;seed&quot;: 20261117, &quot;patterns&quot;: 94, &quot;words_per_pattern&quot;: 126, &quot;comparisons&quot;: 11844, &quot;failures&quot;: 0}
+SUMMARY graphs=24 failures=0
+
+=== 主例识别结果 ===
+states: NFA=14 DFA=5 MIN=4
+&quot;abb&quot;: 1 1 1
+&quot;aabb&quot;: 1 1 1
+&quot;bababb&quot;: 1 1 1
+&quot;ababb&quot;: 1 1 1
+&quot;ab&quot;: 0 0 0
+&quot;abba&quot;: 0 0 0
+&quot;aab&quot;: 0 0 0
+&quot;abbb&quot;: 0 0 0
+&quot;&quot;: 0 0 0
+
+全部检查通过。图片在“可视化”，完整日志在“测试记录”。
+</pre></section></html>

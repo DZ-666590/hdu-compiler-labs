@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "variables": [],
+  "functions": [
+    {
+      "name": "main",
+      "result": "int",
+      "params": []
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"regex":"a","nfa":{"count":2,"start":0,"accept":1,"edges":[[0,"a",1]]},"dfa":{"count":2,"start":0,"alphabet":["a"],"final":[0,1],"next":[[1],[-1]]},"min":{"count":2,"start":0,"alphabet":["a"],"final":[0,1],"next":[[1],[-1]]},"subsets":[[0],[1]],"old_to_new":[0,1]}

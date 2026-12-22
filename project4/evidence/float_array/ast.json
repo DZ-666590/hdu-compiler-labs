@@ -1,0 +1,906 @@
+{
+  "items": [
+    {
+      "base": "float",
+      "name": {
+        "kind": "IDENT",
+        "text": "sum",
+        "pos": {
+          "line": 1,
+          "column": 7
+        }
+      },
+      "params": [
+        {
+          "base": "float",
+          "definition": {
+            "name": {
+              "kind": "IDENT",
+              "text": "a",
+              "pos": {
+                "line": 1,
+                "column": 17
+              }
+            },
+            "dims": [
+              null,
+              {
+                "kind": "number",
+                "token": {
+                  "kind": "INTEGER",
+                  "text": "3",
+                  "pos": {
+                    "line": 1,
+                    "column": 21
+                  }
+                },
+                "args": []
+              }
+            ],
+            "init": null
+          }
+        },
+        {
+          "base": "int",
+          "definition": {
+            "name": {
+              "kind": "IDENT",
+              "text": "n",
+              "pos": {
+                "line": 1,
+                "column": 28
+              }
+            },
+            "dims": [],
+            "init": null
+          }
+        }
+      ],
+      "body": {
+        "kind": "block",
+        "token": {
+          "kind": "{",
+          "text": "{",
+          "pos": {
+            "line": 1,
+            "column": 30
+          }
+        },
+        "items": [
+          {
+            "base": "int",
+            "const": false,
+            "definitions": [
+              {
+                "name": {
+                  "kind": "IDENT",
+                  "text": "i",
+                  "pos": {
+                    "line": 1,
+                    "column": 35
+                  }
+                },
+                "dims": [],
+                "init": {
+                  "token": {
+                    "kind": "INTEGER",
+                    "text": "0",
+                    "pos": {
+                      "line": 1,
+                      "column": 37
+                    }
+                  },
+                  "expr": {
+                    "kind": "number",
+                    "token": {
+                      "kind": "INTEGER",
+                      "text": "0",
+                      "pos": {
+                        "line": 1,
+                        "column": 37
+                      }
+                    },
+                    "args": []
+                  },
+                  "items": []
+                }
+              },
+              {
+                "name": {
+                  "kind": "IDENT",
+                  "text": "j",
+                  "pos": {
+                    "line": 1,
+                    "column": 39
+                  }
+                },
+                "dims": [],
+                "init": null
+              }
+            ]
+          },
+          {
+            "base": "float",
+            "const": false,
+            "definitions": [
+              {
+                "name": {
+                  "kind": "IDENT",
+                  "text": "s",
+                  "pos": {
+                    "line": 1,
+                    "column": 47
+                  }
+                },
+                "dims": [],
+                "init": {
+                  "token": {
+                    "kind": "INTEGER",
+                    "text": "0",
+                    "pos": {
+                      "line": 1,
+                      "column": 49
+                    }
+                  },
+                  "expr": {
+                    "kind": "number",
+                    "token": {
+                      "kind": "INTEGER",
+                      "text": "0",
+                      "pos": {
+                        "line": 1,
+                        "column": 49
+                      }
+                    },
+                    "args": []
+                  },
+                  "items": []
+                }
+              }
+            ]
+          },
+          {
+            "kind": "while",
+            "token": {
+              "kind": "while",
+              "text": "while",
+              "pos": {
+                "line": 1,
+                "column": 51
+              }
+            },
+            "items": [
+              {
+                "kind": "binary",
+                "token": {
+                  "kind": "<",
+                  "text": "<",
+                  "pos": {
+                    "line": 1,
+                    "column": 58
+                  }
+                },
+                "args": [
+                  {
+                    "kind": "lval",
+                    "token": {
+                      "kind": "IDENT",
+                      "text": "i",
+                      "pos": {
+                        "line": 1,
+                        "column": 57
+                      }
+                    },
+                    "args": []
+                  },
+                  {
+                    "kind": "lval",
+                    "token": {
+                      "kind": "IDENT",
+                      "text": "n",
+                      "pos": {
+                        "line": 1,
+                        "column": 59
+                      }
+                    },
+                    "args": []
+                  }
+                ]
+              },
+              {
+                "kind": "block",
+                "token": {
+                  "kind": "{",
+                  "text": "{",
+                  "pos": {
+                    "line": 1,
+                    "column": 61
+                  }
+                },
+                "items": [
+                  {
+                    "kind": "assign",
+                    "token": {
+                      "kind": "=",
+                      "text": "=",
+                      "pos": {
+                        "line": 1,
+                        "column": 63
+                      }
+                    },
+                    "items": [
+                      {
+                        "kind": "lval",
+                        "token": {
+                          "kind": "IDENT",
+                          "text": "j",
+                          "pos": {
+                            "line": 1,
+                            "column": 62
+                          }
+                        },
+                        "args": []
+                      },
+                      {
+                        "kind": "number",
+                        "token": {
+                          "kind": "INTEGER",
+                          "text": "0",
+                          "pos": {
+                            "line": 1,
+                            "column": 64
+                          }
+                        },
+                        "args": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "while",
+                    "token": {
+                      "kind": "while",
+                      "text": "while",
+                      "pos": {
+                        "line": 1,
+                        "column": 66
+                      }
+                    },
+                    "items": [
+                      {
+                        "kind": "binary",
+                        "token": {
+                          "kind": "<",
+                          "text": "<",
+                          "pos": {
+                            "line": 1,
+                            "column": 73
+                          }
+                        },
+                        "args": [
+                          {
+                            "kind": "lval",
+                            "token": {
+                              "kind": "IDENT",
+                              "text": "j",
+                              "pos": {
+                                "line": 1,
+                                "column": 72
+                              }
+                            },
+                            "args": []
+                          },
+                          {
+                            "kind": "number",
+                            "token": {
+                              "kind": "INTEGER",
+                              "text": "3",
+                              "pos": {
+                                "line": 1,
+                                "column": 74
+                              }
+                            },
+                            "args": []
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "block",
+                        "token": {
+                          "kind": "{",
+                          "text": "{",
+                          "pos": {
+                            "line": 1,
+                            "column": 76
+                          }
+                        },
+                        "items": [
+                          {
+                            "kind": "assign",
+                            "token": {
+                              "kind": "=",
+                              "text": "=",
+                              "pos": {
+                                "line": 1,
+                                "column": 78
+                              }
+                            },
+                            "items": [
+                              {
+                                "kind": "lval",
+                                "token": {
+                                  "kind": "IDENT",
+                                  "text": "s",
+                                  "pos": {
+                                    "line": 1,
+                                    "column": 77
+                                  }
+                                },
+                                "args": []
+                              },
+                              {
+                                "kind": "binary",
+                                "token": {
+                                  "kind": "+",
+                                  "text": "+",
+                                  "pos": {
+                                    "line": 1,
+                                    "column": 80
+                                  }
+                                },
+                                "args": [
+                                  {
+                                    "kind": "lval",
+                                    "token": {
+                                      "kind": "IDENT",
+                                      "text": "s",
+                                      "pos": {
+                                        "line": 1,
+                                        "column": 79
+                                      }
+                                    },
+                                    "args": []
+                                  },
+                                  {
+                                    "kind": "lval",
+                                    "token": {
+                                      "kind": "IDENT",
+                                      "text": "a",
+                                      "pos": {
+                                        "line": 1,
+                                        "column": 81
+                                      }
+                                    },
+                                    "args": [
+                                      {
+                                        "kind": "lval",
+                                        "token": {
+                                          "kind": "IDENT",
+                                          "text": "i",
+                                          "pos": {
+                                            "line": 1,
+                                            "column": 83
+                                          }
+                                        },
+                                        "args": []
+                                      },
+                                      {
+                                        "kind": "lval",
+                                        "token": {
+                                          "kind": "IDENT",
+                                          "text": "j",
+                                          "pos": {
+                                            "line": 1,
+                                            "column": 86
+                                          }
+                                        },
+                                        "args": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "assign",
+                            "token": {
+                              "kind": "=",
+                              "text": "=",
+                              "pos": {
+                                "line": 1,
+                                "column": 90
+                              }
+                            },
+                            "items": [
+                              {
+                                "kind": "lval",
+                                "token": {
+                                  "kind": "IDENT",
+                                  "text": "j",
+                                  "pos": {
+                                    "line": 1,
+                                    "column": 89
+                                  }
+                                },
+                                "args": []
+                              },
+                              {
+                                "kind": "binary",
+                                "token": {
+                                  "kind": "+",
+                                  "text": "+",
+                                  "pos": {
+                                    "line": 1,
+                                    "column": 92
+                                  }
+                                },
+                                "args": [
+                                  {
+                                    "kind": "lval",
+                                    "token": {
+                                      "kind": "IDENT",
+                                      "text": "j",
+                                      "pos": {
+                                        "line": 1,
+                                        "column": 91
+                                      }
+                                    },
+                                    "args": []
+                                  },
+                                  {
+                                    "kind": "number",
+                                    "token": {
+                                      "kind": "INTEGER",
+                                      "text": "1",
+                                      "pos": {
+                                        "line": 1,
+                                        "column": 93
+                                      }
+                                    },
+                                    "args": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "assign",
+                    "token": {
+                      "kind": "=",
+                      "text": "=",
+                      "pos": {
+                        "line": 1,
+                        "column": 97
+                      }
+                    },
+                    "items": [
+                      {
+                        "kind": "lval",
+                        "token": {
+                          "kind": "IDENT",
+                          "text": "i",
+                          "pos": {
+                            "line": 1,
+                            "column": 96
+                          }
+                        },
+                        "args": []
+                      },
+                      {
+                        "kind": "binary",
+                        "token": {
+                          "kind": "+",
+                          "text": "+",
+                          "pos": {
+                            "line": 1,
+                            "column": 99
+                          }
+                        },
+                        "args": [
+                          {
+                            "kind": "lval",
+                            "token": {
+                              "kind": "IDENT",
+                              "text": "i",
+                              "pos": {
+                                "line": 1,
+                                "column": 98
+                              }
+                            },
+                            "args": []
+                          },
+                          {
+                            "kind": "number",
+                            "token": {
+                              "kind": "INTEGER",
+                              "text": "1",
+                              "pos": {
+                                "line": 1,
+                                "column": 100
+                              }
+                            },
+                            "args": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "token": {
+              "kind": "return",
+              "text": "return",
+              "pos": {
+                "line": 1,
+                "column": 103
+              }
+            },
+            "items": [
+              {
+                "kind": "lval",
+                "token": {
+                  "kind": "IDENT",
+                  "text": "s",
+                  "pos": {
+                    "line": 1,
+                    "column": 110
+                  }
+                },
+                "args": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "base": "int",
+      "name": {
+        "kind": "IDENT",
+        "text": "main",
+        "pos": {
+          "line": 1,
+          "column": 118
+        }
+      },
+      "params": [],
+      "body": {
+        "kind": "block",
+        "token": {
+          "kind": "{",
+          "text": "{",
+          "pos": {
+            "line": 1,
+            "column": 124
+          }
+        },
+        "items": [
+          {
+            "base": "float",
+            "const": false,
+            "definitions": [
+              {
+                "name": {
+                  "kind": "IDENT",
+                  "text": "a",
+                  "pos": {
+                    "line": 1,
+                    "column": 131
+                  }
+                },
+                "dims": [
+                  {
+                    "kind": "number",
+                    "token": {
+                      "kind": "INTEGER",
+                      "text": "2",
+                      "pos": {
+                        "line": 1,
+                        "column": 133
+                      }
+                    },
+                    "args": []
+                  },
+                  {
+                    "kind": "number",
+                    "token": {
+                      "kind": "INTEGER",
+                      "text": "3",
+                      "pos": {
+                        "line": 1,
+                        "column": 136
+                      }
+                    },
+                    "args": []
+                  }
+                ],
+                "init": {
+                  "token": {
+                    "kind": "{",
+                    "text": "{",
+                    "pos": {
+                      "line": 1,
+                      "column": 139
+                    }
+                  },
+                  "expr": null,
+                  "items": [
+                    {
+                      "token": {
+                        "kind": "{",
+                        "text": "{",
+                        "pos": {
+                          "line": 1,
+                          "column": 140
+                        }
+                      },
+                      "expr": null,
+                      "items": [
+                        {
+                          "token": {
+                            "kind": "FLOAT",
+                            "text": "1.5",
+                            "pos": {
+                              "line": 1,
+                              "column": 141
+                            }
+                          },
+                          "expr": {
+                            "kind": "number",
+                            "token": {
+                              "kind": "FLOAT",
+                              "text": "1.5",
+                              "pos": {
+                                "line": 1,
+                                "column": 141
+                              }
+                            },
+                            "args": []
+                          },
+                          "items": []
+                        }
+                      ]
+                    },
+                    {
+                      "token": {
+                        "kind": "{",
+                        "text": "{",
+                        "pos": {
+                          "line": 1,
+                          "column": 146
+                        }
+                      },
+                      "expr": null,
+                      "items": [
+                        {
+                          "token": {
+                            "kind": "FLOAT",
+                            "text": "2.5",
+                            "pos": {
+                              "line": 1,
+                              "column": 147
+                            }
+                          },
+                          "expr": {
+                            "kind": "number",
+                            "token": {
+                              "kind": "FLOAT",
+                              "text": "2.5",
+                              "pos": {
+                                "line": 1,
+                                "column": 147
+                              }
+                            },
+                            "args": []
+                          },
+                          "items": []
+                        },
+                        {
+                          "token": {
+                            "kind": "INTEGER",
+                            "text": "3",
+                            "pos": {
+                              "line": 1,
+                              "column": 151
+                            }
+                          },
+                          "expr": {
+                            "kind": "number",
+                            "token": {
+                              "kind": "INTEGER",
+                              "text": "3",
+                              "pos": {
+                                "line": 1,
+                                "column": 151
+                              }
+                            },
+                            "args": []
+                          },
+                          "items": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "base": "float",
+            "const": false,
+            "definitions": [
+              {
+                "name": {
+                  "kind": "IDENT",
+                  "text": "x",
+                  "pos": {
+                    "line": 1,
+                    "column": 161
+                  }
+                },
+                "dims": [],
+                "init": {
+                  "token": {
+                    "kind": "IDENT",
+                    "text": "sum",
+                    "pos": {
+                      "line": 1,
+                      "column": 163
+                    }
+                  },
+                  "expr": {
+                    "kind": "call",
+                    "token": {
+                      "kind": "IDENT",
+                      "text": "sum",
+                      "pos": {
+                        "line": 1,
+                        "column": 163
+                      }
+                    },
+                    "args": [
+                      {
+                        "kind": "lval",
+                        "token": {
+                          "kind": "IDENT",
+                          "text": "a",
+                          "pos": {
+                            "line": 1,
+                            "column": 167
+                          }
+                        },
+                        "args": []
+                      },
+                      {
+                        "kind": "number",
+                        "token": {
+                          "kind": "INTEGER",
+                          "text": "2",
+                          "pos": {
+                            "line": 1,
+                            "column": 169
+                          }
+                        },
+                        "args": []
+                      }
+                    ]
+                  },
+                  "items": []
+                }
+              }
+            ]
+          },
+          {
+            "kind": "expr",
+            "token": {
+              "kind": "IDENT",
+              "text": "putfloat",
+              "pos": {
+                "line": 1,
+                "column": 172
+              }
+            },
+            "items": [
+              {
+                "kind": "call",
+                "token": {
+                  "kind": "IDENT",
+                  "text": "putfloat",
+                  "pos": {
+                    "line": 1,
+                    "column": 172
+                  }
+                },
+                "args": [
+                  {
+                    "kind": "lval",
+                    "token": {
+                      "kind": "IDENT",
+                      "text": "x",
+                      "pos": {
+                        "line": 1,
+                        "column": 181
+                      }
+                    },
+                    "args": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "expr",
+            "token": {
+              "kind": "IDENT",
+              "text": "putch",
+              "pos": {
+                "line": 1,
+                "column": 184
+              }
+            },
+            "items": [
+              {
+                "kind": "call",
+                "token": {
+                  "kind": "IDENT",
+                  "text": "putch",
+                  "pos": {
+                    "line": 1,
+                    "column": 184
+                  }
+                },
+                "args": [
+                  {
+                    "kind": "number",
+                    "token": {
+                      "kind": "INTEGER",
+                      "text": "10",
+                      "pos": {
+                        "line": 1,
+                        "column": 190
+                      }
+                    },
+                    "args": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "token": {
+              "kind": "return",
+              "text": "return",
+              "pos": {
+                "line": 1,
+                "column": 194
+              }
+            },
+            "items": [
+              {
+                "kind": "number",
+                "token": {
+                  "kind": "INTEGER",
+                  "text": "0",
+                  "pos": {
+                    "line": 1,
+                    "column": 201
+                  }
+                },
+                "args": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

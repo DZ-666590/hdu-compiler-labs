@@ -1,0 +1,14 @@
+void echo(int count, int row[]) {
+    putarray(count, row);
+    return;
+}
+
+int main() {
+    int data[1][4];
+    int count = getarray(data[0]);
+    echo(count, data[0]);
+    int ch = getch();
+    putint(ch);
+    putch(10);
+    return 0;
+}

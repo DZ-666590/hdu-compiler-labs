@@ -1,0 +1,192 @@
+$ ./demo --dfa a a '' b aa
+[parse]
+[thompson]
+[determinize]
+states: NFA=2 DFA=2
+[match NFA] "a"
+[match DFA] "a"
+"a": 1 1
+[match NFA] ""
+[match DFA] ""
+"": 0 0
+[match NFA] "b"
+[match DFA] "b"
+"b": 0 0
+[match NFA] "aa"
+[match DFA] "aa"
+"aa": 0 0
+退出码：0
+
+$ ./demo --dfa 'a|b' a b '' ab c
+[parse]
+[thompson]
+[determinize]
+states: NFA=6 DFA=3
+[match NFA] "a"
+[match DFA] "a"
+"a": 1 1
+[match NFA] "b"
+[match DFA] "b"
+"b": 1 1
+[match NFA] ""
+[match DFA] ""
+"": 0 0
+[match NFA] "ab"
+[match DFA] "ab"
+"ab": 0 0
+[match NFA] "c"
+[match DFA] "c"
+"c": 0 0
+退出码：0
+
+$ ./demo --dfa ab ab '' a b ba aba
+[parse]
+[thompson]
+[determinize]
+states: NFA=4 DFA=3
+[match NFA] "ab"
+[match DFA] "ab"
+"ab": 1 1
+[match NFA] ""
+[match DFA] ""
+"": 0 0
+[match NFA] "a"
+[match DFA] "a"
+"a": 0 0
+[match NFA] "b"
+[match DFA] "b"
+"b": 0 0
+[match NFA] "ba"
+[match DFA] "ba"
+"ba": 0 0
+[match NFA] "aba"
+[match DFA] "aba"
+"aba": 0 0
+退出码：0
+
+$ ./demo --dfa 'a*' '' a aa aaaa b ab aaab
+[parse]
+[thompson]
+[determinize]
+states: NFA=4 DFA=2
+[match NFA] ""
+[match DFA] ""
+"": 1 1
+[match NFA] "a"
+[match DFA] "a"
+"a": 1 1
+[match NFA] "aa"
+[match DFA] "aa"
+"aa": 1 1
+[match NFA] "aaaa"
+[match DFA] "aaaa"
+"aaaa": 1 1
+[match NFA] "b"
+[match DFA] "b"
+"b": 0 0
+[match NFA] "ab"
+[match DFA] "ab"
+"ab": 0 0
+[match NFA] "aaab"
+[match DFA] "aaab"
+"aaab": 0 0
+退出码：0
+
+$ ./demo --dfa '(a|b)*' '' a b ab ba aabb c 1ab a1b
+[parse]
+[thompson]
+[determinize]
+states: NFA=8 DFA=3
+[match NFA] ""
+[match DFA] ""
+"": 1 1
+[match NFA] "a"
+[match DFA] "a"
+"a": 1 1
+[match NFA] "b"
+[match DFA] "b"
+"b": 1 1
+[match NFA] "ab"
+[match DFA] "ab"
+"ab": 1 1
+[match NFA] "ba"
+[match DFA] "ba"
+"ba": 1 1
+[match NFA] "aabb"
+[match DFA] "aabb"
+"aabb": 1 1
+[match NFA] "c"
+[match DFA] "c"
+"c": 0 0
+[match NFA] "1ab"
+[match DFA] "1ab"
+"1ab": 0 0
+[match NFA] "a1b"
+[match DFA] "a1b"
+"a1b": 0 0
+退出码：0
+
+$ ./demo --dfa '(a|b)*abb' abb aabb bababb ababb ab abba aab abbb
+[parse]
+[thompson]
+[determinize]
+states: NFA=14 DFA=5
+[match NFA] "abb"
+[match DFA] "abb"
+"abb": 1 1
+[match NFA] "aabb"
+[match DFA] "aabb"
+"aabb": 1 1
+[match NFA] "bababb"
+[match DFA] "bababb"
+"bababb": 1 1
+[match NFA] "ababb"
+[match DFA] "ababb"
+"ababb": 1 1
+[match NFA] "ab"
+[match DFA] "ab"
+"ab": 0 0
+[match NFA] "abba"
+[match DFA] "abba"
+"abba": 0 0
+[match NFA] "aab"
+[match DFA] "aab"
+"aab": 0 0
+[match NFA] "abbb"
+[match DFA] "abbb"
+"abbb": 0 0
+退出码：0
+
+$ ./demo --dfa '(ab|c)*' '' ab c abc ababc a d ac abb
+[parse]
+[thompson]
+[determinize]
+states: NFA=10 DFA=4
+[match NFA] ""
+[match DFA] ""
+"": 1 1
+[match NFA] "ab"
+[match DFA] "ab"
+"ab": 1 1
+[match NFA] "c"
+[match DFA] "c"
+"c": 1 1
+[match NFA] "abc"
+[match DFA] "abc"
+"abc": 1 1
+[match NFA] "ababc"
+[match DFA] "ababc"
+"ababc": 1 1
+[match NFA] "a"
+[match DFA] "a"
+"a": 0 0
+[match NFA] "d"
+[match DFA] "d"
+"d": 0 0
+[match NFA] "ac"
+[match DFA] "ac"
+"ac": 0 0
+[match NFA] "abb"
+[match DFA] "abb"
+"abb": 0 0
+退出码：0

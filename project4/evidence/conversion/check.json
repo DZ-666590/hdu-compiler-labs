@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "variables": [
+    {
+      "id": 0,
+      "name": "f",
+      "type": "float",
+      "const": false,
+      "storage": "local"
+    },
+    {
+      "id": 1,
+      "name": "i",
+      "type": "int",
+      "const": false,
+      "storage": "local"
+    }
+  ],
+  "functions": [
+    {
+      "name": "main",
+      "result": "int",
+      "params": []
+    }
+  ]
+}

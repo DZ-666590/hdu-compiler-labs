@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "variables": [
+    {
+      "id": 0,
+      "name": "calls",
+      "type": "int",
+      "const": false,
+      "storage": "global"
+    },
+    {
+      "id": 1,
+      "name": "digit",
+      "type": "int",
+      "const": false,
+      "storage": "parameter"
+    },
+    {
+      "id": 2,
+      "name": "truth",
+      "type": "int",
+      "const": false,
+      "storage": "parameter"
+    }
+  ],
+  "functions": [
+    {
+      "name": "mark",
+      "result": "int",
+      "params": [
+        "int",
+        "int"
+      ]
+    },
+    {
+      "name": "main",
+      "result": "int",
+      "params": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+const int dims[3] = {2, 2, 3};
+int tensor[2][2][3] = {
+    {{1}, {2, 3}},
+    {{}, {4, 5}}
+};
+float untouched[2][3];
+
+int main() {
+    int seed = getint();
+    int local[2][3] = {{seed}, {seed + 1, seed + 2}};
+    putarray(3, tensor[1][1]);
+    putarray(3, local[0]);
+    putfarray(3, untouched[1]);
+    putint(tensor[0][1][1] + local[1][dims[0] - 1]);
+    putch(10);
+    return 0;
+}

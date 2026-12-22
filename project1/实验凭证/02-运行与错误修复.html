@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px -apple-system,sans-serif;margin:30px;color:#172435;background:#f6f8fa}h1{font-size:26px}h2{font:16px monospace;margin:0 0 10px}section{background:white;padding:18px;margin:14px 0;border:1px solid #ddd}pre{font:14px monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}small{color:#657}p{color:#456}</style><h1>02-运行与错误修复</h1><p>2026-10-20 · 实际命令输出复核凭证（非原终端截图）</p><section><h2>./hello</h2><pre>Hello, Compiler! 2 + 3 = 5
+</pre><small>退出码 0</small></section><section><h2>file hello</h2><pre>hello: Mach-O 64-bit executable arm64
+</pre><small>退出码 0</small></section><section><h2>gcc bug.c -o bug</h2><pre>bug.c:5:5: error: expected &#x27;)&#x27;
+    5 |     return 0;
+      |     ^
+bug.c:4:11: note: to match this &#x27;(&#x27;
+    4 |     printf(&quot;hello&quot; // 故意缺少右括号和分号
+      |           ^
+1 error generated.
+</pre><small>退出码 1</small></section><section><h2>./bug_fixed</h2><pre>hello</pre><small>退出码 0</small></section><section><h2>gcc main.c -o broken</h2><pre>Undefined symbols for architecture arm64:
+  &quot;_add&quot;, referenced from:
+      _main in main-d465fc.o
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+</pre><small>退出码 1</small></section><section><h2>./two_files</h2><pre>3 + 5 = 8
+</pre><small>退出码 0</small></section>

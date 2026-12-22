@@ -1,0 +1,479 @@
+{
+  "seed": 20261117,
+  "patterns": 94,
+  "words_per_pattern": 126,
+  "comparisons": 11844,
+  "failures": 0,
+  "cases": [
+    {
+      "regex": "a",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "a|b",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "ab",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "a*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(a|b)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(a|b)*abb",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(ab|c)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(a|b)c",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "ε",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "ε*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(a*)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(ε|a)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "a**",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "A(a|ε)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(b|((c|c)|(c|ε)))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "a",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((εa)(ε|ε)*)((b|c))*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((b|ε)*|ε)*|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((b|ε)*|(b|ε)*)|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(b|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "a",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "a",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((a|c)|ε)*|((c|c)|ε)*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "a",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((cb)|(εε))|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "b",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((c|ε)*|ε)*)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((aε)|(bε)))*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((a)*)*((cb)|(b|ε)*))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(c|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "((cb)|((c)*(aε)))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((b|ε)*|(ε)*)ε)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((b|a)|(c)*)|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((c)*)*)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "b",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((a|b))*a)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((c)*ε)|((ε|ε))*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ε|ε)*)*)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(b)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "((a|ε)*|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "c",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((bc)|(b|ε)*)|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "((a|ε)*((ε|ε)*(a)*))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "((b)*|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((b|ε)*(c|c)))*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "c",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "b",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((cb)(b|ε)*)a)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((a)*|ε)*|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "b",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "((ε|ε)*|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((b)*|(ε|c))|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((cc)(cc))((c)*|ε)*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((c|ε)(cε)))*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(ε((aa))*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((c|ε)*ε)|((a|a))*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ε|ε)*)*|((a|ε)*|ε))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "c",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((c|ε)*(ε|ε)*)|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((a|ε)*c)|((c|ε)*|ε)*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((a|c)|b)|((ε|ε)*|(c|ε)))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(c)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((aa)|(a)*)((c)*|(a)*))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((εa)(c|b))|((b|ε)|ε)*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((b|ε)*)*)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "c",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "ε",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((aa))*|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ε)*)*|(ε)*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(b)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ε)*|ε)*((a)*)*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(a|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ε|c)(c|c))|(a)*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "((ε|ε)*|(a|(b|ε)*))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((a|c))*)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ab)(a|ε)*)|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((c|ε)*(a|ε)*))*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "a",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(c|b)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((c)*(a|a))|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(a|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ba)|ε)*)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ε|ε)*|c)((bε)|(c)*))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "b",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "((a(a)*))*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "((c)*(b)*)",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(ε(b|(εc)))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ε)*|ε)*)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((εb)(c|ε)*)|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(c|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((ε|ε)*ε)|ε)*",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(((c|ε)*(ε)*)|((b|ε)|b))",
+      "words": 126,
+      "status": "PASS"
+    },
+    {
+      "regex": "(a|((b|ε)*|c))",
+      "words": 126,
+      "status": "PASS"
+    }
+  ]
+}

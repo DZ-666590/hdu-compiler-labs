@@ -1,0 +1,294 @@
+{
+  "items": [
+    {
+      "base": "int",
+      "name": {
+        "kind": "IDENT",
+        "text": "main",
+        "pos": {
+          "line": 1,
+          "column": 5
+        }
+      },
+      "params": [],
+      "body": {
+        "kind": "block",
+        "token": {
+          "kind": "{",
+          "text": "{",
+          "pos": {
+            "line": 1,
+            "column": 11
+          }
+        },
+        "items": [
+          {
+            "base": "int",
+            "const": false,
+            "definitions": [
+              {
+                "name": {
+                  "kind": "IDENT",
+                  "text": "x",
+                  "pos": {
+                    "line": 1,
+                    "column": 16
+                  }
+                },
+                "dims": [],
+                "init": {
+                  "token": {
+                    "kind": "-",
+                    "text": "-",
+                    "pos": {
+                      "line": 1,
+                      "column": 23
+                    }
+                  },
+                  "expr": {
+                    "kind": "binary",
+                    "token": {
+                      "kind": "-",
+                      "text": "-",
+                      "pos": {
+                        "line": 1,
+                        "column": 23
+                      }
+                    },
+                    "args": [
+                      {
+                        "kind": "binary",
+                        "token": {
+                          "kind": "+",
+                          "text": "+",
+                          "pos": {
+                            "line": 1,
+                            "column": 19
+                          }
+                        },
+                        "args": [
+                          {
+                            "kind": "number",
+                            "token": {
+                              "kind": "INTEGER",
+                              "text": "1",
+                              "pos": {
+                                "line": 1,
+                                "column": 18
+                              }
+                            },
+                            "args": []
+                          },
+                          {
+                            "kind": "binary",
+                            "token": {
+                              "kind": "*",
+                              "text": "*",
+                              "pos": {
+                                "line": 1,
+                                "column": 21
+                              }
+                            },
+                            "args": [
+                              {
+                                "kind": "number",
+                                "token": {
+                                  "kind": "INTEGER",
+                                  "text": "2",
+                                  "pos": {
+                                    "line": 1,
+                                    "column": 20
+                                  }
+                                },
+                                "args": []
+                              },
+                              {
+                                "kind": "number",
+                                "token": {
+                                  "kind": "INTEGER",
+                                  "text": "3",
+                                  "pos": {
+                                    "line": 1,
+                                    "column": 22
+                                  }
+                                },
+                                "args": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "number",
+                        "token": {
+                          "kind": "INTEGER",
+                          "text": "4",
+                          "pos": {
+                            "line": 1,
+                            "column": 24
+                          }
+                        },
+                        "args": []
+                      }
+                    ]
+                  },
+                  "items": []
+                }
+              }
+            ]
+          },
+          {
+            "kind": "if",
+            "token": {
+              "kind": "if",
+              "text": "if",
+              "pos": {
+                "line": 1,
+                "column": 27
+              }
+            },
+            "items": [
+              {
+                "kind": "lval",
+                "token": {
+                  "kind": "IDENT",
+                  "text": "x",
+                  "pos": {
+                    "line": 1,
+                    "column": 30
+                  }
+                },
+                "args": []
+              },
+              {
+                "kind": "if",
+                "token": {
+                  "kind": "if",
+                  "text": "if",
+                  "pos": {
+                    "line": 1,
+                    "column": 32
+                  }
+                },
+                "items": [
+                  {
+                    "kind": "binary",
+                    "token": {
+                      "kind": "<",
+                      "text": "<",
+                      "pos": {
+                        "line": 1,
+                        "column": 36
+                      }
+                    },
+                    "args": [
+                      {
+                        "kind": "lval",
+                        "token": {
+                          "kind": "IDENT",
+                          "text": "x",
+                          "pos": {
+                            "line": 1,
+                            "column": 35
+                          }
+                        },
+                        "args": []
+                      },
+                      {
+                        "kind": "number",
+                        "token": {
+                          "kind": "INTEGER",
+                          "text": "8",
+                          "pos": {
+                            "line": 1,
+                            "column": 37
+                          }
+                        },
+                        "args": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "return",
+                    "token": {
+                      "kind": "return",
+                      "text": "return",
+                      "pos": {
+                        "line": 1,
+                        "column": 39
+                      }
+                    },
+                    "items": [
+                      {
+                        "kind": "number",
+                        "token": {
+                          "kind": "INTEGER",
+                          "text": "1",
+                          "pos": {
+                            "line": 1,
+                            "column": 46
+                          }
+                        },
+                        "args": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "return",
+                    "token": {
+                      "kind": "return",
+                      "text": "return",
+                      "pos": {
+                        "line": 1,
+                        "column": 53
+                      }
+                    },
+                    "items": [
+                      {
+                        "kind": "number",
+                        "token": {
+                          "kind": "INTEGER",
+                          "text": "2",
+                          "pos": {
+                            "line": 1,
+                            "column": 60
+                          }
+                        },
+                        "args": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "token": {
+              "kind": "return",
+              "text": "return",
+              "pos": {
+                "line": 1,
+                "column": 62
+              }
+            },
+            "items": [
+              {
+                "kind": "lval",
+                "token": {
+                  "kind": "IDENT",
+                  "text": "x",
+                  "pos": {
+                    "line": 1,
+                    "column": 69
+                  }
+                },
+                "args": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

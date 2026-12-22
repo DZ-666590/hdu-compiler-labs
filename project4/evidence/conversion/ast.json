@@ -1,0 +1,311 @@
+{
+  "items": [
+    {
+      "base": "int",
+      "name": {
+        "kind": "IDENT",
+        "text": "main",
+        "pos": {
+          "line": 1,
+          "column": 5
+        }
+      },
+      "params": [],
+      "body": {
+        "kind": "block",
+        "token": {
+          "kind": "{",
+          "text": "{",
+          "pos": {
+            "line": 1,
+            "column": 11
+          }
+        },
+        "items": [
+          {
+            "base": "float",
+            "const": false,
+            "definitions": [
+              {
+                "name": {
+                  "kind": "IDENT",
+                  "text": "f",
+                  "pos": {
+                    "line": 1,
+                    "column": 18
+                  }
+                },
+                "dims": [],
+                "init": {
+                  "token": {
+                    "kind": "INTEGER",
+                    "text": "3",
+                    "pos": {
+                      "line": 1,
+                      "column": 20
+                    }
+                  },
+                  "expr": {
+                    "kind": "number",
+                    "token": {
+                      "kind": "INTEGER",
+                      "text": "3",
+                      "pos": {
+                        "line": 1,
+                        "column": 20
+                      }
+                    },
+                    "args": []
+                  },
+                  "items": []
+                }
+              }
+            ]
+          },
+          {
+            "base": "int",
+            "const": false,
+            "definitions": [
+              {
+                "name": {
+                  "kind": "IDENT",
+                  "text": "i",
+                  "pos": {
+                    "line": 1,
+                    "column": 26
+                  }
+                },
+                "dims": [],
+                "init": {
+                  "token": {
+                    "kind": "FLOAT",
+                    "text": "1.75",
+                    "pos": {
+                      "line": 1,
+                      "column": 28
+                    }
+                  },
+                  "expr": {
+                    "kind": "number",
+                    "token": {
+                      "kind": "FLOAT",
+                      "text": "1.75",
+                      "pos": {
+                        "line": 1,
+                        "column": 28
+                      }
+                    },
+                    "args": []
+                  },
+                  "items": []
+                }
+              }
+            ]
+          },
+          {
+            "kind": "expr",
+            "token": {
+              "kind": "IDENT",
+              "text": "putfloat",
+              "pos": {
+                "line": 1,
+                "column": 33
+              }
+            },
+            "items": [
+              {
+                "kind": "call",
+                "token": {
+                  "kind": "IDENT",
+                  "text": "putfloat",
+                  "pos": {
+                    "line": 1,
+                    "column": 33
+                  }
+                },
+                "args": [
+                  {
+                    "kind": "binary",
+                    "token": {
+                      "kind": "+",
+                      "text": "+",
+                      "pos": {
+                        "line": 1,
+                        "column": 43
+                      }
+                    },
+                    "args": [
+                      {
+                        "kind": "lval",
+                        "token": {
+                          "kind": "IDENT",
+                          "text": "f",
+                          "pos": {
+                            "line": 1,
+                            "column": 42
+                          }
+                        },
+                        "args": []
+                      },
+                      {
+                        "kind": "number",
+                        "token": {
+                          "kind": "INTEGER",
+                          "text": "2",
+                          "pos": {
+                            "line": 1,
+                            "column": 44
+                          }
+                        },
+                        "args": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "expr",
+            "token": {
+              "kind": "IDENT",
+              "text": "putch",
+              "pos": {
+                "line": 1,
+                "column": 47
+              }
+            },
+            "items": [
+              {
+                "kind": "call",
+                "token": {
+                  "kind": "IDENT",
+                  "text": "putch",
+                  "pos": {
+                    "line": 1,
+                    "column": 47
+                  }
+                },
+                "args": [
+                  {
+                    "kind": "number",
+                    "token": {
+                      "kind": "INTEGER",
+                      "text": "32",
+                      "pos": {
+                        "line": 1,
+                        "column": 53
+                      }
+                    },
+                    "args": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "expr",
+            "token": {
+              "kind": "IDENT",
+              "text": "putint",
+              "pos": {
+                "line": 1,
+                "column": 57
+              }
+            },
+            "items": [
+              {
+                "kind": "call",
+                "token": {
+                  "kind": "IDENT",
+                  "text": "putint",
+                  "pos": {
+                    "line": 1,
+                    "column": 57
+                  }
+                },
+                "args": [
+                  {
+                    "kind": "lval",
+                    "token": {
+                      "kind": "IDENT",
+                      "text": "i",
+                      "pos": {
+                        "line": 1,
+                        "column": 64
+                      }
+                    },
+                    "args": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "expr",
+            "token": {
+              "kind": "IDENT",
+              "text": "putch",
+              "pos": {
+                "line": 1,
+                "column": 67
+              }
+            },
+            "items": [
+              {
+                "kind": "call",
+                "token": {
+                  "kind": "IDENT",
+                  "text": "putch",
+                  "pos": {
+                    "line": 1,
+                    "column": 67
+                  }
+                },
+                "args": [
+                  {
+                    "kind": "number",
+                    "token": {
+                      "kind": "INTEGER",
+                      "text": "10",
+                      "pos": {
+                        "line": 1,
+                        "column": 73
+                      }
+                    },
+                    "args": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "return",
+            "token": {
+              "kind": "return",
+              "text": "return",
+              "pos": {
+                "line": 1,
+                "column": 77
+              }
+            },
+            "items": [
+              {
+                "kind": "number",
+                "token": {
+                  "kind": "INTEGER",
+                  "text": "0",
+                  "pos": {
+                    "line": 1,
+                    "column": 84
+                  }
+                },
+                "args": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

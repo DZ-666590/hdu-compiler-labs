@@ -1,0 +1,11 @@
+﻿编号,阶段,功能组,规范条款,正例路径,反例路径或不适用理由,预期结果,验证证据,状态
+F01,4.1,规范、工具、分工与接口,V1 §1–3、指南第1章,docs/项目计划.md；testbench/testcases/self/,接口约定,8 项具备输入、输出和退出状态,evidence/results.csv,通过；实际分工待填写
+F02,4.2,词法、注释、字面量、位置及错误,V1 §2 终结符,L01–L08,L09–L12,整数三进制写法、两种浮点、注释定位,evidence/L08.tokens.json；results.csv,通过
+F03,4.3,优先级、结合性、AST与语法错误,V1 §2 文法、§3 Stmt及Exp/Cond,S01–S06、S15,S07–S14,优先级、左结合、else 就近，错误定位,evidence/S15_binding.ast.json；results.csv,通过
+F04,4.4-A,标量、转换、常量与作用域,V1 §3 Block、隐式类型转换,conversion；loop_scope；binary32_edges,E01、E02、E13、E28–E30,i32/float、绑定、精确字面量舍入,evidence/conversion/；results.csv,通过
+F05,4.4-B,条件、循环、跳转及短路副作用,V1 §1 短路、§2 Stmt,lazy_condition；loop_initialization,E14、S10、S11,短路调用轨迹1345、双层循环目标,evidence/lazy_condition/；results.csv,通过
+F06,4.4-B,函数参数、返回、调用与递归,V1 §3 CompUnit、FuncDef、FuncFParam,factorial；recursive_gcd,E03–E06、E09–E10、E20、E22、E24、E26,递归、签名与类型诊断,evidence/factorial/；results.csv,通过
+F07,4.4-C,多维数组、形参、下标与地址,V1 §3 ConstDef、FuncFParam、LVal,float_array；float_matrix；const_shape,E07、E08、E15、E17、E25,行优先、切片、秩和步长核对,evidence/float_array/；results.csv,通过
+F08,4.4-C,列表、补零及全局初始化,V1 §3 ConstDef、VarDef、初值,tensor_init；zero_shape；global_zero,E12、E16、E18、E21、E23,局部部分补零、零维长、全局零与常量,evidence/results.csv,通过
+F09,4.4-D,诊断、运行库 ABI 和 IR 验证,V1 运行时库、课程附录13类,io_numbers；int_io；official_abi_fixture,E01–E30；E01_output,IR 编译和本机运行，源码错误无本次 IR,evidence/results.csv；official_abi_fixture/,课程库及夹具通过；正式库未验证
+F10,4.5,栈帧、叶函数与优化条件,课程4.5、RISC-V psABI,course/共同分析45/source.sy,"addi t1,t0,0 删除反例",x=5返回17；四组C参考结果,docs/4.5共同分析.md；evidence/learn45-check.json,人工/C 验证通过；RV64 未执行

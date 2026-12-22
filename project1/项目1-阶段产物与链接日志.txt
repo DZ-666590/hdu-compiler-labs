@@ -1,0 +1,132 @@
+$ otool -l hello.o
+hello.o:
+Load command 0
+      cmd LC_SEGMENT_64
+  cmdsize 312
+  segname 
+   vmaddr 0x0000000000000000
+   vmsize 0x0000000000000110
+  fileoff 472
+ filesize 272
+  maxprot 0x00000007
+ initprot 0x00000007
+   nsects 3
+    flags 0x0
+Section
+  sectname __text
+   segname __TEXT
+      addr 0x0000000000000000
+      size 0x00000000000000a8
+    offset 472
+     align 2^2 (4)
+    reloff 744
+    nreloc 6
+     flags 0x80000400
+ reserved1 0
+ reserved2 0
+Section
+  sectname __cstring
+   segname __TEXT
+      addr 0x00000000000000a8
+      size 0x0000000000000022
+    offset 640
+     align 2^0 (1)
+    reloff 0
+    nreloc 0
+     flags 0x00000002
+ reserved1 0
+ reserved2 0
+Section
+  sectname __compact_unwind
+   segname __LD
+      addr 0x00000000000000d0
+      size 0x0000000000000040
+    offset 680
+     align 2^3 (8)
+    reloff 792
+    nreloc 2
+     flags 0x02000000
+ reserved1 0
+ reserved2 0
+Load command 1
+      cmd LC_BUILD_VERSION
+  cmdsize 24
+ platform 1
+    minos 27.0
+      sdk 27.0
+   ntools 0
+Load command 2
+     cmd LC_SYMTAB
+ cmdsize 24
+  symoff 808
+   nsyms 8
+  stroff 936
+ strsize 56
+Load command 3
+            cmd LC_DYSYMTAB
+        cmdsize 80
+      ilocalsym 0
+      nlocalsym 5
+     iextdefsym 5
+     nextdefsym 2
+      iundefsym 7
+      nundefsym 1
+         tocoff 0
+           ntoc 0
+      modtaboff 0
+        nmodtab 0
+   extrefsymoff 0
+    nextrefsyms 0
+ indirectsymoff 0
+  nindirectsyms 0
+      extreloff 0
+        nextrel 0
+      locreloff 0
+        nlocrel 0
+退出码：0
+
+$ gcc hello.o -o hello_from_o
+退出码：0
+
+$ ./hello_from_o
+Hello, Compiler! 2 + 3 = 5
+退出码：0
+
+$ file hello_from_o
+hello_from_o: Mach-O 64-bit executable arm64
+退出码：0
+
+$ otool -L hello_from_o
+hello_from_o:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+退出码：0
+
+$ gcc -c add.c -o add.o
+退出码：0
+
+$ gcc -c main.c -o main.o
+退出码：0
+
+$ gcc add.o -o no_main
+Undefined symbols for architecture arm64:
+  "_main", referenced from:
+      <initial-undefines>
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+退出码：1
+
+$ gcc main.o add.o -o two_files
+退出码：0
+
+$ ./two_files
+3 + 5 = 8
+退出码：0
+
+$ gcc -### hello.c -o hello_trace
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin27.0.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+ "/Library/Developer/CommandLineTools/usr/bin/clang" "-cc1" "-triple" "arm64-apple-macosx27.0.0" "-Wundef-prefix=TARGET_OS_" "-Wdeprecated-objc-isa-usage" "-Werror=deprecated-objc-isa-usage" "-Werror=implicit-function-declaration" "-emit-obj" "-dumpdir" "hello_trace-" "-disable-free" "-clear-ast-before-backend" "-disable-llvm-verifier" "-discard-value-names" "-main-file-name" "hello.c" "-mrelocation-model" "pic" "-pic-level" "2" "-mframe-pointer=non-leaf" "-fno-strict-return" "-ffp-contract=on" "-fno-rounding-math" "-funwind-tables=1" "-fobjc-msgsend-selector-stubs" "-fno-sized-deallocation" "-target-sdk-version=27.0" "-fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json" "-fvisibility-inlines-hidden-static-local-var" "-fno-modulemap-allow-subdirectory-search" "-fdefine-target-os-macros" "-fno-assume-unique-vtables" "-fno-modulemap-allow-subdirectory-search" "-enable-tlsdesc" "-target-cpu" "apple-m1" "-target-feature" "+v8.5a" "-target-feature" "+aes" "-target-feature" "+altnzcv" "-target-feature" "+ccdp" "-target-feature" "+ccpp" "-target-feature" "+complxnum" "-target-feature" "+crc" "-target-feature" "+dotprod" "-target-feature" "+flagm" "-target-feature" "+fp-armv8" "-target-feature" "+fp16fml" "-target-feature" "+fptoint" "-target-feature" "+fullfp16" "-target-feature" "+jsconv" "-target-feature" "+lse" "-target-feature" "+neon" "-target-feature" "+pauth" "-target-feature" "+perfmon" "-target-feature" "+predres" "-target-feature" "+ras" "-target-feature" "+rcpc" "-target-feature" "+rdm" "-target-feature" "+sb" "-target-feature" "+sha2" "-target-feature" "+sha3" "-target-feature" "+specrestrict" "-target-feature" "+ssbs" "-target-abi" "darwinpcs" "-debugger-tuning=lldb" "-fdebug-compilation-dir=/Users/zhuhanle/Documents/编译原理/project1" "-target-linker-version" "1166.2" "-fcoverage-compilation-dir=/Users/zhuhanle/Documents/编译原理/project1" "-resource-dir" "/Library/Developer/CommandLineTools/usr/lib/clang/21" "-isysroot" "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk" "-I/usr/local/include" "-internal-isystem" "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include" "-internal-isystem" "/Library/Developer/CommandLineTools/usr/lib/clang/21/include" "-internal-externc-isystem" "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include" "-internal-externc-isystem" "/Library/Developer/CommandLineTools/usr/include" "-internal-iframework" "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks" "-internal-iframework" "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks" "-internal-iframework" "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks" "-Wno-elaborated-enum-base" "-ferror-limit" "19" "-stack-protector" "1" "-fstack-check" "-mdarwin-stkchk-strong-link" "-fblocks" "-fencode-extended-block-signature" "-fregister-global-dtors-with-atexit" "-fgnuc-version=4.2.1" "-fskip-odr-check-in-gmf" "-fmax-type-align=16" "-fcommon" "-clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation" "-fno-odr-hash-protocols" "-clang-vendor-feature=+enableAggressiveVLAFolding" "-clang-vendor-feature=+revert09abecef7bbf" "-clang-vendor-feature=+thisNoAlignAttr" "-clang-vendor-feature=+thisNoNullAttr" "-clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError" "-Wno-error=allocator-wrappers" "-fdwarf2-cfi-asm" "-o" "/var/folders/kb/n_7_my6563vgffcc852b7xrr0000gn/T/hello-104057.o" "-x" "c" "hello.c"
+ "/Library/Developer/CommandLineTools/usr/bin/ld" "-demangle" "-lto_library" "/Library/Developer/CommandLineTools/usr/lib/libLTO.dylib" "-no_deduplicate" "-dynamic" "-arch" "arm64" "-platform_version" "macos" "27.0.0" "27.0" "-syslibroot" "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk" "-mllvm" "-enable-linkonceodr-outlining" "-o" "hello_trace" "-L/usr/local/lib" "/var/folders/kb/n_7_my6563vgffcc852b7xrr0000gn/T/hello-104057.o" "-lSystem" "/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.osx.a"
+退出码：0

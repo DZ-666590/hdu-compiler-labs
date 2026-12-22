@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px -apple-system,sans-serif;margin:30px;color:#172435;background:#f6f8fa}h1{font-size:26px}h2{font:16px monospace;margin:0 0 10px}section{background:white;padding:18px;margin:14px 0;border:1px solid #ddd}pre{font:14px monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}small{color:#657}p{color:#456}</style><h1>06-调试与条件编译</h1><p>实际LLDB与条件编译日志整理；非原终端截图。</p><pre>$ lldb -b -o &#x27;breakpoint set --name main&#x27; -o run -o next -o &#x27;frame variable x&#x27; -o next -o &#x27;frame variable x&#x27; -o quit ./test_with_gdb
+(lldb) target create &quot;./test_with_gdb&quot;
+Current executable set to &#x27;/Users/zhuhanle/Documents/编译原理/project1/test_with_gdb&#x27; (arm64).
+(lldb) breakpoint set --name main
+Breakpoint 1: where = test_with_gdb`main + 24 at test.c:3:6, address = 0x0000000100000478
+(lldb) run
+Process 19262 launched: &#x27;/Users/zhuhanle/Documents/编译原理/project1/test_with_gdb&#x27; (arm64)
+Process 19262 stopped
+* thread #1, queue = &#x27;com.apple.main-thread&#x27;, stop reason = breakpoint 1.1
+       frame #0: 0x0000000100000478 test_with_gdb`main at test.c:3:6
+   1   	#include &lt;stdio.h&gt;
+   2   	int main(void) {
+-&gt; 3   	 int x=40;
+    	     ^
+   4   	 x+=2;
+   5   	#ifdef DEBUG
+   6   	 printf(&quot;[DEBUG] x = %d\n&quot;,x);
+   7   	#endif
+Target 0: (test_with_gdb) stopped.
+(lldb) next
+Process 19262 stopped
+* thread #1, queue = &#x27;com.apple.main-thread&#x27;, stop reason = step over
+       frame #0: 0x0000000100000480 test_with_gdb`main at test.c:4:3
+   1   	#include &lt;stdio.h&gt;
+   2   	int main(void) {
+   3   	 int x=40;
+-&gt; 4   	 x+=2;
+    	  ^
+   5   	#ifdef DEBUG
+   6   	 printf(&quot;[DEBUG] x = %d\n&quot;,x);
+   7   	#endif
+Target 0: (test_with_gdb) stopped.
+(lldb) frame variable x
+(int) x = 40
+(lldb) next
+Process 19262 stopped
+* thread #1, queue = &#x27;com.apple.main-thread&#x27;, stop reason = step over
+       frame #0: 0x000000010000048c test_with_gdb`main at test.c:8:25
+   5   	#ifdef DEBUG
+   6   	 printf(&quot;[DEBUG] x = %d\n&quot;,x);
+   7   	#endif
+-&gt; 8   	 printf(&quot;answer = %d\n&quot;,x);
+    	                        ^
+   9   	 return 0;
+   10  	}
+Target 0: (test_with_gdb) stopped.
+(lldb) frame variable x
+(int) x = 42
+(lldb) quit
+
+退出码:0
+
+$ lldb -b -o &#x27;breakpoint set --name main&#x27; -o run -o next -o &#x27;frame variable x&#x27; -o next -o &#x27;frame variable x&#x27; -o quit ./test_no_gdb
+(lldb) target create &quot;./test_no_gdb&quot;
+Current executable set to &#x27;/Users/zhuhanle/Documents/编译原理/project1/test_no_gdb&#x27; (arm64).
+(lldb) breakpoint set --name main
+Breakpoint 1: where = test_no_gdb`main, address = 0x0000000100000460
+(lldb) run
+Process 19275 launched: &#x27;/Users/zhuhanle/Documents/编译原理/project1/test_no_gdb&#x27; (arm64)
+Process 19275 stopped
+* thread #1, queue = &#x27;com.apple.main-thread&#x27;, stop reason = breakpoint 1.1
+       frame #0: 0x0000000100000460 test_no_gdb`main
+test_no_gdb`main:
+-&gt;  0x100000460 &lt;+0&gt;:  sub    sp, sp, #0x30
+    0x100000464 &lt;+4&gt;:  stp    x29, x30, [sp, #0x20]
+    0x100000468 &lt;+8&gt;:  add    x29, sp, #0x20
+    0x10000046c &lt;+12&gt;: mov    w8, #0x0                  ; =0 
+Target 0: (test_no_gdb) stopped.
+(lldb) next
+Process 19275 stopped
+* thread #1, queue = &#x27;com.apple.main-thread&#x27;, stop reason = instruction step over
+       frame #0: 0x0000000100000464 test_no_gdb`main + 4
+test_no_gdb`main:
+-&gt;  0x100000464 &lt;+4&gt;:  stp    x29, x30, [sp, #0x20]
+    0x100000468 &lt;+8&gt;:  add    x29, sp, #0x20
+    0x10000046c &lt;+12&gt;: mov    w8, #0x0                  ; =0 
+    0x100000470 &lt;+16&gt;: stur   w8, [x29, #-0xc]
+Target 0: (test_no_gdb) stopped.
+(lldb) frame variable x
+                      ˄
+                      ╰─ error: use of undeclared identifier &#x27;x&#x27;
+
+退出码:1
+
+</pre><h2>条件编译运行结果</h2><pre>test_off: answer = 42
+test_on: [DEBUG] x = 42
+         answer = 42</pre>

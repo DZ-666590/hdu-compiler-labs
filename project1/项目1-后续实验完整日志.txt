@@ -1,0 +1,467 @@
+$ gcc --version
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin27.0.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+退出码:0
+
+$ uname -m
+arm64
+
+退出码:0
+
+$ sysctl -n machdep.cpu.brand_string
+Apple M5
+
+退出码:0
+
+$ gcc -O0 loop.c -o loop_O0
+
+退出码:0
+
+$ gcc -O0 -S loop.c -o loop_O0.s
+
+退出码:0
+
+$ ./loop_O0
+sum = 100000000000000
+loop CPU time = 0.021035 s
+
+退出码:0
+
+$ ./loop_O0
+sum = 100000000000000
+loop CPU time = 0.008091 s
+
+退出码:0
+
+$ ./loop_O0
+sum = 100000000000000
+loop CPU time = 0.006490 s
+
+退出码:0
+
+$ ./loop_O0
+sum = 100000000000000
+loop CPU time = 0.005707 s
+
+退出码:0
+
+$ ./loop_O0
+sum = 100000000000000
+loop CPU time = 0.005438 s
+
+退出码:0
+
+$ gcc -O1 loop.c -o loop_O1
+
+退出码:0
+
+$ gcc -O1 -S loop.c -o loop_O1.s
+
+退出码:0
+
+$ ./loop_O1
+sum = 100000000000000
+loop CPU time = 0.000003 s
+
+退出码:0
+
+$ ./loop_O1
+sum = 100000000000000
+loop CPU time = 0.000002 s
+
+退出码:0
+
+$ ./loop_O1
+sum = 100000000000000
+loop CPU time = 0.000002 s
+
+退出码:0
+
+$ ./loop_O1
+sum = 100000000000000
+loop CPU time = 0.000002 s
+
+退出码:0
+
+$ ./loop_O1
+sum = 100000000000000
+loop CPU time = 0.000001 s
+
+退出码:0
+
+$ gcc -O2 loop.c -o loop_O2
+
+退出码:0
+
+$ gcc -O2 -S loop.c -o loop_O2.s
+
+退出码:0
+
+$ ./loop_O2
+sum = 100000000000000
+loop CPU time = 0.000004 s
+
+退出码:0
+
+$ ./loop_O2
+sum = 100000000000000
+loop CPU time = 0.000001 s
+
+退出码:0
+
+$ ./loop_O2
+sum = 100000000000000
+loop CPU time = 0.000003 s
+
+退出码:0
+
+$ ./loop_O2
+sum = 100000000000000
+loop CPU time = 0.000002 s
+
+退出码:0
+
+$ ./loop_O2
+sum = 100000000000000
+loop CPU time = 0.000002 s
+
+退出码:0
+
+$ gcc -O3 loop.c -o loop_O3
+
+退出码:0
+
+$ gcc -O3 -S loop.c -o loop_O3.s
+
+退出码:0
+
+$ ./loop_O3
+sum = 100000000000000
+loop CPU time = 0.000002 s
+
+退出码:0
+
+$ ./loop_O3
+sum = 100000000000000
+loop CPU time = 0.000001 s
+
+退出码:0
+
+$ ./loop_O3
+sum = 100000000000000
+loop CPU time = 0.000001 s
+
+退出码:0
+
+$ ./loop_O3
+sum = 100000000000000
+loop CPU time = 0.000001 s
+
+退出码:0
+
+$ ./loop_O3
+sum = 100000000000000
+loop CPU time = 0.000002 s
+
+退出码:0
+
+$ gcc -O1 -Wall -Wextra -c warn.c -o warn.o
+warn.c:2:28: warning: non-void function does not return a value [-Wreturn-type]
+    2 | int missing_return(void) { }
+      |                            ^
+warn.c:5:6: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+    5 |  if(y=5) printf("y=%d\n",y);
+      |     ~^~
+warn.c:5:6: note: place parentheses around the assignment to silence this warning
+    5 |  if(y=5) printf("y=%d\n",y);
+      |      ^ 
+      |     (  )
+warn.c:5:6: note: use '==' to turn this assignment into an equality comparison
+    5 |  if(y=5) printf("y=%d\n",y);
+      |      ^
+      |      ==
+warn.c:6:16: warning: format specifies type 'int' but the argument has type 'char *' [-Wformat]
+    6 |  printf("%d\n","wrong type");
+      |          ~~    ^~~~~~~~~~~~
+      |          %s
+warn.c:4:6: warning: unused variable 'unused' [-Wunused-variable]
+    4 |  int unused=0; int x; int y=0;
+      |      ^~~~~~
+warn.c:7:9: warning: variable 'x' is uninitialized when used here [-Wuninitialized]
+    7 |  return x;
+      |         ^
+warn.c:4:21: note: initialize the variable 'x' to silence this warning
+    4 |  int unused=0; int x; int y=0;
+      |                     ^
+      |                      = 0
+5 warnings generated.
+
+退出码:0
+
+$ gcc -O1 -Wall -Wextra -Werror -c warn.c -o warn.o
+warn.c:2:28: error: non-void function does not return a value [-Werror,-Wreturn-type]
+    2 | int missing_return(void) { }
+      |                            ^
+warn.c:5:6: error: using the result of an assignment as a condition without parentheses [-Werror,-Wparentheses]
+    5 |  if(y=5) printf("y=%d\n",y);
+      |     ~^~
+warn.c:5:6: note: place parentheses around the assignment to silence this warning
+    5 |  if(y=5) printf("y=%d\n",y);
+      |      ^ 
+      |     (  )
+warn.c:5:6: note: use '==' to turn this assignment into an equality comparison
+    5 |  if(y=5) printf("y=%d\n",y);
+      |      ^
+      |      ==
+warn.c:6:16: error: format specifies type 'int' but the argument has type 'char *' [-Werror,-Wformat]
+    6 |  printf("%d\n","wrong type");
+      |          ~~    ^~~~~~~~~~~~
+      |          %s
+warn.c:4:6: error: unused variable 'unused' [-Werror,-Wunused-variable]
+    4 |  int unused=0; int x; int y=0;
+      |      ^~~~~~
+warn.c:7:9: error: variable 'x' is uninitialized when used here [-Werror,-Wuninitialized]
+    7 |  return x;
+      |         ^
+warn.c:4:21: note: initialize the variable 'x' to silence this warning
+    4 |  int unused=0; int x; int y=0;
+      |                     ^
+      |                      = 0
+5 errors generated.
+
+退出码:1
+
+$ gcc -O1 -Wall -Wextra -Werror -c warn_fixed.c -o warn_fixed.o
+
+退出码:0
+
+$ gcc -O0 test.c -o test_no_gdb
+
+退出码:0
+
+$ gcc -O0 -g test.c -o test_with_gdb
+
+退出码:0
+
+$ lldb -b -o 'breakpoint set --name main' -o run -o next -o 'frame variable x' -o next -o 'frame variable x' -o quit ./test_with_gdb
+(lldb) target create "./test_with_gdb"
+Current executable set to '/Users/zhuhanle/Documents/编译原理/project1/test_with_gdb' (arm64).
+(lldb) breakpoint set --name main
+Breakpoint 1: where = test_with_gdb`main + 24 at test.c:3:6, address = 0x0000000100000478
+(lldb) run
+Process 19262 launched: '/Users/zhuhanle/Documents/编译原理/project1/test_with_gdb' (arm64)
+Process 19262 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x0000000100000478 test_with_gdb`main at test.c:3:6
+   1   	#include <stdio.h>
+   2   	int main(void) {
+-> 3   	 int x=40;
+    	     ^
+   4   	 x+=2;
+   5   	#ifdef DEBUG
+   6   	 printf("[DEBUG] x = %d\n",x);
+   7   	#endif
+Target 0: (test_with_gdb) stopped.
+(lldb) next
+Process 19262 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = step over
+       frame #0: 0x0000000100000480 test_with_gdb`main at test.c:4:3
+   1   	#include <stdio.h>
+   2   	int main(void) {
+   3   	 int x=40;
+-> 4   	 x+=2;
+    	  ^
+   5   	#ifdef DEBUG
+   6   	 printf("[DEBUG] x = %d\n",x);
+   7   	#endif
+Target 0: (test_with_gdb) stopped.
+(lldb) frame variable x
+(int) x = 40
+(lldb) next
+Process 19262 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = step over
+       frame #0: 0x000000010000048c test_with_gdb`main at test.c:8:25
+   5   	#ifdef DEBUG
+   6   	 printf("[DEBUG] x = %d\n",x);
+   7   	#endif
+-> 8   	 printf("answer = %d\n",x);
+    	                        ^
+   9   	 return 0;
+   10  	}
+Target 0: (test_with_gdb) stopped.
+(lldb) frame variable x
+(int) x = 42
+(lldb) quit
+
+退出码:0
+
+$ lldb -b -o 'breakpoint set --name main' -o run -o next -o 'frame variable x' -o next -o 'frame variable x' -o quit ./test_no_gdb
+(lldb) target create "./test_no_gdb"
+Current executable set to '/Users/zhuhanle/Documents/编译原理/project1/test_no_gdb' (arm64).
+(lldb) breakpoint set --name main
+Breakpoint 1: where = test_no_gdb`main, address = 0x0000000100000460
+(lldb) run
+Process 19275 launched: '/Users/zhuhanle/Documents/编译原理/project1/test_no_gdb' (arm64)
+Process 19275 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x0000000100000460 test_no_gdb`main
+test_no_gdb`main:
+->  0x100000460 <+0>:  sub    sp, sp, #0x30
+    0x100000464 <+4>:  stp    x29, x30, [sp, #0x20]
+    0x100000468 <+8>:  add    x29, sp, #0x20
+    0x10000046c <+12>: mov    w8, #0x0                  ; =0 
+Target 0: (test_no_gdb) stopped.
+(lldb) next
+Process 19275 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = instruction step over
+       frame #0: 0x0000000100000464 test_no_gdb`main + 4
+test_no_gdb`main:
+->  0x100000464 <+4>:  stp    x29, x30, [sp, #0x20]
+    0x100000468 <+8>:  add    x29, sp, #0x20
+    0x10000046c <+12>: mov    w8, #0x0                  ; =0 
+    0x100000470 <+16>: stur   w8, [x29, #-0xc]
+Target 0: (test_no_gdb) stopped.
+(lldb) frame variable x
+                      ˄
+                      ╰─ error: use of undeclared identifier 'x'
+
+退出码:1
+
+$ gcc -O0 test.c -o test_off
+
+退出码:0
+
+$ ./test_off
+answer = 42
+
+退出码:0
+
+$ gcc -O0 -DDEBUG test.c -o test_on
+
+退出码:0
+
+$ ./test_on
+[DEBUG] x = 42
+answer = 42
+
+退出码:0
+
+$ flex -o numbers_lex.c numbers.l
+
+退出码:0
+
+$ gcc numbers_lex.c -o numbers
+
+退出码:0
+
+$ flex -o mini_c_lex.c mini_c.l
+
+退出码:0
+
+$ gcc mini_c_lex.c -o mini_c
+
+退出码:0
+
+$ flex -o mini_c_id_first_lex.c mini_c_id_first.l
+
+退出码:0
+
+$ gcc mini_c_id_first_lex.c -o mini_c_id_first
+
+退出码:0
+
+运行前预测（AI）：DEC 123; HEX 0x1F; OCT 075; FLOAT 3.14; DEC 0
+
+$ ./numbers
+DEC: 123
+HEX: 0x1F
+OCT: 075
+FLOAT: 3.14
+DEC: 0
+
+退出码:0
+
+运行前预测（AI）：DEC 0; DEC 8; DEC 0; UNHANDLED x
+
+$ ./numbers
+DEC: 0
+DEC: 8
+DEC: 0
+UNHANDLED: x
+
+退出码:0
+
+运行前预测（AI）：UNHANDLED .; DEC 5; UNHANDLED -; DEC 12; OCT 00; HEX 0Xf; DEC 1; UNHANDLED .
+
+$ ./numbers
+UNHANDLED: .
+DEC: 5
+UNHANDLED: -
+DEC: 12
+OCT: 00
+HEX: 0Xf
+DEC: 1
+UNHANDLED: .
+
+退出码:0
+
+运行前预测（AI）：KW int; ID integer; KW if; ID ifx; KW while; ID while2; ID _x; INT 42
+
+$ ./mini_c
+KW: int
+ID: integer
+KW: if
+ID: ifx
+KW: while
+ID: while2
+ID: _x
+INT: 42
+
+退出码:0
+
+运行前预测（AI）：ID int; ID integer; ID if; ID ifx; ID while; ID while2; ID _x; INT 42
+
+$ ./mini_c_id_first
+KW: int
+ID: integer
+KW: if
+ID: ifx
+KW: while
+ID: while2
+ID: _x
+INT: 42
+
+退出码:0
+
+运行前预测（AI）：全部为ID，反驳关键字总是优先的误解
+
+$ ./mini_c
+ID: intx
+ID: int_
+ID: if1
+ID: while_
+
+退出码:0
+
+$ ./demo
+INT: 123
+INT: 456
+
+退出码:0
+
+规则顺序对比修正：此前误交换标识符与整数规则，现交换关键字与标识符规则并重新构建测试。
+flex -o mini_c_id_first_lex.c mini_c_id_first.l
+mini_c_id_first.l:7: warning, rule cannot be matched
+
+gcc mini_c_id_first_lex.c -o mini_c_id_first
+ID: int
+ID: integer
+ID: if
+ID: ifx
+ID: while
+ID: while2
+ID: _x
+INT: 42

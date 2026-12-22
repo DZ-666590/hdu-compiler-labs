@@ -1,0 +1,218 @@
+$ ./lab direct '../文法/31-1.g' E
+预期状态 0，实际状态 0
+[stdout]
+%nonterm E T E_r
+%token + id
+%start E
+T -> id
+E_r -> + T E_r
+E -> T E_r
+E_r -> ε
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 3 个串，输出左角图无环。
+
+$ ./lab direct '../文法/31-2.g' E
+预期状态 0，实际状态 0
+[stdout]
+%nonterm E T E_r
+%token + - id
+%start E
+T -> id
+E_r -> + T E_r
+E_r -> - T E_r
+E -> T E_r
+E_r -> ε
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 7 个串，输出左角图无环。
+
+$ ./lab leftrec '../文法/31-3.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm A B B_r
+%token a b
+%start A
+A -> B a
+A -> b
+B -> a B_r
+B_r -> a b B_r
+B -> b b B_r
+B_r -> ε
+[stderr]
+[substitute A in B]
+%nonterm A B
+%token a b
+%start A
+A -> B a
+A -> b
+B -> a
+B -> B a b
+B -> b b
+[eliminate direct B]
+%nonterm A B B_r
+%token a b
+%start A
+A -> B a
+A -> b
+B -> a B_r
+B_r -> a b B_r
+B -> b b B_r
+B_r -> ε
+[left-corner graph is acyclic]
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 5 个串，输出左角图无环。
+
+$ ./lab leftrec '../文法/31-4.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm S A B A_r B_r
+%token a b
+%start S
+S -> A
+S -> B
+A -> a A_r
+A_r -> a A_r
+A -> B a A_r
+A_r -> ε
+B -> b B_r
+B_r -> b B_r
+B -> a A_r b B_r
+B_r -> a A_r b B_r
+B_r -> ε
+[stderr]
+[substitute S in A]
+%nonterm S A B
+%token a b
+%start S
+S -> A
+S -> B
+A -> a
+B -> S b
+B -> b
+A -> A a
+A -> B a
+[eliminate direct A]
+%nonterm S A B A_r
+%token a b
+%start S
+S -> A
+S -> B
+B -> S b
+B -> b
+A -> a A_r
+A_r -> a A_r
+A -> B a A_r
+A_r -> ε
+[substitute S in B]
+%nonterm S A B A_r
+%token a b
+%start S
+S -> A
+S -> B
+B -> b
+A -> a A_r
+A_r -> a A_r
+A -> B a A_r
+A_r -> ε
+B -> A b
+B -> B b
+[substitute A in B]
+%nonterm S A B A_r
+%token a b
+%start S
+S -> A
+S -> B
+B -> b
+A -> a A_r
+A_r -> a A_r
+A -> B a A_r
+A_r -> ε
+B -> B b
+B -> a A_r b
+B -> B a A_r b
+[eliminate direct B]
+%nonterm S A B A_r B_r
+%token a b
+%start S
+S -> A
+S -> B
+A -> a A_r
+A_r -> a A_r
+A -> B a A_r
+A_r -> ε
+B -> b B_r
+B_r -> b B_r
+B -> a A_r b B_r
+B_r -> a A_r b B_r
+B_r -> ε
+[left-corner graph is acyclic]
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 62 个串，输出左角图无环。
+
+$ ./lab direct '../文法/31-5.g' A
+预期状态 0，实际状态 0
+[stdout]
+%nonterm A A_r
+%token a
+%start A
+A_r -> a A_r
+A -> A_r
+A_r -> ε
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 6 个串，输出左角图无环。
+
+$ ./lab leftrec '../文法/31-6.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm E T F E_r T_r
+%token ( ) * + - / id
+%start E
+F -> ( E )
+F -> id
+E_r -> + T E_r
+E_r -> - T E_r
+E -> T E_r
+E_r -> ε
+T_r -> * F T_r
+T_r -> / F T_r
+T -> F T_r
+T_r -> ε
+[stderr]
+[eliminate direct E]
+%nonterm E T F E_r
+%token ( ) * + - / id
+%start E
+T -> T * F
+T -> T / F
+T -> F
+F -> ( E )
+F -> id
+E_r -> + T E_r
+E_r -> - T E_r
+E -> T E_r
+E_r -> ε
+[eliminate direct T]
+%nonterm E T F E_r T_r
+%token ( ) * + - / id
+%start E
+F -> ( E )
+F -> id
+E_r -> + T E_r
+E_r -> - T E_r
+E -> T E_r
+E_r -> ε
+T_r -> * F T_r
+T_r -> / F T_r
+T -> F T_r
+T_r -> ε
+[left-corner graph is acyclic]
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 35 个串，输出左角图无环。
+
+$ ./lab direct '../文法/31-7.g' A
+预期状态 0，实际状态 0
+[stdout]
+%nonterm A
+%token
+%start A
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 0 个串，输出左角图无环。

@@ -1,0 +1,47 @@
+(* SysY2022 V1. Literal tokens use quotes. Square brackets mark an option. *)
+CompUnit    = (Decl | FuncDef), {Decl | FuncDef} ;
+Decl        = ConstDecl | VarDecl ;
+ConstDecl   = "const", BType, ConstDef, {",", ConstDef}, ";" ;
+VarDecl     = BType, VarDef, {",", VarDef}, ";" ;
+BType       = "int" | "float" ;
+ConstDef    = Ident, {"[", ConstExp, "]"}, "=", ConstInitVal ;
+VarDef      = Ident, {"[", ConstExp, "]"}, ["=", InitVal] ;
+ConstInitVal= ConstExp | "{", [ConstInitVal, {",", ConstInitVal}], "}" ;
+InitVal     = Exp | "{", [InitVal, {",", InitVal}], "}" ;
+FuncDef     = (BType | "void"), Ident, "(", [Param, {",", Param}], ")", Block ;
+Param       = BType, Ident, ["[", "]", {"[", Exp, "]"}] ;
+Block       = "{", {Decl | Stmt}, "}" ;
+Stmt        = LVal, "=", Exp, ";"
+            | [Exp], ";"
+            | Block
+            | "if", "(", Cond, ")", Stmt, ["else", Stmt]
+            | "while", "(", Cond, ")", Stmt
+            | ("break" | "continue"), ";"
+            | "return", [Exp], ";" ;
+
+Exp         = AddExp ;
+ConstExp    = AddExp ;
+Cond        = LOrExp ;
+LOrExp      = LAndExp, {"||", LAndExp} ;
+LAndExp     = EqExp, {"&&", EqExp} ;
+EqExp       = RelExp, {("==" | "!="), RelExp} ;
+RelExp      = AddExp, {("<" | ">" | "<=" | ">="), AddExp} ;
+AddExp      = MulExp, {("+" | "-"), MulExp} ;
+MulExp      = UnaryExp, {("*" | "/" | "%"), UnaryExp} ;
+UnaryExp    = PrimaryExp
+            | Ident, "(", [Exp, {",", Exp}], ")"
+            | "putf", "(", FormatString, {",", Exp}, ")"
+            | ("+" | "-" | "!"), UnaryExp ;
+PrimaryExp  = "(", Exp, ")" | LVal | Integer | Float ;
+LVal        = Ident, {"[", Exp, "]"} ;
+
+(* Notes:
+   - Unary '!' is restricted to Cond. Arguments and indices enter ordinary Exp.
+   - Parentheses in PrimaryExp contain AddExp. The parser preserves the
+     surrounding Cond permission for unary '!' inside arithmetic parentheses.
+   - 'else' binds to the closest unmatched 'if'.
+   - 'putf' is a source-level runtime exception. The lexer emits it as Ident.
+   - The shape of initializer braces, constant-only references, argument
+     matching, return types, and the unique int main() are semantic checks.
+   - Exact terminal rules and line/column handling are in sysy/lexer.py.
+*)

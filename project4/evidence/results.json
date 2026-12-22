@@ -1,0 +1,1602 @@
+{
+  "environment": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.9.6",
+  "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "cc": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "cases": [
+    {
+      "case": "L01",
+      "group": "lexer",
+      "method": "token assertions",
+      "expected": "int IDENT ( ) { return INTEGER ; }",
+      "actual": "int IDENT ( ) { return INTEGER ; }"
+    },
+    {
+      "case": "L02",
+      "group": "lexer",
+      "method": "token assertions",
+      "expected": "const int IDENT = INTEGER ; int IDENT [ IDENT ] ;",
+      "actual": "const int IDENT = INTEGER ; int IDENT [ IDENT ] ;"
+    },
+    {
+      "case": "L03",
+      "group": "lexer",
+      "method": "token assertions",
+      "expected": "if ( IDENT > INTEGER ) IDENT = INTEGER ; else IDENT = - INTEGER ;",
+      "actual": "if ( IDENT > INTEGER ) IDENT = INTEGER ; else IDENT = - INTEGER ;"
+    },
+    {
+      "case": "L04",
+      "group": "lexer",
+      "method": "token assertions",
+      "expected": "while ( IDENT < INTEGER ) IDENT = IDENT + INTEGER ;",
+      "actual": "while ( IDENT < INTEGER ) IDENT = IDENT + INTEGER ;"
+    },
+    {
+      "case": "L05",
+      "group": "lexer",
+      "method": "token assertions",
+      "expected": "int IDENT ( int IDENT ) { if ( IDENT <= INTEGER ) return INTEGER ; return IDENT * IDENT ( IDENT - INTEGER ) ; }",
+      "actual": "int IDENT ( int IDENT ) { if ( IDENT <= INTEGER ) return INTEGER ; return IDENT * IDENT ( IDENT - INTEGER ) ; }"
+    },
+    {
+      "case": "L06",
+      "group": "lexer",
+      "method": "token assertions",
+      "expected": "float IDENT = FLOAT , IDENT = FLOAT , IDENT = FLOAT ;",
+      "actual": "float IDENT = FLOAT , IDENT = FLOAT , IDENT = FLOAT ;"
+    },
+    {
+      "case": "L07",
+      "group": "lexer",
+      "method": "token assertions",
+      "expected": "int IDENT [ INTEGER ] ; IDENT [ INTEGER ] = INTEGER ; IDENT [ INTEGER ] = INTEGER ;",
+      "actual": "int IDENT [ INTEGER ] ; IDENT [ INTEGER ] = INTEGER ; IDENT [ INTEGER ] = INTEGER ;"
+    },
+    {
+      "case": "L08",
+      "group": "lexer",
+      "method": "token assertions",
+      "expected": "INTEGER + INTEGER INTEGER FLOAT FLOAT FLOAT != && ||",
+      "actual": "INTEGER + INTEGER INTEGER FLOAT FLOAT FLOAT != && ||"
+    },
+    {
+      "case": "S01",
+      "group": "parser",
+      "method": "AST assertions",
+      "expected": "return",
+      "actual": "return"
+    },
+    {
+      "case": "S02",
+      "group": "parser",
+      "method": "AST assertions",
+      "expected": "assign",
+      "actual": "assign"
+    },
+    {
+      "case": "S03",
+      "group": "parser",
+      "method": "AST assertions",
+      "expected": "if",
+      "actual": "if"
+    },
+    {
+      "case": "S04",
+      "group": "parser",
+      "method": "AST assertions",
+      "expected": "while",
+      "actual": "while"
+    },
+    {
+      "case": "S05",
+      "group": "parser",
+      "method": "AST assertions",
+      "expected": "call",
+      "actual": "call"
+    },
+    {
+      "case": "S06",
+      "group": "parser",
+      "method": "AST assertions",
+      "expected": "lval",
+      "actual": "lval"
+    },
+    {
+      "case": "S15_binding",
+      "group": "parser",
+      "method": "AST assertions",
+      "expected": "left association, multiplication first, nearest else",
+      "actual": "left association, multiplication first, nearest else"
+    },
+    {
+      "case": "E01",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 1 at Line 2: … (column 1)",
+      "actual": "Error type 1 at Line 2: undefined variable 'z' (column 1)"
+    },
+    {
+      "case": "E02",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 2 at Line 2: … (column 5)",
+      "actual": "Error type 2 at Line 2: redefined variable 'a' (column 5)"
+    },
+    {
+      "case": "E03",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 3 at Line 2: … (column 1)",
+      "actual": "Error type 3 at Line 2: undefined function 'f' (column 1)"
+    },
+    {
+      "case": "E04",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 4 at Line 2: … (column 5)",
+      "actual": "Error type 4 at Line 2: redefined function 'f' (column 5)"
+    },
+    {
+      "case": "E05",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 5 at Line 2: … (column 1)",
+      "actual": "Error type 5 at Line 2: variable 'f' is not callable (column 1)"
+    },
+    {
+      "case": "E06",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 6 at Line 2: … (column 19)",
+      "actual": "Error type 6 at Line 2: function 'f' used as a variable (column 19)"
+    },
+    {
+      "case": "E07",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 7 at Line 2: … (column 3)",
+      "actual": "Error type 7 at Line 2: array index must have type int (column 3)"
+    },
+    {
+      "case": "E08",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 8 at Line 2: … (column 1)",
+      "actual": "Error type 8 at Line 2: too many indices for 'a' (column 1)"
+    },
+    {
+      "case": "E09",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 9 at Line 2: … (column 19)",
+      "actual": "Error type 9 at Line 2: 'f' expects 1 value argument(s), got 2 (column 19)"
+    },
+    {
+      "case": "E10",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 10 at Line 2: … (column 1)",
+      "actual": "Error type 10 at Line 2: void function cannot return a value (column 1)"
+    },
+    {
+      "case": "E11",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 11 at Line 2: … (column 21)",
+      "actual": "Error type 11 at Line 2: operator requires scalar numeric operands (column 21)"
+    },
+    {
+      "case": "E12",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 12 at Line 2: … (column 2)",
+      "actual": "Error type 12 at Line 2: assignment requires scalar values (column 2)"
+    },
+    {
+      "case": "E13",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 2: … (column 1)",
+      "actual": "Error type 13 at Line 2: cannot modify const 'n' (column 1)"
+    },
+    {
+      "case": "E14_break",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 1: … (column 12)",
+      "actual": "Error type 13 at Line 1: break used outside a loop (column 12)"
+    },
+    {
+      "case": "E15_dim",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 1: … (column 18)",
+      "actual": "Error type 13 at Line 1: array dimension must be nonnegative (column 18)"
+    },
+    {
+      "case": "E16_global_init",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 1: … (column 15)",
+      "actual": "Error type 13 at Line 1: expected a compile-time constant expression (column 15)"
+    },
+    {
+      "case": "E17_stride",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 9 at Line 2: … (column 27)",
+      "actual": "Error type 9 at Line 2: 'f' argument 1: expected int[][3], got int[4] (column 27)"
+    },
+    {
+      "case": "E18_excess_init",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 12 at Line 1: … (column 24)",
+      "actual": "Error type 12 at Line 1: too many array initializers (column 24)"
+    },
+    {
+      "case": "E19_float_mod",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 11 at Line 1: … (column 23)",
+      "actual": "Error type 11 at Line 1: '%' requires int operands (column 23)"
+    },
+    {
+      "case": "E20_entry",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 1: … (column 7)",
+      "actual": "Error type 13 at Line 1: entry point must be int main() (column 7)"
+    },
+    {
+      "case": "E21_array_float",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 12 at Line 1: … (column 22)",
+      "actual": "Error type 12 at Line 1: an int array initializer cannot use float elements (column 22)"
+    },
+    {
+      "case": "E22_no_return_value",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 10 at Line 1: … (column 12)",
+      "actual": "Error type 10 at Line 1: non-void function must return a value (column 12)"
+    },
+    {
+      "case": "E23_array_const_write",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 1: … (column 31)",
+      "actual": "Error type 13 at Line 1: cannot modify const 'a' (column 31)"
+    },
+    {
+      "case": "E24_arg_scalar_type",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 9 at Line 2: … (column 21)",
+      "actual": "Error type 9 at Line 2: 'f' argument 1: expected int, got float (column 21)"
+    },
+    {
+      "case": "E25_dim_const_index",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 1: … (column 28)",
+      "actual": "Error type 13 at Line 1: constant array index out of bounds (column 28)"
+    },
+    {
+      "case": "E26_forward_call",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 3 at Line 1: … (column 19)",
+      "actual": "Error type 3 at Line 1: undefined function 'f' (column 19)"
+    },
+    {
+      "case": "E27_format",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 9 at Line 1: … (column 17)",
+      "actual": "Error type 9 at Line 1: putf supports %d, %c, %f and %% (column 17)"
+    },
+    {
+      "case": "E28_bound_int",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 1: … (column 19)",
+      "actual": "Error type 13 at Line 1: integer literal outside int32 range (column 19)"
+    },
+    {
+      "case": "E29_bound_float",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 1: … (column 19)",
+      "actual": "Error type 13 at Line 1: floating literal outside binary32 range (column 19)"
+    },
+    {
+      "case": "E30_infinite_init",
+      "group": "negative",
+      "method": "llvm failure; stderr and status 1",
+      "expected": "Error type 13 at Line 1: … (column 8)",
+      "actual": "Error type 13 at Line 1: undefined int32 division or remainder in constant expression (column 8)"
+    },
+    {
+      "case": "L09_char",
+      "group": "negative",
+      "method": "tokens failure; stderr and status 1",
+      "expected": "Error type A at Line 2: … (column 1)",
+      "actual": "Error type A at Line 2: invalid character '~' (column 1)"
+    },
+    {
+      "case": "L10_comment",
+      "group": "negative",
+      "method": "tokens failure; stderr and status 1",
+      "expected": "Error type A at Line 2: … (column 3)",
+      "actual": "Error type A at Line 2: unterminated block comment (column 3)"
+    },
+    {
+      "case": "L11_octal",
+      "group": "negative",
+      "method": "tokens failure; stderr and status 1",
+      "expected": "Error type A at Line 1: … (column 1)",
+      "actual": "Error type A at Line 1: invalid numeric literal '08' (column 1)"
+    },
+    {
+      "case": "L12_exponent",
+      "group": "negative",
+      "method": "tokens failure; stderr and status 1",
+      "expected": "Error type A at Line 1: … (column 3)",
+      "actual": "Error type A at Line 1: invalid numeric literal '0x1p+' (column 3)"
+    },
+    {
+      "case": "S07_missing_expr",
+      "group": "negative",
+      "method": "ast failure; stderr and status 1",
+      "expected": "Error type B at Line 1: … (column 18)",
+      "actual": "Error type B at Line 1: expected 'IDENT' or 'INTEGER' or 'FLOAT' or '(', found ';' (column 18)"
+    },
+    {
+      "case": "S08_missing_bracket",
+      "group": "negative",
+      "method": "ast failure; stderr and status 1",
+      "expected": "Error type B at Line 1: … (column 20)",
+      "actual": "Error type B at Line 1: expected ']', found ';' (column 20)"
+    },
+    {
+      "case": "S09_missing_semicolon",
+      "group": "negative",
+      "method": "ast failure; stderr and status 1",
+      "expected": "Error type B at Line 2: … (column 1)",
+      "actual": "Error type B at Line 2: expected ';', found 'return' (column 1)"
+    },
+    {
+      "case": "S10_ordinary_rel",
+      "group": "negative",
+      "method": "ast failure; stderr and status 1",
+      "expected": "Error type B at Line 1: … (column 20)",
+      "actual": "Error type B at Line 1: expected ';', found '<' (column 20)"
+    },
+    {
+      "case": "S11_ordinary_not",
+      "group": "negative",
+      "method": "ast failure; stderr and status 1",
+      "expected": "Error type B at Line 1: … (column 19)",
+      "actual": "Error type B at Line 1: '!' is restricted to Cond (column 19)"
+    },
+    {
+      "case": "S12_parenthesized_cond",
+      "group": "negative",
+      "method": "ast failure; stderr and status 1",
+      "expected": "Error type B at Line 1: … (column 17)",
+      "actual": "Error type B at Line 1: expected ')', found '<' (column 17)"
+    },
+    {
+      "case": "S13_trailing_comma",
+      "group": "negative",
+      "method": "ast failure; stderr and status 1",
+      "expected": "Error type B at Line 1: … (column 24)",
+      "actual": "Error type B at Line 1: expected 'IDENT' or 'INTEGER' or 'FLOAT' or '(', found '}' (column 24)"
+    },
+    {
+      "case": "S14_top_stmt",
+      "group": "negative",
+      "method": "ast failure; stderr and status 1",
+      "expected": "Error type B at Line 1: … (column 8)",
+      "actual": "Error type B at Line 1: expected 'int' or 'float' or 'void', found 'a' (column 8)"
+    },
+    {
+      "case": "E01_output",
+      "group": "negative",
+      "method": "file output and recompile",
+      "expected": "no new IR, preserve previous output",
+      "actual": "no new IR, preserve previous output"
+    },
+    {
+      "case": "factorial",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/public/factorial/module.ll",
+      "expected": [
+        "120\n",
+        0
+      ],
+      "actual": [
+        "120\n",
+        0
+      ]
+    },
+    {
+      "case": "factorial",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "120\n",
+        0
+      ],
+      "actual": [
+        "120\n",
+        0
+      ]
+    },
+    {
+      "case": "sum_array",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/public/sum_array/module.ll",
+      "expected": [
+        "15\n",
+        0
+      ],
+      "actual": [
+        "15\n",
+        0
+      ]
+    },
+    {
+      "case": "sum_array",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "15\n",
+        0
+      ],
+      "actual": [
+        "15\n",
+        0
+      ]
+    },
+    {
+      "case": "max_min",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/public/max_min/module.ll",
+      "expected": [
+        "5 1\n",
+        0
+      ],
+      "actual": [
+        "5 1\n",
+        0
+      ]
+    },
+    {
+      "case": "max_min",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "5 1\n",
+        0
+      ],
+      "actual": [
+        "5 1\n",
+        0
+      ]
+    },
+    {
+      "case": "getint_demo",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "6\n",
+      "ir": "build/verify/public/getint_demo/module.ll",
+      "expected": [
+        "720\n",
+        0
+      ],
+      "actual": [
+        "720\n",
+        0
+      ]
+    },
+    {
+      "case": "getint_demo",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "6\n",
+      "expected": [
+        "720\n",
+        0
+      ],
+      "actual": [
+        "720\n",
+        0
+      ]
+    },
+    {
+      "case": "float_array",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/public/float_array/module.ll",
+      "expected": [
+        "0x1.cp+2\n",
+        0
+      ],
+      "actual": [
+        "0x1.cp+2\n",
+        0
+      ]
+    },
+    {
+      "case": "float_array",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "0x1.cp+2\n",
+        0
+      ],
+      "actual": [
+        "0x1.cp+2\n",
+        0
+      ]
+    },
+    {
+      "case": "short_circuit",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/public/short_circuit/module.ll",
+      "expected": [
+        "0\n",
+        0
+      ],
+      "actual": [
+        "0\n",
+        0
+      ]
+    },
+    {
+      "case": "short_circuit",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "0\n",
+        0
+      ],
+      "actual": [
+        "0\n",
+        0
+      ]
+    },
+    {
+      "case": "global_zero",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/public/global_zero/module.ll",
+      "expected": [
+        "1\n",
+        0
+      ],
+      "actual": [
+        "1\n",
+        0
+      ]
+    },
+    {
+      "case": "global_zero",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "1\n",
+        0
+      ],
+      "actual": [
+        "1\n",
+        0
+      ]
+    },
+    {
+      "case": "conversion",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/public/conversion/module.ll",
+      "expected": [
+        "0x1.4p+2 1\n",
+        0
+      ],
+      "actual": [
+        "0x1.4p+2 1\n",
+        0
+      ]
+    },
+    {
+      "case": "conversion",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "0x1.4p+2 1\n",
+        0
+      ],
+      "actual": [
+        "0x1.4p+2 1\n",
+        0
+      ]
+    },
+    {
+      "case": "io_numbers",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "3 1e2 0x1.8p+1 -2.5\n",
+      "ir": "build/verify/public/io_numbers/module.ll",
+      "expected": [
+        "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n",
+        0
+      ],
+      "actual": [
+        "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n",
+        0
+      ]
+    },
+    {
+      "case": "io_numbers",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "3 1e2 0x1.8p+1 -2.5\n",
+      "expected": [
+        "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n",
+        0
+      ],
+      "actual": [
+        "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n",
+        0
+      ]
+    },
+    {
+      "case": "const_break",
+      "group": "public",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/public/const_break/module.ll",
+      "expected": [
+        "8\n",
+        0
+      ],
+      "actual": [
+        "8\n",
+        0
+      ]
+    },
+    {
+      "case": "const_break",
+      "group": "public",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "8\n",
+        0
+      ],
+      "actual": [
+        "8\n",
+        0
+      ]
+    },
+    {
+      "case": "arithmetic_branch",
+      "group": "self",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "6\n",
+      "ir": "build/verify/self/arithmetic_branch/module.ll",
+      "expected": [
+        "44\n",
+        0
+      ],
+      "actual": [
+        "44\n",
+        0
+      ]
+    },
+    {
+      "case": "arithmetic_branch",
+      "group": "self",
+      "method": "independent C reference",
+      "input": "6\n",
+      "expected": [
+        "44\n",
+        0
+      ],
+      "actual": [
+        "44\n",
+        0
+      ]
+    },
+    {
+      "case": "recursive_gcd",
+      "group": "self",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "84 30\n",
+      "ir": "build/verify/self/recursive_gcd/module.ll",
+      "expected": [
+        "6\n",
+        0
+      ],
+      "actual": [
+        "6\n",
+        0
+      ]
+    },
+    {
+      "case": "recursive_gcd",
+      "group": "self",
+      "method": "independent C reference",
+      "input": "84 30\n",
+      "expected": [
+        "6\n",
+        0
+      ],
+      "actual": [
+        "6\n",
+        0
+      ]
+    },
+    {
+      "case": "loop_scope",
+      "group": "self",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/self/loop_scope/module.ll",
+      "expected": [
+        "35\n",
+        0
+      ],
+      "actual": [
+        "35\n",
+        0
+      ]
+    },
+    {
+      "case": "loop_scope",
+      "group": "self",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "35\n",
+        0
+      ],
+      "actual": [
+        "35\n",
+        0
+      ]
+    },
+    {
+      "case": "float_matrix",
+      "group": "self",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/self/float_matrix/module.ll",
+      "expected": [
+        "13 0x1.bp+3\n",
+        0
+      ],
+      "actual": [
+        "13 0x1.bp+3\n",
+        0
+      ]
+    },
+    {
+      "case": "float_matrix",
+      "group": "self",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "13 0x1.bp+3\n",
+        0
+      ],
+      "actual": [
+        "13 0x1.bp+3\n",
+        0
+      ]
+    },
+    {
+      "case": "lazy_condition",
+      "group": "self",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/self/lazy_condition/module.ll",
+      "expected": [
+        "1345\n",
+        0
+      ],
+      "actual": [
+        "1345\n",
+        0
+      ]
+    },
+    {
+      "case": "lazy_condition",
+      "group": "self",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "1345\n",
+        0
+      ],
+      "actual": [
+        "1345\n",
+        0
+      ]
+    },
+    {
+      "case": "tensor_init",
+      "group": "self",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "7\n",
+      "ir": "build/verify/self/tensor_init/module.ll",
+      "expected": [
+        "3: 4 5 0\n3: 7 0 0\n3: 0x0p+0 0x0p+0 0x0p+0\n12\n",
+        0
+      ],
+      "actual": [
+        "3: 4 5 0\n3: 7 0 0\n3: 0x0p+0 0x0p+0 0x0p+0\n12\n",
+        0
+      ]
+    },
+    {
+      "case": "tensor_init",
+      "group": "self",
+      "method": "independent C reference",
+      "input": "7\n",
+      "expected": [
+        "3: 4 5 0\n3: 7 0 0\n3: 0x0p+0 0x0p+0 0x0p+0\n12\n",
+        0
+      ],
+      "actual": [
+        "3: 4 5 0\n3: 7 0 0\n3: 0x0p+0 0x0p+0 0x0p+0\n12\n",
+        0
+      ]
+    },
+    {
+      "case": "loop_initialization",
+      "group": "self",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/self/loop_initialization/module.ll",
+      "expected": [
+        "4 6\n",
+        37
+      ],
+      "actual": [
+        "4 6\n",
+        37
+      ]
+    },
+    {
+      "case": "loop_initialization",
+      "group": "self",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "4 6\n",
+        37
+      ],
+      "actual": [
+        "4 6\n",
+        37
+      ]
+    },
+    {
+      "case": "int_io",
+      "group": "self",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "3 7 -2 5\n",
+      "ir": "build/verify/self/int_io/module.ll",
+      "expected": [
+        "3: 7 -2 5\n10\n",
+        0
+      ],
+      "actual": [
+        "3: 7 -2 5\n10\n",
+        0
+      ]
+    },
+    {
+      "case": "int_io",
+      "group": "self",
+      "method": "independent C reference",
+      "input": "3 7 -2 5\n",
+      "expected": [
+        "3: 7 -2 5\n10\n",
+        0
+      ],
+      "actual": [
+        "3: 7 -2 5\n10\n",
+        0
+      ]
+    },
+    {
+      "case": "lv1_0_main",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv1_0_main/module.ll",
+      "expected": [
+        "",
+        0
+      ],
+      "actual": [
+        "",
+        0
+      ]
+    },
+    {
+      "case": "lv1_0_main",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        0
+      ],
+      "actual": [
+        "",
+        0
+      ]
+    },
+    {
+      "case": "lv1_1_comments",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv1_1_comments/module.ll",
+      "expected": [
+        "",
+        3
+      ],
+      "actual": [
+        "",
+        3
+      ]
+    },
+    {
+      "case": "lv1_1_comments",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        3
+      ],
+      "actual": [
+        "",
+        3
+      ]
+    },
+    {
+      "case": "lv1_3_int_oct",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv1_3_int_oct/module.ll",
+      "expected": [
+        "",
+        156
+      ],
+      "actual": [
+        "",
+        156
+      ]
+    },
+    {
+      "case": "lv1_3_int_oct",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        156
+      ],
+      "actual": [
+        "",
+        156
+      ]
+    },
+    {
+      "case": "lv1_4_int_hex",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv1_4_int_hex/module.ll",
+      "expected": [
+        "",
+        171
+      ],
+      "actual": [
+        "",
+        171
+      ]
+    },
+    {
+      "case": "lv1_4_int_hex",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        171
+      ],
+      "actual": [
+        "",
+        171
+      ]
+    },
+    {
+      "case": "lv3_07_add",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv3_07_add/module.ll",
+      "expected": [
+        "",
+        3
+      ],
+      "actual": [
+        "",
+        3
+      ]
+    },
+    {
+      "case": "lv3_07_add",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        3
+      ],
+      "actual": [
+        "",
+        3
+      ]
+    },
+    {
+      "case": "lv3_11_mul",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv3_11_mul/module.ll",
+      "expected": [
+        "",
+        8
+      ],
+      "actual": [
+        "",
+        8
+      ]
+    },
+    {
+      "case": "lv3_11_mul",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        8
+      ],
+      "actual": [
+        "",
+        8
+      ]
+    },
+    {
+      "case": "lv3_15_mod",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv3_15_mod/module.ll",
+      "expected": [
+        "",
+        3
+      ],
+      "actual": [
+        "",
+        3
+      ]
+    },
+    {
+      "case": "lv3_15_mod",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        3
+      ],
+      "actual": [
+        "",
+        3
+      ]
+    },
+    {
+      "case": "lv4_00_const",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv4_00_const/module.ll",
+      "expected": [
+        "",
+        1
+      ],
+      "actual": [
+        "",
+        1
+      ]
+    },
+    {
+      "case": "lv4_00_const",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        1
+      ],
+      "actual": [
+        "",
+        1
+      ]
+    },
+    {
+      "case": "lv4_05_var_init",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv4_05_var_init/module.ll",
+      "expected": [
+        "",
+        1
+      ],
+      "actual": [
+        "",
+        1
+      ]
+    },
+    {
+      "case": "lv4_05_var_init",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        1
+      ],
+      "actual": [
+        "",
+        1
+      ]
+    },
+    {
+      "case": "lv4_13_complex",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv4_13_complex/module.ll",
+      "expected": [
+        "",
+        251
+      ],
+      "actual": [
+        "",
+        251
+      ]
+    },
+    {
+      "case": "lv4_13_complex",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        251
+      ],
+      "actual": [
+        "",
+        251
+      ]
+    },
+    {
+      "case": "lv5_5_scope",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv5_5_scope/module.ll",
+      "expected": [
+        "",
+        8
+      ],
+      "actual": [
+        "",
+        8
+      ]
+    },
+    {
+      "case": "lv5_5_scope",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        8
+      ],
+      "actual": [
+        "",
+        8
+      ]
+    },
+    {
+      "case": "lv6_0_if",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv6_0_if/module.ll",
+      "expected": [
+        "",
+        1
+      ],
+      "actual": [
+        "",
+        1
+      ]
+    },
+    {
+      "case": "lv6_0_if",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        1
+      ],
+      "actual": [
+        "",
+        1
+      ]
+    },
+    {
+      "case": "lv6_3_nested_if",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv6_3_nested_if/module.ll",
+      "expected": [
+        "",
+        7
+      ],
+      "actual": [
+        "",
+        7
+      ]
+    },
+    {
+      "case": "lv6_3_nested_if",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        7
+      ],
+      "actual": [
+        "",
+        7
+      ]
+    },
+    {
+      "case": "lv7_00_while",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv7_00_while/module.ll",
+      "expected": [
+        "",
+        10
+      ],
+      "actual": [
+        "",
+        10
+      ]
+    },
+    {
+      "case": "lv7_00_while",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        10
+      ],
+      "actual": [
+        "",
+        10
+      ]
+    },
+    {
+      "case": "lv7_07_break",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv7_07_break/module.ll",
+      "expected": [
+        "",
+        2
+      ],
+      "actual": [
+        "",
+        2
+      ]
+    },
+    {
+      "case": "lv7_07_break",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        2
+      ],
+      "actual": [
+        "",
+        2
+      ]
+    },
+    {
+      "case": "lv8_00_int_func",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv8_00_int_func/module.ll",
+      "expected": [
+        "",
+        0
+      ],
+      "actual": [
+        "",
+        0
+      ]
+    },
+    {
+      "case": "lv8_00_int_func",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        0
+      ],
+      "actual": [
+        "",
+        0
+      ]
+    },
+    {
+      "case": "lv8_07_recursion",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv8_07_recursion/module.ll",
+      "expected": [
+        "",
+        109
+      ],
+      "actual": [
+        "",
+        109
+      ]
+    },
+    {
+      "case": "lv8_07_recursion",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "",
+        109
+      ],
+      "actual": [
+        "",
+        109
+      ]
+    },
+    {
+      "case": "lv8_09_globals",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv8_09_globals/module.ll",
+      "expected": [
+        "0 10 11 1\n",
+        0
+      ],
+      "actual": [
+        "0 10 11 1\n",
+        0
+      ]
+    },
+    {
+      "case": "lv8_09_globals",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "0 10 11 1\n",
+        0
+      ],
+      "actual": [
+        "0 10 11 1\n",
+        0
+      ]
+    },
+    {
+      "case": "lv8_11_short_circuit",
+      "group": "appendix",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/appendix/lv8_11_short_circuit/module.ll",
+      "expected": [
+        "0\n",
+        0
+      ],
+      "actual": [
+        "0\n",
+        0
+      ]
+    },
+    {
+      "case": "lv8_11_short_circuit",
+      "group": "appendix",
+      "method": "independent C reference",
+      "input": "",
+      "expected": [
+        "0\n",
+        0
+      ],
+      "actual": [
+        "0\n",
+        0
+      ]
+    },
+    {
+      "case": "const_shape",
+      "group": "ir-only",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/ir-only/const_shape/module.ll",
+      "expected": [
+        "4\n",
+        0
+      ],
+      "actual": [
+        "4\n",
+        0
+      ]
+    },
+    {
+      "case": "zero_shape",
+      "group": "ir-only",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/ir-only/zero_shape/module.ll",
+      "expected": [
+        "",
+        0
+      ],
+      "actual": [
+        "",
+        0
+      ]
+    },
+    {
+      "case": "binary32_edges",
+      "group": "ir-only",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/ir-only/binary32_edges/module.ll",
+      "expected": [
+        "0x0p+0 -0x0p+0 0x1p-149 0x1.000002p+0 -2147483648\n",
+        0
+      ],
+      "actual": [
+        "0x0p+0 -0x0p+0 0x1p-149 0x1.000002p+0 -2147483648\n",
+        0
+      ]
+    },
+    {
+      "case": "function_namespace",
+      "group": "ir-only",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/ir-only/function_namespace/module.ll",
+      "expected": [
+        "17\n",
+        0
+      ],
+      "actual": [
+        "17\n",
+        0
+      ]
+    },
+    {
+      "case": "official_abi_fixture",
+      "group": "ir-only",
+      "method": "Clang IR parse/codegen + native run",
+      "input": "",
+      "ir": "build/verify/ir-only/official_abi_fixture/module.ll",
+      "expected": [
+        "start=2\n7 A 1.250000 %\nstop=4\n",
+        0
+      ],
+      "actual": [
+        "start=2\n7 A 1.250000 %\nstop=4\n",
+        0
+      ]
+    },
+    {
+      "case": "factorial",
+      "group": "public",
+      "method": "IR structure assertions",
+      "ir": "build/verify/public/factorial/module.ll",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "case": "float_array",
+      "group": "public",
+      "method": "IR structure assertions",
+      "ir": "build/verify/public/float_array/module.ll",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "case": "conversion",
+      "group": "public",
+      "method": "IR structure assertions",
+      "ir": "build/verify/public/conversion/module.ll",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "case": "lazy_condition",
+      "group": "self",
+      "method": "IR structure assertions",
+      "ir": "build/verify/self/lazy_condition/module.ll",
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "case": "official_abi_fixture",
+      "group": "ir-only",
+      "method": "IR structure assertions",
+      "ir": "build/verify/ir-only/official_abi_fixture/module.ll",
+      "expected": 4,
+      "actual": 4
+    }
+  ]
+}

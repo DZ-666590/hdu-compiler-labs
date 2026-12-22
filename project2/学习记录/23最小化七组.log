@@ -1,0 +1,239 @@
+$ ./demo a a '' b aa
+[parse]
+[thompson]
+[determinize]
+[minimize]
+states: NFA=2 DFA=2 MIN=2
+[match NFA] "a"
+[match DFA] "a"
+[match MIN] "a"
+"a": 1 1 1
+[match NFA] ""
+[match DFA] ""
+[match MIN] ""
+"": 0 0 0
+[match NFA] "b"
+[match DFA] "b"
+[match MIN] "b"
+"b": 0 0 0
+[match NFA] "aa"
+[match DFA] "aa"
+[match MIN] "aa"
+"aa": 0 0 0
+退出码：0
+
+$ ./demo 'a|b' a b '' ab c
+[parse]
+[thompson]
+[determinize]
+[minimize]
+states: NFA=6 DFA=3 MIN=2
+[match NFA] "a"
+[match DFA] "a"
+[match MIN] "a"
+"a": 1 1 1
+[match NFA] "b"
+[match DFA] "b"
+[match MIN] "b"
+"b": 1 1 1
+[match NFA] ""
+[match DFA] ""
+[match MIN] ""
+"": 0 0 0
+[match NFA] "ab"
+[match DFA] "ab"
+[match MIN] "ab"
+"ab": 0 0 0
+[match NFA] "c"
+[match DFA] "c"
+[match MIN] "c"
+"c": 0 0 0
+退出码：0
+
+$ ./demo ab ab '' a b ba aba
+[parse]
+[thompson]
+[determinize]
+[minimize]
+states: NFA=4 DFA=3 MIN=3
+[match NFA] "ab"
+[match DFA] "ab"
+[match MIN] "ab"
+"ab": 1 1 1
+[match NFA] ""
+[match DFA] ""
+[match MIN] ""
+"": 0 0 0
+[match NFA] "a"
+[match DFA] "a"
+[match MIN] "a"
+"a": 0 0 0
+[match NFA] "b"
+[match DFA] "b"
+[match MIN] "b"
+"b": 0 0 0
+[match NFA] "ba"
+[match DFA] "ba"
+[match MIN] "ba"
+"ba": 0 0 0
+[match NFA] "aba"
+[match DFA] "aba"
+[match MIN] "aba"
+"aba": 0 0 0
+退出码：0
+
+$ ./demo 'a*' '' a aa aaaa b ab aaab
+[parse]
+[thompson]
+[determinize]
+[minimize]
+states: NFA=4 DFA=2 MIN=1
+[match NFA] ""
+[match DFA] ""
+[match MIN] ""
+"": 1 1 1
+[match NFA] "a"
+[match DFA] "a"
+[match MIN] "a"
+"a": 1 1 1
+[match NFA] "aa"
+[match DFA] "aa"
+[match MIN] "aa"
+"aa": 1 1 1
+[match NFA] "aaaa"
+[match DFA] "aaaa"
+[match MIN] "aaaa"
+"aaaa": 1 1 1
+[match NFA] "b"
+[match DFA] "b"
+[match MIN] "b"
+"b": 0 0 0
+[match NFA] "ab"
+[match DFA] "ab"
+[match MIN] "ab"
+"ab": 0 0 0
+[match NFA] "aaab"
+[match DFA] "aaab"
+[match MIN] "aaab"
+"aaab": 0 0 0
+退出码：0
+
+$ ./demo '(a|b)*abb' abb aabb bababb ababb ab abba aab abbb
+[parse]
+[thompson]
+[determinize]
+[minimize]
+states: NFA=14 DFA=5 MIN=4
+[match NFA] "abb"
+[match DFA] "abb"
+[match MIN] "abb"
+"abb": 1 1 1
+[match NFA] "aabb"
+[match DFA] "aabb"
+[match MIN] "aabb"
+"aabb": 1 1 1
+[match NFA] "bababb"
+[match DFA] "bababb"
+[match MIN] "bababb"
+"bababb": 1 1 1
+[match NFA] "ababb"
+[match DFA] "ababb"
+[match MIN] "ababb"
+"ababb": 1 1 1
+[match NFA] "ab"
+[match DFA] "ab"
+[match MIN] "ab"
+"ab": 0 0 0
+[match NFA] "abba"
+[match DFA] "abba"
+[match MIN] "abba"
+"abba": 0 0 0
+[match NFA] "aab"
+[match DFA] "aab"
+[match MIN] "aab"
+"aab": 0 0 0
+[match NFA] "abbb"
+[match DFA] "abbb"
+[match MIN] "abbb"
+"abbb": 0 0 0
+退出码：0
+
+$ ./demo '(ab|c)*' '' ab c abc ababc a d ac abb
+[parse]
+[thompson]
+[determinize]
+[minimize]
+states: NFA=10 DFA=4 MIN=2
+[match NFA] ""
+[match DFA] ""
+[match MIN] ""
+"": 1 1 1
+[match NFA] "ab"
+[match DFA] "ab"
+[match MIN] "ab"
+"ab": 1 1 1
+[match NFA] "c"
+[match DFA] "c"
+[match MIN] "c"
+"c": 1 1 1
+[match NFA] "abc"
+[match DFA] "abc"
+[match MIN] "abc"
+"abc": 1 1 1
+[match NFA] "ababc"
+[match DFA] "ababc"
+[match MIN] "ababc"
+"ababc": 1 1 1
+[match NFA] "a"
+[match DFA] "a"
+[match MIN] "a"
+"a": 0 0 0
+[match NFA] "d"
+[match DFA] "d"
+[match MIN] "d"
+"d": 0 0 0
+[match NFA] "ac"
+[match DFA] "ac"
+[match MIN] "ac"
+"ac": 0 0 0
+[match NFA] "abb"
+[match DFA] "abb"
+[match MIN] "abb"
+"abb": 0 0 0
+退出码：0
+
+$ ./demo '(a|b)c' ac bc '' a b c abc
+[parse]
+[thompson]
+[determinize]
+[minimize]
+states: NFA=8 DFA=4 MIN=3
+[match NFA] "ac"
+[match DFA] "ac"
+[match MIN] "ac"
+"ac": 1 1 1
+[match NFA] "bc"
+[match DFA] "bc"
+[match MIN] "bc"
+"bc": 1 1 1
+[match NFA] ""
+[match DFA] ""
+[match MIN] ""
+"": 0 0 0
+[match NFA] "a"
+[match DFA] "a"
+[match MIN] "a"
+"a": 0 0 0
+[match NFA] "b"
+[match DFA] "b"
+[match MIN] "b"
+"b": 0 0 0
+[match NFA] "c"
+[match DFA] "c"
+[match MIN] "c"
+"c": 0 0 0
+[match NFA] "abc"
+[match DFA] "abc"
+[match MIN] "abc"
+"abc": 0 0 0
+退出码：0

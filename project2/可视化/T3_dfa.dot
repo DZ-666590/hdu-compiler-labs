@@ -1,0 +1,13 @@
+digraph automaton {
+  rankdir=LR;
+  graph [label="Subset DFA", labelloc=t, fontsize=20, bgcolor="white", pad=0.25];
+  node [shape=circle, fontname="Helvetica", fontsize=14];
+  edge [fontname="Helvetica", fontsize=13];
+  initial [shape=point, label=""];
+  initial -> q0;
+  q0 [shape=circle, label="A", tooltip="{0}"];
+  q1 [shape=circle, label="B", tooltip="{1,2}"];
+  q2 [shape=doublecircle, label="C", tooltip="{3}"];
+  q0 -> q1 [label="a"];
+  q1 -> q2 [label="b"];
+}

@@ -1,0 +1,315 @@
+$ ./lab table '../文法/34-1.g'
+预期状态 0，实际状态 0
+[stdout]
+LL(1) table (unlisted cells are empty)
+M[E,(] = P0: E -> T R
+M[E,id] = P0: E -> T R
+M[R,)] = P2: R -> ε
+M[R,+] = P1: R -> + T R
+M[R,$] = P2: R -> ε
+M[T,(] = P3: T -> F Q
+M[T,id] = P3: T -> F Q
+M[Q,)] = P5: Q -> ε
+M[Q,*] = P4: Q -> * F Q
+M[Q,+] = P5: Q -> ε
+M[Q,$] = P5: Q -> ε
+M[F,(] = P6: F -> ( E )
+M[F,id] = P7: F -> id
+
+$ ./lab ll1 '../文法/34-1.g' id + id '*' id
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ E] input=[id + id * id $] action=expand P0: E -> T R
+pos=1 stack=[$ R T] input=[id + id * id $] action=expand P3: T -> F Q
+pos=1 stack=[$ R Q F] input=[id + id * id $] action=expand P7: F -> id
+pos=1 stack=[$ R Q id] input=[id + id * id $] action=match id
+pos=2 stack=[$ R Q] input=[+ id * id $] action=expand P5: Q -> ε
+pos=2 stack=[$ R] input=[+ id * id $] action=expand P1: R -> + T R
+pos=2 stack=[$ R T +] input=[+ id * id $] action=match +
+pos=3 stack=[$ R T] input=[id * id $] action=expand P3: T -> F Q
+pos=3 stack=[$ R Q F] input=[id * id $] action=expand P7: F -> id
+pos=3 stack=[$ R Q id] input=[id * id $] action=match id
+pos=4 stack=[$ R Q] input=[* id $] action=expand P4: Q -> * F Q
+pos=4 stack=[$ R Q F *] input=[* id $] action=match *
+pos=5 stack=[$ R Q F] input=[id $] action=expand P7: F -> id
+pos=5 stack=[$ R Q id] input=[id $] action=match id
+pos=6 stack=[$ R Q] input=[$] action=expand P5: Q -> ε
+pos=6 stack=[$ R] input=[$] action=expand P2: R -> ε
+pos=6 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-1.g' '(' id ')'
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ E] input=[( id ) $] action=expand P0: E -> T R
+pos=1 stack=[$ R T] input=[( id ) $] action=expand P3: T -> F Q
+pos=1 stack=[$ R Q F] input=[( id ) $] action=expand P6: F -> ( E )
+pos=1 stack=[$ R Q ) E (] input=[( id ) $] action=match (
+pos=2 stack=[$ R Q ) E] input=[id ) $] action=expand P0: E -> T R
+pos=2 stack=[$ R Q ) R T] input=[id ) $] action=expand P3: T -> F Q
+pos=2 stack=[$ R Q ) R Q F] input=[id ) $] action=expand P7: F -> id
+pos=2 stack=[$ R Q ) R Q id] input=[id ) $] action=match id
+pos=3 stack=[$ R Q ) R Q] input=[) $] action=expand P5: Q -> ε
+pos=3 stack=[$ R Q ) R] input=[) $] action=expand P2: R -> ε
+pos=3 stack=[$ R Q )] input=[) $] action=match )
+pos=4 stack=[$ R Q] input=[$] action=expand P5: Q -> ε
+pos=4 stack=[$ R] input=[$] action=expand P2: R -> ε
+pos=4 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-1.g' id id
+预期状态 6，实际状态 6
+[stdout]
+pos=1 stack=[$ E] input=[id id $] action=expand P0: E -> T R
+pos=1 stack=[$ R T] input=[id id $] action=expand P3: T -> F Q
+pos=1 stack=[$ R Q F] input=[id id $] action=expand P7: F -> id
+pos=1 stack=[$ R Q id] input=[id id $] action=match id
+pos=2 stack=[$ R Q] input=[id $] action=reject (empty table cell, top=Q, token=id)
+REJECT
+[stderr]
+syntax rejected
+
+$ ./lab table '../文法/34-2.g'
+预期状态 0，实际状态 0
+[stdout]
+LL(1) table (unlisted cells are empty)
+M[S,a] = P0: S -> A B
+M[S,b] = P0: S -> A B
+M[S,$] = P0: S -> A B
+M[A,a] = P1: A -> a
+M[A,b] = P2: A -> ε
+M[A,$] = P2: A -> ε
+M[B,b] = P3: B -> b
+M[B,$] = P4: B -> ε
+
+$ ./lab ll1 '../文法/34-2.g'
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ S] input=[$] action=expand P0: S -> A B
+pos=1 stack=[$ B A] input=[$] action=expand P2: A -> ε
+pos=1 stack=[$ B] input=[$] action=expand P4: B -> ε
+pos=1 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-2.g' a
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ S] input=[a $] action=expand P0: S -> A B
+pos=1 stack=[$ B A] input=[a $] action=expand P1: A -> a
+pos=1 stack=[$ B a] input=[a $] action=match a
+pos=2 stack=[$ B] input=[$] action=expand P4: B -> ε
+pos=2 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-2.g' b
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ S] input=[b $] action=expand P0: S -> A B
+pos=1 stack=[$ B A] input=[b $] action=expand P2: A -> ε
+pos=1 stack=[$ B] input=[b $] action=expand P3: B -> b
+pos=1 stack=[$ b] input=[b $] action=match b
+pos=2 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-2.g' a b
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ S] input=[a b $] action=expand P0: S -> A B
+pos=1 stack=[$ B A] input=[a b $] action=expand P1: A -> a
+pos=1 stack=[$ B a] input=[a b $] action=match a
+pos=2 stack=[$ B] input=[b $] action=expand P3: B -> b
+pos=2 stack=[$ b] input=[b $] action=match b
+pos=3 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-2.g' a a
+预期状态 6，实际状态 6
+[stdout]
+pos=1 stack=[$ S] input=[a a $] action=expand P0: S -> A B
+pos=1 stack=[$ B A] input=[a a $] action=expand P1: A -> a
+pos=1 stack=[$ B a] input=[a a $] action=match a
+pos=2 stack=[$ B] input=[a $] action=reject (empty table cell, top=B, token=a)
+REJECT
+[stderr]
+syntax rejected
+
+$ ./lab table '../文法/34-3.g'
+预期状态 5，实际状态 5
+[stderr]
+conflict [S,a]: P0 vs P1
+  S -> a S  /  S -> S a
+conflict [S,a]: P0 vs P2
+  S -> a S  /  S -> ε
+LL(1) conflict
+
+$ ./lab ll1 '../文法/34-3.g'
+预期状态 5，实际状态 5
+[stderr]
+conflict [S,a]: P0 vs P1
+  S -> a S  /  S -> S a
+conflict [S,a]: P0 vs P2
+  S -> a S  /  S -> ε
+LL(1) conflict
+
+$ ./lab table '../文法/34-4.g'
+预期状态 0，实际状态 0
+[stdout]
+LL(1) table (unlisted cells are empty)
+M[S,a] = P0: S -> a
+M[S,$] = P1: S -> ε
+
+$ ./lab ll1 '../文法/34-4.g'
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ S] input=[$] action=expand P1: S -> ε
+pos=1 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-4.g' a
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ S] input=[a $] action=expand P0: S -> a
+pos=1 stack=[$ a] input=[a $] action=match a
+pos=2 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-4.g' a a
+预期状态 6，实际状态 6
+[stdout]
+pos=1 stack=[$ S] input=[a a $] action=expand P0: S -> a
+pos=1 stack=[$ a] input=[a a $] action=match a
+pos=2 stack=[$] input=[a $] action=reject (terminal mismatch, top=$, token=a)
+REJECT
+[stderr]
+syntax rejected
+
+$ ./lab table '../文法/34-5.g'
+预期状态 0，实际状态 0
+[stdout]
+LL(1) table (unlisted cells are empty)
+M[S,a] = P0: S -> a S b S
+M[S,b] = P1: S -> ε
+M[S,$] = P1: S -> ε
+
+$ ./lab ll1 '../文法/34-5.g' a a b b
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ S] input=[a a b b $] action=expand P0: S -> a S b S
+pos=1 stack=[$ S b S a] input=[a a b b $] action=match a
+pos=2 stack=[$ S b S] input=[a b b $] action=expand P0: S -> a S b S
+pos=2 stack=[$ S b S b S a] input=[a b b $] action=match a
+pos=3 stack=[$ S b S b S] input=[b b $] action=expand P1: S -> ε
+pos=3 stack=[$ S b S b] input=[b b $] action=match b
+pos=4 stack=[$ S b S] input=[b $] action=expand P1: S -> ε
+pos=4 stack=[$ S b] input=[b $] action=match b
+pos=5 stack=[$ S] input=[$] action=expand P1: S -> ε
+pos=5 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-5.g'
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ S] input=[$] action=expand P1: S -> ε
+pos=1 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-5.g' a b a b
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ S] input=[a b a b $] action=expand P0: S -> a S b S
+pos=1 stack=[$ S b S a] input=[a b a b $] action=match a
+pos=2 stack=[$ S b S] input=[b a b $] action=expand P1: S -> ε
+pos=2 stack=[$ S b] input=[b a b $] action=match b
+pos=3 stack=[$ S] input=[a b $] action=expand P0: S -> a S b S
+pos=3 stack=[$ S b S a] input=[a b $] action=match a
+pos=4 stack=[$ S b S] input=[b $] action=expand P1: S -> ε
+pos=4 stack=[$ S b] input=[b $] action=match b
+pos=5 stack=[$ S] input=[$] action=expand P1: S -> ε
+pos=5 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-5.g' a b b
+预期状态 6，实际状态 6
+[stdout]
+pos=1 stack=[$ S] input=[a b b $] action=expand P0: S -> a S b S
+pos=1 stack=[$ S b S a] input=[a b b $] action=match a
+pos=2 stack=[$ S b S] input=[b b $] action=expand P1: S -> ε
+pos=2 stack=[$ S b] input=[b b $] action=match b
+pos=3 stack=[$ S] input=[b $] action=expand P1: S -> ε
+pos=3 stack=[$] input=[b $] action=reject (terminal mismatch, top=$, token=b)
+REJECT
+[stderr]
+syntax rejected
+
+$ ./lab ll1 '../文法/34-5.g' a a b
+预期状态 6，实际状态 6
+[stdout]
+pos=1 stack=[$ S] input=[a a b $] action=expand P0: S -> a S b S
+pos=1 stack=[$ S b S a] input=[a a b $] action=match a
+pos=2 stack=[$ S b S] input=[a b $] action=expand P0: S -> a S b S
+pos=2 stack=[$ S b S b S a] input=[a b $] action=match a
+pos=3 stack=[$ S b S b S] input=[b $] action=expand P1: S -> ε
+pos=3 stack=[$ S b S b] input=[b $] action=match b
+pos=4 stack=[$ S b S] input=[$] action=expand P1: S -> ε
+pos=4 stack=[$ S b] input=[$] action=reject (terminal mismatch, top=b, token=$)
+REJECT
+[stderr]
+syntax rejected
+
+$ ./lab table '../文法/34-6.g'
+预期状态 5，实际状态 5
+[stderr]
+conflict [X,else]: P2 vs P3
+  X -> else S  /  X -> ε
+LL(1) conflict
+
+$ ./lab ll1 '../文法/34-6.g'
+预期状态 5，实际状态 5
+[stderr]
+conflict [X,else]: P2 vs P3
+  X -> else S  /  X -> ε
+LL(1) conflict
+
+$ ./lab table '../文法/34-7.g'
+预期状态 0，实际状态 0
+[stdout]
+LL(1) table (unlisted cells are empty)
+M[E,(] = P0: E -> T R
+M[E,id] = P0: E -> T R
+M[R,)] = P3: R -> ε
+M[R,+] = P1: R -> + T R
+M[R,-] = P2: R -> - T R
+M[R,$] = P3: R -> ε
+M[T,(] = P4: T -> ( E )
+M[T,id] = P5: T -> id
+
+$ ./lab ll1 '../文法/34-7.g' id - id + id
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ E] input=[id - id + id $] action=expand P0: E -> T R
+pos=1 stack=[$ R T] input=[id - id + id $] action=expand P5: T -> id
+pos=1 stack=[$ R id] input=[id - id + id $] action=match id
+pos=2 stack=[$ R] input=[- id + id $] action=expand P2: R -> - T R
+pos=2 stack=[$ R T -] input=[- id + id $] action=match -
+pos=3 stack=[$ R T] input=[id + id $] action=expand P5: T -> id
+pos=3 stack=[$ R id] input=[id + id $] action=match id
+pos=4 stack=[$ R] input=[+ id $] action=expand P1: R -> + T R
+pos=4 stack=[$ R T +] input=[+ id $] action=match +
+pos=5 stack=[$ R T] input=[id $] action=expand P5: T -> id
+pos=5 stack=[$ R id] input=[id $] action=match id
+pos=6 stack=[$ R] input=[$] action=expand P3: R -> ε
+pos=6 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../文法/34-7.g' id +
+预期状态 6，实际状态 6
+[stdout]
+pos=1 stack=[$ E] input=[id + $] action=expand P0: E -> T R
+pos=1 stack=[$ R T] input=[id + $] action=expand P5: T -> id
+pos=1 stack=[$ R id] input=[id + $] action=match id
+pos=2 stack=[$ R] input=[+ $] action=expand P1: R -> + T R
+pos=2 stack=[$ R T +] input=[+ $] action=match +
+pos=3 stack=[$ R T] input=[$] action=reject (empty table cell, top=T, token=$)
+REJECT
+[stderr]
+syntax rejected

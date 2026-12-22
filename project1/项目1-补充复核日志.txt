@@ -1,0 +1,216 @@
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+
+退出码 0
+
+$ uname -m
+arm64
+
+退出码 0
+
+$ gcc --version
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin27.0.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+退出码 0
+
+$ flex --version
+flex 2.6.4
+
+退出码 0
+
+$ lldb --version
+lldb-2103.0.34.103
+Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+
+退出码 0
+
+$ ./check
+add(2,3)=5
+
+退出码 0
+
+$ nm check
+0000000100000000 T __mh_execute_header
+0000000100000460 T _add
+0000000100000480 T _main
+                 U _printf
+
+退出码 0
+
+$ otool -L check
+check:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+
+退出码 0
+
+$ printf '123 hello 456\n' | ./demo
+INT: 123
+INT: 456
+
+退出码 0
+
+$ ./hello
+Hello, Compiler! 2 + 3 = 5
+
+退出码 0
+
+$ file hello
+hello: Mach-O 64-bit executable arm64
+
+退出码 0
+
+$ gcc bug.c -o bug
+bug.c:5:5: error: expected ')'
+    5 |     return 0;
+      |     ^
+bug.c:4:11: note: to match this '('
+    4 |     printf("hello" // 故意缺少右括号和分号
+      |           ^
+1 error generated.
+
+退出码 1
+
+$ ./bug_fixed
+hello
+退出码 0
+
+$ gcc main.c -o broken
+Undefined symbols for architecture arm64:
+  "_add", referenced from:
+      _main in main-d465fc.o
+ld: symbol(s) not found for architecture arm64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+
+退出码 1
+
+$ ./two_files
+3 + 5 = 8
+
+退出码 0
+
+$ wc -l hello.c hello.i
+      12 hello.c
+     578 hello.i
+     590 total
+
+退出码 0
+
+$ grep -n 'Hello, Compiler!' hello.i
+576:    printf("%s %d + %d = %d\n", "Hello, Compiler!", x, y, add(x, y));
+
+退出码 0
+
+$ grep -c '^#' hello.i
+142
+
+退出码 0
+
+$ grep -c '^#' hello_no_markers.i
+0
+
+退出码 1
+
+$ file hello.s hello.o hello_from_o
+hello.s:      assembler source text, ASCII text
+hello.o:      Mach-O 64-bit object arm64
+hello_from_o: Mach-O 64-bit executable arm64
+
+退出码 0
+
+$ nm hello.o
+0000000000000000 T _add
+0000000000000020 T _main
+                 U _printf
+00000000000000a8 s l_.str
+00000000000000b9 s l_.str.1
+0000000000000000 t ltmp0
+00000000000000a8 s ltmp1
+00000000000000d0 s ltmp2
+
+退出码 0
+
+$ otool -rv hello.o
+hello.o:
+Relocation information (__TEXT,__text) 6 entries
+address  pcrel length extern type    scattered symbolnum/value
+00000094 True  long   True   BR26    False     _printf
+00000090 False long   True   PAGOF12 False     l_.str
+0000008c True  long   True   PAGE21  False     l_.str
+00000074 False long   True   PAGOF12 False     l_.str.1
+00000070 True  long   True   PAGE21  False     l_.str.1
+00000060 True  long   True   BR26    False     _add
+Relocation information (__LD,__compact_unwind) 2 entries
+address  pcrel length extern type    scattered symbolnum/value
+00000020 False ?( 3)  False  UNSIGND False     1 (__TEXT,__text)
+00000000 False ?( 3)  False  UNSIGND False     1 (__TEXT,__text)
+
+退出码 0
+
+$ ./hello_from_o
+Hello, Compiler! 2 + 3 = 5
+
+退出码 0
+
+$ otool -L hello_from_o
+hello_from_o:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
+
+退出码 0
+
+$ printf '123 0x1F 075 3.14 0\n' | ./numbers
+DEC: 123
+HEX: 0x1F
+OCT: 075
+FLOAT: 3.14
+DEC: 0
+
+退出码 0
+
+$ printf '08 0x .5 -12\n' | ./numbers
+DEC: 0
+DEC: 8
+DEC: 0
+UNHANDLED: x
+UNHANDLED: .
+DEC: 5
+UNHANDLED: -
+DEC: 12
+
+退出码 0
+
+$ printf 'int integer if ifx while while2 _x 42\n' | ./mini_c
+KW: int
+ID: integer
+KW: if
+ID: ifx
+KW: while
+ID: while2
+ID: _x
+INT: 42
+
+退出码 0
+
+$ printf 'int integer if ifx while while2 _x 42\n' | ./mini_c_id_first
+ID: int
+ID: integer
+ID: if
+ID: ifx
+ID: while
+ID: while2
+ID: _x
+INT: 42
+
+退出码 0
+
+$ printf 'intx int_ if1 while_\n' | ./mini_c
+ID: intx
+ID: int_
+ID: if1
+ID: while_
+
+退出码 0

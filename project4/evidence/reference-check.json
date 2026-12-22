@@ -1,0 +1,62 @@
+[
+  {
+    "name": "factorial",
+    "passed": true,
+    "exit": 0,
+    "stdout": "120\n"
+  },
+  {
+    "name": "sum_array",
+    "passed": true,
+    "exit": 0,
+    "stdout": "15\n"
+  },
+  {
+    "name": "max_min",
+    "passed": true,
+    "exit": 0,
+    "stdout": "5 1\n"
+  },
+  {
+    "name": "getint_demo",
+    "passed": true,
+    "exit": 0,
+    "stdout": "720\n"
+  },
+  {
+    "name": "float_array",
+    "passed": true,
+    "exit": 0,
+    "stdout": "0x1.cp+2\n"
+  },
+  {
+    "name": "short_circuit",
+    "passed": true,
+    "exit": 0,
+    "stdout": "0\n"
+  },
+  {
+    "name": "global_zero",
+    "passed": true,
+    "exit": 0,
+    "stdout": "1\n"
+  },
+  {
+    "name": "conversion",
+    "passed": true,
+    "exit": 0,
+    "stdout": "0x1.4p+2 1\n"
+  },
+  {
+    "name": "io_numbers",
+    "passed": true,
+    "exit": 0,
+    "stdout": "3: 0x1.9p+6 0x1.8p+1 -0x1.4p+1\n"
+  },
+  {
+    "name": "const_break",
+    "passed": true,
+    "exit": 0,
+    "stdout": "8\n"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "name": "lv1_0_main",
+    "input": "",
+    "stdout": "",
+    "exit": 0
+  },
+  {
+    "name": "lv1_1_comments",
+    "input": "",
+    "stdout": "",
+    "exit": 3
+  },
+  {
+    "name": "lv1_3_int_oct",
+    "input": "",
+    "stdout": "",
+    "exit": 156
+  },
+  {
+    "name": "lv1_4_int_hex",
+    "input": "",
+    "stdout": "",
+    "exit": 171
+  },
+  {
+    "name": "lv3_07_add",
+    "input": "",
+    "stdout": "",
+    "exit": 3
+  },
+  {
+    "name": "lv3_11_mul",
+    "input": "",
+    "stdout": "",
+    "exit": 8
+  },
+  {
+    "name": "lv3_15_mod",
+    "input": "",
+    "stdout": "",
+    "exit": 3
+  },
+  {
+    "name": "lv4_00_const",
+    "input": "",
+    "stdout": "",
+    "exit": 1
+  },
+  {
+    "name": "lv4_05_var_init",
+    "input": "",
+    "stdout": "",
+    "exit": 1
+  },
+  {
+    "name": "lv4_13_complex",
+    "input": "",
+    "stdout": "",
+    "exit": 251
+  },
+  {
+    "name": "lv5_5_scope",
+    "input": "",
+    "stdout": "",
+    "exit": 8
+  },
+  {
+    "name": "lv6_0_if",
+    "input": "",
+    "stdout": "",
+    "exit": 1
+  },
+  {
+    "name": "lv6_3_nested_if",
+    "input": "",
+    "stdout": "",
+    "exit": 7
+  },
+  {
+    "name": "lv7_00_while",
+    "input": "",
+    "stdout": "",
+    "exit": 10
+  },
+  {
+    "name": "lv7_07_break",
+    "input": "",
+    "stdout": "",
+    "exit": 2
+  },
+  {
+    "name": "lv8_00_int_func",
+    "input": "",
+    "stdout": "",
+    "exit": 0
+  },
+  {
+    "name": "lv8_07_recursion",
+    "input": "",
+    "stdout": "",
+    "exit": 109
+  },
+  {
+    "name": "lv8_09_globals",
+    "input": "",
+    "stdout": "0 10 11 1\n",
+    "exit": 0
+  },
+  {
+    "name": "lv8_11_short_circuit",
+    "input": "",
+    "stdout": "0\n",
+    "exit": 0
+  }
+]

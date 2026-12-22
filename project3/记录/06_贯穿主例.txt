@@ -1,0 +1,162 @@
+$ ./lab leftrec '../文法/31-6.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm E T F E_r T_r
+%token ( ) * + - / id
+%start E
+F -> ( E )
+F -> id
+E_r -> + T E_r
+E_r -> - T E_r
+E -> T E_r
+E_r -> ε
+T_r -> * F T_r
+T_r -> / F T_r
+T -> F T_r
+T_r -> ε
+[stderr]
+[eliminate direct E]
+%nonterm E T F E_r
+%token ( ) * + - / id
+%start E
+T -> T * F
+T -> T / F
+T -> F
+F -> ( E )
+F -> id
+E_r -> + T E_r
+E_r -> - T E_r
+E -> T E_r
+E_r -> ε
+[eliminate direct T]
+%nonterm E T F E_r T_r
+%token ( ) * + - / id
+%start E
+F -> ( E )
+F -> id
+E_r -> + T E_r
+E_r -> - T E_r
+E -> T E_r
+E_r -> ε
+T_r -> * F T_r
+T_r -> / F T_r
+T -> F T_r
+T_r -> ε
+[left-corner graph is acyclic]
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 35 个串，输出左角图无环。
+
+$ ./lab factor '../记录/贯穿主例/02_消左递归.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm E T F E_r T_r
+%token ( ) * + - / id
+%start E
+F -> ( E )
+F -> id
+E_r -> + T E_r
+E_r -> - T E_r
+E -> T E_r
+E_r -> ε
+T_r -> * F T_r
+T_r -> / F T_r
+T -> F T_r
+T_r -> ε
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 35 个串，输出无剩余公共首符号。
+
+$ ./lab sets '../记录/贯穿主例/03_提因子检查后.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+FIRST(E)={(, id} FOLLOW(E)={), $}
+FIRST(T)={(, id} FOLLOW(T)={), +, -, $}
+FIRST(F)={(, id} FOLLOW(F)={), *, +, -, /, $}
+FIRST(E_r)={+, -} + epsilon FOLLOW(E_r)={), $}
+FIRST(T_r)={*, /} + epsilon FOLLOW(T_r)={), +, -, $}
+SELECT[0]={(}
+SELECT[1]={id}
+SELECT[2]={+}
+SELECT[3]={-}
+SELECT[4]={(, id}
+SELECT[5]={), $}
+SELECT[6]={*}
+SELECT[7]={/}
+SELECT[8]={(, id}
+SELECT[9]={), +, -, $}
+[stderr]
+FIRST rounds: 3 (last round unchanged)
+FOLLOW rounds: 2 (last round unchanged)
+
+$ ./lab table '../记录/贯穿主例/03_提因子检查后.g'
+预期状态 0，实际状态 0
+[stdout]
+LL(1) table (unlisted cells are empty)
+M[E,(] = P4: E -> T E_r
+M[E,id] = P4: E -> T E_r
+M[T,(] = P8: T -> F T_r
+M[T,id] = P8: T -> F T_r
+M[F,(] = P0: F -> ( E )
+M[F,id] = P1: F -> id
+M[E_r,)] = P5: E_r -> ε
+M[E_r,+] = P2: E_r -> + T E_r
+M[E_r,-] = P3: E_r -> - T E_r
+M[E_r,$] = P5: E_r -> ε
+M[T_r,)] = P9: T_r -> ε
+M[T_r,*] = P6: T_r -> * F T_r
+M[T_r,+] = P9: T_r -> ε
+M[T_r,-] = P9: T_r -> ε
+M[T_r,/] = P7: T_r -> / F T_r
+M[T_r,$] = P9: T_r -> ε
+
+$ ./lab ll1 '../记录/贯穿主例/03_提因子检查后.g' id - id '*' '(' id + id ')' / id
+预期状态 0，实际状态 0
+[stdout]
+pos=1 stack=[$ E] input=[id - id * ( id + id ) / id $] action=expand P4: E -> T E_r
+pos=1 stack=[$ E_r T] input=[id - id * ( id + id ) / id $] action=expand P8: T -> F T_r
+pos=1 stack=[$ E_r T_r F] input=[id - id * ( id + id ) / id $] action=expand P1: F -> id
+pos=1 stack=[$ E_r T_r id] input=[id - id * ( id + id ) / id $] action=match id
+pos=2 stack=[$ E_r T_r] input=[- id * ( id + id ) / id $] action=expand P9: T_r -> ε
+pos=2 stack=[$ E_r] input=[- id * ( id + id ) / id $] action=expand P3: E_r -> - T E_r
+pos=2 stack=[$ E_r T -] input=[- id * ( id + id ) / id $] action=match -
+pos=3 stack=[$ E_r T] input=[id * ( id + id ) / id $] action=expand P8: T -> F T_r
+pos=3 stack=[$ E_r T_r F] input=[id * ( id + id ) / id $] action=expand P1: F -> id
+pos=3 stack=[$ E_r T_r id] input=[id * ( id + id ) / id $] action=match id
+pos=4 stack=[$ E_r T_r] input=[* ( id + id ) / id $] action=expand P6: T_r -> * F T_r
+pos=4 stack=[$ E_r T_r F *] input=[* ( id + id ) / id $] action=match *
+pos=5 stack=[$ E_r T_r F] input=[( id + id ) / id $] action=expand P0: F -> ( E )
+pos=5 stack=[$ E_r T_r ) E (] input=[( id + id ) / id $] action=match (
+pos=6 stack=[$ E_r T_r ) E] input=[id + id ) / id $] action=expand P4: E -> T E_r
+pos=6 stack=[$ E_r T_r ) E_r T] input=[id + id ) / id $] action=expand P8: T -> F T_r
+pos=6 stack=[$ E_r T_r ) E_r T_r F] input=[id + id ) / id $] action=expand P1: F -> id
+pos=6 stack=[$ E_r T_r ) E_r T_r id] input=[id + id ) / id $] action=match id
+pos=7 stack=[$ E_r T_r ) E_r T_r] input=[+ id ) / id $] action=expand P9: T_r -> ε
+pos=7 stack=[$ E_r T_r ) E_r] input=[+ id ) / id $] action=expand P2: E_r -> + T E_r
+pos=7 stack=[$ E_r T_r ) E_r T +] input=[+ id ) / id $] action=match +
+pos=8 stack=[$ E_r T_r ) E_r T] input=[id ) / id $] action=expand P8: T -> F T_r
+pos=8 stack=[$ E_r T_r ) E_r T_r F] input=[id ) / id $] action=expand P1: F -> id
+pos=8 stack=[$ E_r T_r ) E_r T_r id] input=[id ) / id $] action=match id
+pos=9 stack=[$ E_r T_r ) E_r T_r] input=[) / id $] action=expand P9: T_r -> ε
+pos=9 stack=[$ E_r T_r ) E_r] input=[) / id $] action=expand P5: E_r -> ε
+pos=9 stack=[$ E_r T_r )] input=[) / id $] action=match )
+pos=10 stack=[$ E_r T_r] input=[/ id $] action=expand P7: T_r -> / F T_r
+pos=10 stack=[$ E_r T_r F /] input=[/ id $] action=match /
+pos=11 stack=[$ E_r T_r F] input=[id $] action=expand P1: F -> id
+pos=11 stack=[$ E_r T_r id] input=[id $] action=match id
+pos=12 stack=[$ E_r T_r] input=[$] action=expand P9: T_r -> ε
+pos=12 stack=[$ E_r] input=[$] action=expand P5: E_r -> ε
+pos=12 stack=[$] input=[$] action=accept
+ACCEPT
+
+$ ./lab ll1 '../记录/贯穿主例/03_提因子检查后.g' id / ')'
+预期状态 6，实际状态 6
+[stdout]
+pos=1 stack=[$ E] input=[id / ) $] action=expand P4: E -> T E_r
+pos=1 stack=[$ E_r T] input=[id / ) $] action=expand P8: T -> F T_r
+pos=1 stack=[$ E_r T_r F] input=[id / ) $] action=expand P1: F -> id
+pos=1 stack=[$ E_r T_r id] input=[id / ) $] action=match id
+pos=2 stack=[$ E_r T_r] input=[/ ) $] action=expand P7: T_r -> / F T_r
+pos=2 stack=[$ E_r T_r F /] input=[/ ) $] action=match /
+pos=3 stack=[$ E_r T_r F] input=[) $] action=reject (empty table cell, top=F, token=))
+REJECT
+[stderr]
+syntax rejected

@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px -apple-system,sans-serif;margin:30px;color:#172435;background:#f6f8fa}h1{font-size:26px}h2{font:16px monospace;margin:0 0 10px}section{background:white;padding:18px;margin:14px 0;border:1px solid #ddd}pre{font:14px monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}small{color:#657}p{color:#456}</style><h1>05-优化与诊断</h1><p>实际测量与诊断日志整理；非原终端截图。所有sum均为100000000000000。</p><table border="1" cellpadding="8"><tr><th>等级</th><th>字节</th><th>汇编行数</th><th>5次循环CPU时间/s</th><th>中位数/s</th></tr><tr><td>-O0</td><td>33560</td><td>101</td><td>[0.021035, 0.008091, 0.00649, 0.005707, 0.005438]</td><td>0.00649</td></tr><tr><td>-O1</td><td>33560</td><td>84</td><td>[3e-06, 2e-06, 2e-06, 2e-06, 1e-06]</td><td>2e-06</td></tr><tr><td>-O2</td><td>33560</td><td>84</td><td>[4e-06, 1e-06, 3e-06, 2e-06, 2e-06]</td><td>2e-06</td></tr><tr><td>-O3</td><td>33560</td><td>86</td><td>[2e-06, 1e-06, 1e-06, 1e-06, 2e-06]</td><td>1e-06</td></tr></table><p>优化后的循环被化简；O1/O2/O3耗时接近计时分辨率，无法可靠区分。</p><pre>$ gcc -O1 -Wall -Wextra -c warn.c -o warn.o
+warn.c:2:28: warning: non-void function does not return a value [-Wreturn-type]
+    2 | int missing_return(void) { }
+      |                            ^
+warn.c:5:6: warning: using the result of an assignment as a condition without parentheses [-Wparentheses]
+    5 |  if(y=5) printf(&quot;y=%d\n&quot;,y);
+      |     ~^~
+warn.c:5:6: note: place parentheses around the assignment to silence this warning
+    5 |  if(y=5) printf(&quot;y=%d\n&quot;,y);
+      |      ^ 
+      |     (  )
+warn.c:5:6: note: use &#x27;==&#x27; to turn this assignment into an equality comparison
+    5 |  if(y=5) printf(&quot;y=%d\n&quot;,y);
+      |      ^
+      |      ==
+warn.c:6:16: warning: format specifies type &#x27;int&#x27; but the argument has type &#x27;char *&#x27; [-Wformat]
+    6 |  printf(&quot;%d\n&quot;,&quot;wrong type&quot;);
+      |          ~~    ^~~~~~~~~~~~
+      |          %s
+warn.c:4:6: warning: unused variable &#x27;unused&#x27; [-Wunused-variable]
+    4 |  int unused=0; int x; int y=0;
+      |      ^~~~~~
+warn.c:7:9: warning: variable &#x27;x&#x27; is uninitialized when used here [-Wuninitialized]
+    7 |  return x;
+      |         ^
+warn.c:4:21: note: initialize the variable &#x27;x&#x27; to silence this warning
+    4 |  int unused=0; int x; int y=0;
+      |                     ^
+      |                      = 0
+5 warnings generated.
+
+退出码:0
+
+$ gcc -O1 -Wall -Wextra -Werror -c warn.c -o warn.o
+warn.c:2:28: error: non-void function does not return a value [-Werror,-Wreturn-type]
+    2 | int missing_return(void) { }
+      |                            ^
+warn.c:5:6: error: using the result of an assignment as a condition without parentheses [-Werror,-Wparentheses]
+    5 |  if(y=5) printf(&quot;y=%d\n&quot;,y);
+      |     ~^~
+warn.c:5:6: note: place parentheses around the assignment to silence this warning
+    5 |  if(y=5) printf(&quot;y=%d\n&quot;,y);
+      |      ^ 
+      |     (  )
+warn.c:5:6: note: use &#x27;==&#x27; to turn this assignment into an equality comparison
+    5 |  if(y=5) printf(&quot;y=%d\n&quot;,y);
+      |      ^
+      |      ==
+warn.c:6:16: error: format specifies type &#x27;int&#x27; but the argument has type &#x27;char *&#x27; [-Werror,-Wformat]
+    6 |  printf(&quot;%d\n&quot;,&quot;wrong type&quot;);
+      |          ~~    ^~~~~~~~~~~~
+      |          %s
+warn.c:4:6: error: unused variable &#x27;unused&#x27; [-Werror,-Wunused-variable]
+    4 |  int unused=0; int x; int y=0;
+      |      ^~~~~~
+warn.c:7:9: error: variable &#x27;x&#x27; is uninitialized when used here [-Werror,-Wuninitialized]
+    7 |  return x;
+      |         ^
+warn.c:4:21: note: initialize the variable &#x27;x&#x27; to silence this warning
+    4 |  int unused=0; int x; int y=0;
+      |                     ^
+      |                      = 0
+5 errors generated.
+
+退出码:1
+
+$ gcc -O1 -Wall -Wextra -Werror -c warn_fixed.c -o warn_fixed.o
+
+退出码:0
+
+</pre>

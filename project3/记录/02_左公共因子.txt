@@ -1,0 +1,170 @@
+$ ./lab factor '../文法/32-1.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm S E S_r
+%token cond else if other then
+%start S
+S -> other
+E -> cond
+S -> if E then S S_r
+S_r -> ε
+S_r -> else S
+[stderr]
+[factor S, prefix: if E then S, auxiliary: S_r]
+%nonterm S E S_r
+%token cond else if other then
+%start S
+S -> other
+E -> cond
+S -> if E then S S_r
+S_r -> ε
+S_r -> else S
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 2 个串，输出无剩余公共首符号。
+
+$ ./lab table '<临时目录>/32-1-factored.g'
+预期状态 5，实际状态 5
+[stderr]
+conflict [S_r,else]: P3 vs P4
+  S_r -> ε  /  S_r -> else S
+LL(1) conflict
+
+$ ./lab factor '../文法/32-2.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm S S_r
+%token a b c d
+%start S
+S -> a S_r
+S_r -> b
+S_r -> c
+S_r -> d
+[stderr]
+[factor S, prefix: a, auxiliary: S_r]
+%nonterm S S_r
+%token a b c d
+%start S
+S -> a S_r
+S_r -> b
+S_r -> c
+S_r -> d
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 3 个串，输出无剩余公共首符号。
+
+$ ./lab factor '../文法/32-3.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm S S_r S_r_r
+%token a b c d e
+%start S
+S -> a S_r
+S_r -> e
+S_r -> b S_r_r
+S_r_r -> c
+S_r_r -> d
+[stderr]
+[factor S, prefix: a, auxiliary: S_r]
+%nonterm S S_r
+%token a b c d e
+%start S
+S -> a S_r
+S_r -> b c
+S_r -> b d
+S_r -> e
+[factor S_r, prefix: b, auxiliary: S_r_r]
+%nonterm S S_r S_r_r
+%token a b c d e
+%start S
+S -> a S_r
+S_r -> e
+S_r -> b S_r_r
+S_r_r -> c
+S_r_r -> d
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 3 个串，输出无剩余公共首符号。
+
+$ ./lab factor '../文法/32-4.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm S S_r
+%token a b
+%start S
+S -> a S_r
+S_r -> b
+S_r -> ε
+[stderr]
+[factor S, prefix: a, auxiliary: S_r]
+%nonterm S S_r
+%token a b
+%start S
+S -> a S_r
+S_r -> b
+S_r -> ε
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 2 个串，输出无剩余公共首符号。
+
+$ ./lab factor '../文法/32-5.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm S S_r S_r_r
+%token a b c
+%start S
+S -> a S_r
+S_r -> ε
+S_r -> b S_r_r
+S_r_r -> c
+S_r_r -> ε
+[stderr]
+[factor S, prefix: a, auxiliary: S_r]
+%nonterm S S_r
+%token a b c
+%start S
+S -> a S_r
+S_r -> b c
+S_r -> b
+S_r -> ε
+[factor S_r, prefix: b, auxiliary: S_r_r]
+%nonterm S S_r S_r_r
+%token a b c
+%start S
+S -> a S_r
+S_r -> ε
+S_r -> b S_r_r
+S_r_r -> c
+S_r_r -> ε
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 3 个串，输出无剩余公共首符号。
+
+$ ./lab factor '../文法/32-6.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm S S_r
+%token a b c
+%start S
+S -> c
+S -> a S_r
+S_r -> a
+S_r -> b
+[stderr]
+[factor S, prefix: a, auxiliary: S_r]
+%nonterm S S_r
+%token a b c
+%start S
+S -> c
+S -> a S_r
+S_r -> a
+S_r -> b
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 3 个串，输出无剩余公共首符号。
+
+$ ./lab factor '../文法/32-7.g' --trace
+预期状态 0，实际状态 0
+[stdout]
+%nonterm S
+%token a b c
+%start S
+S -> a
+S -> b
+S -> c
+
+核对通过。长度 ≤ 5 的开始符号语言相同，共 3 个串，输出无剩余公共首符号。

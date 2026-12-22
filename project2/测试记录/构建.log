@@ -1,0 +1,4 @@
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g demo.c automata.c regex_parser.c thompson.c subset.c minimize.c -o demo
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g check_environment.c automata.c regex_parser.c -o check_environment
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g visualize.c automata.c regex_parser.c thompson.c subset.c minimize.c -o visualize
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g test_lab.c verify.c automata.c regex_parser.c thompson.c subset.c minimize.c -o test_lab

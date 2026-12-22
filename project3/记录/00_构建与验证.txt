@@ -1,0 +1,34 @@
+本机环境
+arm64
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+Python 3.9.6
+
+$ make -C C clean
+rm -f lab check_environment test_api
+
+$ make -C C all test
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g demo.c grammar.c leftrec.c leftfactor.c firstfollow.c ll1.c -o lab
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g check_environment.c grammar.c -o check_environment
+./check_environment
+auxiliary checks passed (core algorithms not tested)
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -O0 -g -I. ../tests/test_api.c grammar.c leftrec.c leftfactor.c firstfollow.c ll1.c -o test_api
+./test_api
+PASS: C 接口边界检查
+python3 ../tests/test_lab.py --lab ./lab
+PASS: 28 组配套文法，84 次 CLI 检查（含边界与主例）
+
+$ python3 tests/test_lab.py --output 记录
+PASS: 28 组配套文法，84 次 CLI 检查（含边界与主例）
+
+AddressSanitizer 与 UndefinedBehaviorSanitizer
++zsh:17> cc '-std=c11' -Wall -Wextra -Wpedantic -Werror -O1 -g '-fsanitize=address,undefined' -fno-omit-frame-pointer demo.c grammar.c leftrec.c leftfactor.c firstfollow.c ll1.c -o ../../verify/lab_sanitized
++zsh:18> cc '-std=c11' -Wall -Wextra -Wpedantic -Werror -O1 -g '-fsanitize=address,undefined' -fno-omit-frame-pointer -I. ../tests/test_api.c grammar.c leftrec.c leftfactor.c firstfollow.c ll1.c -o ../../verify/test_api_sanitized
+PASS: C 接口边界检查
+PASS: 28 组配套文法，84 次 CLI 检查（含边界与主例）
+
+长声明行回归复现
+教师原始框架读取 2954 字节声明行，状态 2
+修复后读取 2954 字节声明行，状态 0

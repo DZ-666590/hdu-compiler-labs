@@ -1,0 +1,90 @@
+[
+  {
+    "kind": "INTEGER",
+    "text": "0x1e",
+    "pos": {
+      "line": 3,
+      "column": 5
+    }
+  },
+  {
+    "kind": "+",
+    "text": "+",
+    "pos": {
+      "line": 3,
+      "column": 9
+    }
+  },
+  {
+    "kind": "INTEGER",
+    "text": "2",
+    "pos": {
+      "line": 3,
+      "column": 10
+    }
+  },
+  {
+    "kind": "INTEGER",
+    "text": "077",
+    "pos": {
+      "line": 3,
+      "column": 12
+    }
+  },
+  {
+    "kind": "FLOAT",
+    "text": ".25",
+    "pos": {
+      "line": 3,
+      "column": 16
+    }
+  },
+  {
+    "kind": "FLOAT",
+    "text": "1.",
+    "pos": {
+      "line": 3,
+      "column": 20
+    }
+  },
+  {
+    "kind": "FLOAT",
+    "text": "0x.Ap-2",
+    "pos": {
+      "line": 3,
+      "column": 23
+    }
+  },
+  {
+    "kind": "!=",
+    "text": "!=",
+    "pos": {
+      "line": 3,
+      "column": 31
+    }
+  },
+  {
+    "kind": "&&",
+    "text": "&&",
+    "pos": {
+      "line": 3,
+      "column": 34
+    }
+  },
+  {
+    "kind": "||",
+    "text": "||",
+    "pos": {
+      "line": 3,
+      "column": 37
+    }
+  },
+  {
+    "kind": "EOF",
+    "text": "",
+    "pos": {
+      "line": 3,
+      "column": 39
+    }
+  }
+]
