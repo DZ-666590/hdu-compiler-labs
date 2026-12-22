@@ -4,6 +4,8 @@
 
 ## 构建与执行
 
+在仓库根目录执行 `make lab4`，或进入 `project4/` 后执行下列命令。
+
 使用 Python 3.9+、Make 和支持 LLVM opaque pointer 的 Clang 15+。已在 Apple Silicon macOS、Python 3.9.6、Apple Clang 21.0.0 实测。Python 模块直接运行。
 
 ```bash
